@@ -698,6 +698,7 @@ A headline total with its trend as a soft area underneath — no grid, no value 
     "fill": true,
     "ticksY": false,
     "smooth": true,
+    "points": false,
     "grid": false
   }
 }
@@ -843,7 +844,8 @@ Two series that must never be confused — returning vs new, paid vs organic —
       }
     ],
     "fill": true,
-    "smooth": true
+    "smooth": true,
+    "points": false
   }
 }
 ```
@@ -972,6 +974,7 @@ Series that add up to one total in the same unit — visitors by channel, MRR by
       }
     ],
     "smooth": true,
+    "points": false,
     "grid": false,
     "stacked": true
   }
@@ -1102,6 +1105,7 @@ How the mix moves when the total does not matter — platform share of sessions,
       }
     ],
     "ticksY": true,
+    "points": false,
     "stackedPercent": true
   }
 }
@@ -1174,6 +1178,7 @@ A rate or price whose unit belongs beside it — an exchange rate, a cost per to
     ],
     "fill": true,
     "ticksY": false,
+    "points": false,
     "grid": false
   }
 }
@@ -1238,6 +1243,7 @@ A cumulative count heading for a hard cap — the limit drawn as a target line s
     "fill": false,
     "ticksY": true,
     "smooth": true,
+    "points": false,
     "target": {
       "value": 1000000,
       "label": "Limit"
