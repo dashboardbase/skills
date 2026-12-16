@@ -80,7 +80,7 @@ Worth knowing before you promise the user something the platform does not do:
 
 - **Pick the level by what the reader should do.** `critical` — someone acts now. `warning` — look at it today. `info` / `success` — context, e.g. a recovery or a milestone.
 - **Put the number and the threshold in the message.** "Error rate 7.4% is above the 5% threshold" beats "Error rate high" — the reader can decide without opening anything.
-- **Add hysteresis if the metric sits near the line.** Raise at 5% but clear only below 4%, or require two consecutive breaching windows; otherwise a metric hovering at the threshold flips active/inactive and notifies on every upward crossing.
+- **Add hysteresis only for the dashboard's sake.** A metric hovering at its threshold does not spam — re-fires within the hour are not notified — but its alert dot does flicker on and off. If that bothers the user, raise at 5% and clear only below 4%.
 - **Alert on what a human would act on.** A widget whose alert is always active is noise, and its notification only ever fires once anyway.
 - **Keep the payload useful while alerting.** The widget still renders `data`; leave the header showing the breaching number so the tile explains itself.
 
