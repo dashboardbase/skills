@@ -1654,6 +1654,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `bar-color` — **Bars on a coloured card.** A breakdown that should anchor the board — a weekly total in a dark card on a light board, or a brand-coloured card on a dark one.
 - `bar-highlight-latest` — **Bars with the latest one highlighted.** A run of periods where the current one is what the reader came for — this week against the last twelve — drawn in grey with the latest bar in the card's ink.
 - `bar-striped` — **Striped bars with this month solid.** A year by month where the current month is the point: the past months quiet and hatched, this month solid, and the forecast months still to come as dashed outlines, with the average as a line.
+- `bar-tabs` — **Tabs: week, month, quarter.** A chart with its own time windows the viewer switches between (week by day, month by week, quarter by month), independent of the dashboard's date range — up to 3 `tabs`.
 
 ## Validation
 

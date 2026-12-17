@@ -691,6 +691,106 @@ Share of customers (or revenue) across subscription tiers.
 }
 ```
 
+### Tabs: one total, three splits
+
+One total the viewer splits by different dimensions (plan, region, channel) — up to 3 `tabs`, each a full DonutChart `data` that adds up to the same total.
+
+```json
+{
+  "title": "Customers",
+  "actions": [
+    {
+      "title": "View customers",
+      "type": "link",
+      "url": "https://example.com/customers"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "plan",
+      "label": "Plan",
+      "data": {
+        "labels": [
+          "Free",
+          "Pro",
+          "Enterprise"
+        ],
+        "datasets": [
+          {
+            "data": [
+              {
+                "value": 420
+              },
+              {
+                "value": 180
+              },
+              {
+                "value": 36
+              }
+            ],
+            "label": "Customers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "region",
+      "label": "Region",
+      "data": {
+        "labels": [
+          "Europe",
+          "North America",
+          "Asia-Pacific"
+        ],
+        "datasets": [
+          {
+            "data": [
+              {
+                "value": 268
+              },
+              {
+                "value": 251
+              },
+              {
+                "value": 117
+              }
+            ],
+            "label": "Customers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "channel",
+      "label": "Channel",
+      "data": {
+        "labels": [
+          "Organic",
+          "Paid",
+          "Referral"
+        ],
+        "datasets": [
+          {
+            "data": [
+              {
+                "value": 302
+              },
+              {
+                "value": 186
+              },
+              {
+                "value": 148
+              }
+            ],
+            "label": "Customers"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
 ### More examples
 
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.

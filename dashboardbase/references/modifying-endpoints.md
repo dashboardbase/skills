@@ -22,6 +22,7 @@ Do not guess the widget type from the endpoint's name. A route called `/widgets/
 | A second, third or fourth headline number above the widget | `data.headers` — an array of the same block; `header` merges in front, 6 in total | `references/<widget>.md` → "More than one header" |
 | A badge icon (`ArrowUp` / `ArrowDown` / `Star`) | `data.header.badge.icon` | `SKILL.md` → `WidgetDataIcon` |
 | An icon before the title, or an (i) explaining the metric | envelope `icon` / `hint` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
+| Several views of one widget (Pages / Referrers, 7d / 30d, Revenue / Orders) | envelope `tabs` (up to 3), each holding the normal `data` | `SKILL.md` → "Response envelope" |
 | A click-through link on the widget | envelope `actions` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
 | Change a colour | `badge.color`, dataset `color`, indicator `color` | `SKILL.md` → `WidgetDataColor` |
 | Make one card stand out in a colour | envelope `color` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
@@ -41,7 +42,7 @@ Two placements catch people out every time:
 
 The widget is being polled right now, so a bad deploy shows up as a broken tile rather than a failed build.
 
-- **Keep the envelope to its seven keys** — `title`, `icon`, `hint`, `color`, `actions`, `data`, `alert`. Adding an eighth is the most common way to break a working widget.
+- **Keep the envelope to its keys** — `title`, `icon`, `hint`, `color`, `actions`, `data` (or `tabs`), `alert`. Adding another is the most common way to break a working widget. Moving to `tabs` keeps the same `data` shape, one per tab.
 - **Adding is safer than renaming.** A new optional field inside `data` renders on the next poll. Renaming or removing a key the widget already renders blanks that part of the tile.
 - **Adding `headers` is purely additive.** The strip appears above the widget on the next poll and nothing else moves — no setup-file change, no re-import. It is the cheapest answer to "can we also show X"; check the 6-block total first.
 - **Keep parallel arrays in step.** On a chart, `labels` and every dataset's `data` array must stay the same length. Adding a series means adding a whole `datasets` entry — not lengthening one array and leaving the others behind.
@@ -54,7 +55,7 @@ The widget is being polled right now, so a bad deploy shows up as a broken tile 
 
 | The change | Setup file | What the user has to do |
 | --- | --- | --- |
-| Anything inside `data`, `title`, `icon`, `hint`, `color`, `actions`, or `alert` | No change | Nothing — the next poll picks it up |
+| Anything inside `data`, `tabs`, `title`, `icon`, `hint`, `color`, `actions`, or `alert` | No change | Nothing — the next poll picks it up |
 | New endpoint, or the endpoint's URL / query string changed | Yes | Re-import, or edit the datasource URL in the app |
 | A new widget on the dashboard | Yes | Re-import, or add the widget in the app |
 | Widget changed type | Yes | Re-import, or replace the widget in the app |

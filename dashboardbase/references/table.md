@@ -2336,6 +2336,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `table-countries` — **Breakdown by country (flags).** A list keyed by country — revenue, users or orders per market — where a flag beside each name makes the list scannable.
 - `table-round-logos` — **Round logos with a flag badge.** A list of funds, stocks, apps or accounts that each have a logo — crop it round with `imageShape: "Circle"` and pin the market, country or platform to its corner with `imageBadge`; a sparkline and a coloured change sit on the right.
 - `table-round-logos-list` — **Logo list with a flag badge.** A short related-items list — similar funds, competitors, top apps — where each row is a round logo with a flag in its corner, a name and one figure.
+- `table-tabs` — **Tabs: one breakdown three ways.** One total broken down by several dimensions the viewer switches between (pages, referrers, countries) — up to 3 `tabs`, each holding the Table's normal `data`.
 
 ## Validation
 

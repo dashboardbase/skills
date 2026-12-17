@@ -1093,6 +1093,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 
 - `list-gradient` — **Agenda on a gradient card.** The one list a board is about — today's meetings, the on-call rota — on a gradient card.
 - `list-contrast` — **Tasks on a contrast card.** A short to-do list lifted out of the board on a contrast card.
+- `list-tabs` — **Tabs: open, in review, done.** One list the viewer filters by status (open, in review, done) — up to 3 `tabs`, each a full List `data` with its own items.
 
 ## Validation
 

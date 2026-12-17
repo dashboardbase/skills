@@ -494,7 +494,8 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         ],
         "label": "Page Views"
       }
-    ]
+    ],
+    "points": false
   }
 }
 ```
@@ -698,6 +699,7 @@ A headline total with its trend as a soft area underneath — no grid, no value 
     "fill": true,
     "ticksY": false,
     "smooth": true,
+    "points": false,
     "grid": false
   }
 }
@@ -843,7 +845,8 @@ Two series that must never be confused — returning vs new, paid vs organic —
       }
     ],
     "fill": true,
-    "smooth": true
+    "smooth": true,
+    "points": false
   }
 }
 ```
@@ -972,6 +975,7 @@ Series that add up to one total in the same unit — visitors by channel, MRR by
       }
     ],
     "smooth": true,
+    "points": false,
     "grid": false,
     "stacked": true
   }
@@ -1102,6 +1106,7 @@ How the mix moves when the total does not matter — platform share of sessions,
       }
     ],
     "ticksY": true,
+    "points": false,
     "stackedPercent": true
   }
 }
@@ -1174,6 +1179,7 @@ A rate or price whose unit belongs beside it — an exchange rate, a cost per to
     ],
     "fill": true,
     "ticksY": false,
+    "points": false,
     "grid": false
   }
 }
@@ -1238,6 +1244,7 @@ A cumulative count heading for a hard cap — the limit drawn as a target line s
     "fill": false,
     "ticksY": true,
     "smooth": true,
+    "points": false,
     "target": {
       "value": 1000000,
       "label": "Limit"
@@ -1264,6 +1271,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `line-smooth-clean` — **Smooth curve, no gridlines.** A longer trend read for its shape rather than its exact values — daily active users over two weeks on a wallboard.
 - `line-icon-hint` — **Chart with a title icon and an explanation.** A chart whose metric needs defining for the people reading it (who counts as an active user), with an icon that ties it to the KPI tiles beside it.
 - `line-color` — **Chart on a coloured card.** The trend a board is built around, given the brand colour so it reads as the headline chart rather than one card among many.
+- `line-tabs` — **Tabs: switch the metric.** One chart the viewer flips between related metrics over the same days (visitors, signups, conversion) — up to 3 `tabs`, each a full LineChart `data`.
 
 ## Validation
 
