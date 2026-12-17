@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-02T21:02:40Z"
+  generated-at: "2026-12-17T13:42:27Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -115,7 +115,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
    - The endpoint can be built but its data source can't be reached yet → offer the user a choice: wait, or return realistic sample data in the right shape now (hardcoded, with a `TODO` naming the real source) so the dashboard is connected and looks finished today. Only on their say-so, and say at handover exactly which widgets show sample numbers — never pass them off as real.
 5. **Write the setup file** per `references/setup-files.md` and save it as `.dashboardbase/<dashboard-slug>.json` in the repo — named after the dashboard, never a generic `dashboard.json`. Write it as part of the build, as soon as the endpoint paths are settled; only the handover in step 7 waits for live endpoints. If that path already exists and describes a different dashboard, pick a distinct slug rather than overwriting it — two near-identical file names in one directory is the failure mode to avoid. That directory is also the first thing to read when you join an existing project: an existing setup file gives you the `baseUrl` and the path convention outright.
 6. **Validate before handing over.**
-   - **If the `validate_widget_response` and `validate_setup_file` tools are available** (the dashboardbase MCP server is installed), use them — they check against the live contract, so they cannot drift from what the platform accepts. Pass `validate_widget_response` the **full response envelope** (`title` / `icon` / `hint` / `color` / `actions` / `data` / `alert`), not just `data`. No account or API key is needed.
+   - **If the `validate_widget_response` and `validate_setup_file` tools are available** (the dashboardbase MCP server is installed), use them — they check against the live contract, so they cannot drift from what the platform accepts. Pass `validate_widget_response` the **full response envelope** (`title` / `icon` / `hint` / `color` / `actions` / `data` or `tabs` / `alert`), not just `data`. No account or API key is needed.
    - **Otherwise**, validate each endpoint response's `data` against `assets/schemas/<widget>.json`, and the setup file against `assets/setup-file.schema.json` (or `POST /bff/v1/organizations/{orgId}/setup-files/validate`).
 
    Then run the validation loop below.
@@ -161,7 +161,7 @@ Two things are worth knowing without loading anything:
 - **Changing how an endpoint authenticates is code *and* configuration, in that order.** Deploy the endpoint accepting both the old and the new credential, update the credential on every datasource pointing at it, and only then drop the old one. Reverse that order and every widget on the endpoint 401s. Request signing and the Endpoint Secret are the exceptions with nothing to configure — both are already sent on every request. See `references/authentication.md`.
 - **View data is code only.** The widget's ⋮ menu calls the same endpoint with `view=data&page&pageSize&search&audience` and expects a paginated Table back; leave the normal response untouched. See `references/data-view.md`.
 - **Point details is code only, and separate from View data.** A chart's tooltip calls the same endpoint with `view=point&label&series…` and expects a paginated Table with `"view": "point"` back. Supporting `view=data` does not cover it. See `references/point-details.md`.
-- **A payload-only change needs no re-import.** Anything inside `title`, `icon`, `hint`, `color`, `actions`, `data` or `alert` is picked up on the next poll. Only a new endpoint, a changed URL, or a new or retyped widget means updating `.dashboardbase/<slug>.json` and importing it again.
+- **A payload-only change needs no re-import.** Anything inside `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs` or `alert` is picked up on the next poll. Only a new endpoint, a changed URL, or a new or retyped widget means updating `.dashboardbase/<slug>.json` and importing it again.
 
 ## Response envelope (always true)
 
@@ -187,10 +187,21 @@ Every widget endpoint returns this shape:
 - `color` (optional) fills the whole card in one of `Success`, `Warning`, `Danger`, `Blue`, `Green`, `Red`, `Yellow`, `Orange`, `Light`, `Dark`, `Gray`, `Gray1`, `Gray3`, `Gray4`, or `Contrast` — the same names as every other `color`, so a workspace's brand colours apply here too, plus `Contrast`: the card that always stands out from the board it is on (white on a dark board, near-black on a light one, milk or smoked glass on Glass). Prefer `Contrast` for a card that must stay in focus whichever Scene the dashboard wears. `Contrast` is a card colour only; inside a widget, `Light` already means the card's text colour. The content is re-inked to sit on it: a deep tone with light text on a dark board (yellow and orange stay bright, with dark text), a pale tone with dark text on a light one, `Light` a white card, `Dark` a near-black one, and on a Glass Scene the card stays frosted glass, tinted. Omit it for the board's own card. An unknown name is ignored rather than failing the widget. See "Make it look good" for when to use it.
 - `color` may also be an object when the card needs styling: `{ "name": "Blue", "style": "Gradient" }`. `name` is any of the names above; `style` is one of `Solid` or `Gradient`. `Solid` (the default) is the flat card described above; `Gradient` runs the same colour from a brighter top-left corner to a deeper bottom-right one, so the card glows instead of sitting flat — the look for the one hero number a board leads with. The text colour is unchanged, so the content needs nothing else. Send the plain name when there is no style; an unknown `style` falls back to the flat card rather than losing the colour.
 - `actions` (optional array) renders link actions in the widget header. `type` is currently always `"link"`. `url` must be an absolute `https://` URL.
-- `data` (required) is the widget-type-specific payload — see `references/<widget>.md` for each widget's exact shape.
+- `data` (required unless `tabs` is sent) is the widget-type-specific payload — see `references/<widget>.md` for each widget's exact shape.
+- `tabs` (optional array, at most 3) gives one widget several views of its data, switched from a small control in the card's top-right corner. Each tab is `{ "id": "pages", "label": "Pages", "data": { … } }`: `data` is exactly the widget type's normal `data`, `label` is at most 16 characters, and `id` is optional (it defaults to the tab's position) but keeps a viewer's pick across refreshes, so send a stable one. When `tabs` is present, `data` is ignored. Only `data` varies per tab: `title`, `icon`, `hint`, `color`, `actions` and `alert` stay on the widget. Every tab is computed on every poll, so keep them cheap. A TV rotates through the tabs; the weekly email lists each tab's headline. Use tabs for one breakdown seen several ways (Pages / Referrers / Countries), a metric switch (Revenue / Orders / AOV) or a window of the chart's own (7d / 30d / 90d) — not for unrelated numbers, which belong in their own widgets. View data and point details calls carry `tab=<id>` so the rows match the open tab.
+
+```json
+{
+  "title": "Top sources",
+  "tabs": [
+    { "id": "pages", "label": "Pages", "data": { "columns": [], "rows": [] } },
+    { "id": "referrers", "label": "Referrers", "data": { "columns": [], "rows": [] } }
+  ]
+}
+```
 - `alert` (optional object) renders an alert banner on the widget and feeds alert notifications. Shape: `active` (boolean — `true` shows the banner, `false` clears it), `level` (one of `info`, `success`, `warning`, or `critical` — note these are lowercase, unlike the styling enums), and `message` (string; truncated beyond 200 characters). Works the same on every widget type.
 
-These seven keys are the only ones allowed at the envelope level; `additionalProperties: false` applies to the `data` payload (see gotcha 2 below).
+These eight keys (with `tabs`) are the only ones allowed at the envelope level; `additionalProperties: false` applies to the `data` payload (see gotcha 2 below).
 
 ## Request: the `dateRange` query parameter
 
@@ -323,7 +334,7 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 ## Top 5 gotchas (full list: `references/gotchas.md`)
 
 1. **Enum casing.** `"color": "success"` is invalid — use `"Success"`.
-2. **Extra fields fail silently.** `additionalProperties: false` applies to the `data` payload — an unrecognised key inside `data` turns the render off. Strip them. The envelope level allows exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, and `alert`.
+2. **Extra fields fail silently.** `additionalProperties: false` applies to the `data` payload — an unrecognised key inside `data` turns the render off. Strip them. The envelope level allows exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, and `alert`; a tab allows exactly `id`, `label` and `data`.
 3. **Action URLs must be absolute HTTPS.** Relative URLs and `http://` are rejected.
 4. **`datasets` is always an array.** Even single-series charts use `"datasets": [{ ... }]`. Multi-series is just multiple entries — see each chart widget's "Multiple series" section.
 5. **`null` ≠ missing.** Most optional fields should be omitted rather than set to `null`. Returning `"color": null` may render differently from omitting `color`.
@@ -433,4 +444,4 @@ Each has its own reference file under `references/` — see the filename list ab
 
 ---
 
-*Skill generated at `2026-12-02T21:02:40Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-17T13:42:27Z` from the dashboardbase API contract.*

@@ -24,6 +24,7 @@ GET https://api.example.com/widgets/orders?dateRange=SevenDays&view=data&page=2&
 | `search` | What the viewer typed. Absent when the box is empty; at most 200 characters. |
 | `audience` | `member` — a signed-in member of the workspace. `public` — a public share link or a TV, where anyone can read the screen. |
 | `dateRange` | The dashboard's range, exactly as on the widget's normal request (`Today`, `SevenDays`, `ThirtyDays`, `SixtyDays` or `NinetyDays`), or absent. |
+| `tab` | Only on a widget that sends `tabs`: the `id` of the tab the viewer has open. Return the rows behind that tab. Absent otherwise. |
 
 Treat every value as untrusted: clamp `page` to ≥ 1 and `pageSize` to 1–100, and only ever pass `search` to a query as a bound parameter.
 

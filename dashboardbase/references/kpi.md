@@ -779,6 +779,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `kpi-color-dark` — **A dark card that leads the board.** The headline number on a light board, or a second lead number beside a white card — set in a near-black card that stands out on any Scene.
 - `kpi-trend-bars` — **Headline with small bars.** A headline number whose last few periods read better as separate bars than as a line — this month against the two before, or a run of days where each day stands on its own.
 - `kpi-ring` — **Headline with a progress ring.** A headline number that is also a share of something — units sold against stock, seats filled, a quota reached — shown as a small ring with its percentage beside the number.
+- `kpi-tabs` — **Tabs: today, week, month.** One headline the viewer checks over several periods of its own (today, this week, this month) — up to 3 `tabs`, each a full KPI `data`.
 
 ## Validation
 

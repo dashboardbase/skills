@@ -25,7 +25,7 @@ GET https://api.example.com/widgets/pageviews?dateRange=ThirtyDays&view=point&la
 | `index` | The 0-based position of that label in your response. Use it only if labels can repeat. |
 | `series` | The dataset's `label`, when the viewer opened one series. Absent means every series at that label ("View all for Tue"). At most 200 characters. |
 | `seriesIndex` | The 0-based position of that dataset. Present with `series`. |
-| `page`, `pageSize`, `search`, `audience`, `dateRange` | Exactly as on a [View data](data-view.md) request. |
+| `page`, `pageSize`, `search`, `audience`, `dateRange`, `tab` | Exactly as on a [View data](data-view.md) request. `tab` names the open tab of a widget that sends `tabs`. |
 
 What a reading is, per chart:
 

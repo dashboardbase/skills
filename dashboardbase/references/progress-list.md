@@ -680,6 +680,64 @@ Progress toward a set of goals or quotas, one bar per owner.
 }
 ```
 
+### Tabs: this quarter and last
+
+The same goals compared across periods the viewer switches between (this quarter, last quarter) — up to 3 `tabs`, each a full ProgressList `data`.
+
+```json
+{
+  "title": "Quarterly goals",
+  "tabs": [
+    {
+      "id": "this-quarter",
+      "label": "This quarter",
+      "data": {
+        "items": [
+          {
+            "value": 82,
+            "max": 100,
+            "label": "Sales"
+          },
+          {
+            "value": 45,
+            "max": 100,
+            "label": "Marketing"
+          },
+          {
+            "value": 63,
+            "max": 100,
+            "label": "Support"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-quarter",
+      "label": "Last quarter",
+      "data": {
+        "items": [
+          {
+            "value": 96,
+            "max": 100,
+            "label": "Sales"
+          },
+          {
+            "value": 88,
+            "max": 100,
+            "label": "Marketing"
+          },
+          {
+            "value": 71,
+            "max": 100,
+            "label": "Support"
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
 ### More examples
 
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
