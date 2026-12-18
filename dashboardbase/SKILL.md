@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-17T13:42:27Z"
+  generated-at: "2026-12-18T06:33:42Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -161,7 +161,8 @@ Two things are worth knowing without loading anything:
 - **Changing how an endpoint authenticates is code *and* configuration, in that order.** Deploy the endpoint accepting both the old and the new credential, update the credential on every datasource pointing at it, and only then drop the old one. Reverse that order and every widget on the endpoint 401s. Request signing and the Endpoint Secret are the exceptions with nothing to configure — both are already sent on every request. See `references/authentication.md`.
 - **View data is code only.** The widget's ⋮ menu calls the same endpoint with `view=data&page&pageSize&search&audience` and expects a paginated Table back; leave the normal response untouched. See `references/data-view.md`.
 - **Point details is code only, and separate from View data.** A chart's tooltip calls the same endpoint with `view=point&label&series…` and expects a paginated Table with `"view": "point"` back. Supporting `view=data` does not cover it. See `references/point-details.md`.
-- **A payload-only change needs no re-import.** Anything inside `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs` or `alert` is picked up on the next poll. Only a new endpoint, a changed URL, or a new or retyped widget means updating `.dashboardbase/<slug>.json` and importing it again.
+- **Filters are code only.** Add `filters` to one widget's response and the dashboard grows a filter bar; read `filter[key]` in every endpoint whose number it changes and echo it in `filtered`. Nothing to configure in dashboardbase. See `references/filters.md`.
+- **A payload-only change needs no re-import.** Anything inside `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, `filters`, `filtered` or `alert` is picked up on the next poll. Only a new endpoint, a changed URL, or a new or retyped widget means updating `.dashboardbase/<slug>.json` and importing it again.
 
 ## Response envelope (always true)
 
@@ -199,9 +200,11 @@ Every widget endpoint returns this shape:
   ]
 }
 ```
+- `filters` (optional array, at most 4) declares controls the viewer can filter by — a `select`, `multiSelect`, `toggle` or `search` — drawn in the dashboard's filter bar, or with `"scope": "widget"` as a filter button on this widget that reloads only it. The pick comes back to your endpoints as `filter[key]=value`. Send it on every response, filtered or not. See `references/filters.md`.
+- `filtered` (optional array of keys) says which of the received `filter[...]` values this response applied, e.g. `["plan"]`. While a filter is active, a widget that doesn't list it is tagged **Not filtered**.
 - `alert` (optional object) renders an alert banner on the widget and feeds alert notifications. Shape: `active` (boolean — `true` shows the banner, `false` clears it), `level` (one of `info`, `success`, `warning`, or `critical` — note these are lowercase, unlike the styling enums), and `message` (string; truncated beyond 200 characters). Works the same on every widget type.
 
-These eight keys (with `tabs`) are the only ones allowed at the envelope level; `additionalProperties: false` applies to the `data` payload (see gotcha 2 below).
+These keys (with `tabs`, `filters` and `filtered`) are the only ones allowed at the envelope level; `additionalProperties: false` applies to the `data` payload (see gotcha 2 below).
 
 ## Request: the `dateRange` query parameter
 
@@ -224,6 +227,16 @@ curl "https://your-api.example.com/widgets/revenue?dateRange=SevenDays"
 ```
 
 See `references/hosting-and-http.md` for handling defaults, mapping the values to SQL window functions, and caching considerations.
+
+## Request: the `filter[key]` query parameters
+
+When a widget on the board declares `filters`, dashboardbase appends the viewer's picks to every endpoint as `filter[<key>]=<value>` — `filter[plan]=pro`, `filter[status]=open,pending`, `filter[archived]=true`. No parameter means unfiltered: return what you return today. Read the ones your number depends on, narrow the data, and echo the keys you applied in `filtered`.
+
+```bash
+curl "https://your-api.example.com/widgets/mrr?dateRange=SevenDays&filter[plan]=pro"
+```
+
+A filter is a view preference, not access control — anyone with a share link can edit the URL. See `references/filters.md` for the declaration, each control type, `scope`, and how to read the brackets in your framework.
 
 ## Quickstart — your first KPI in 5 minutes (Node.js)
 
@@ -300,6 +313,7 @@ Load only what the current task needs — these files are progressive disclosure
 | **Changing an endpoint that is already live** — adding a header or a header strip, badge, action link, colour, another series or column | `references/modifying-endpoints.md` |
 | Adding **alerting** to a widget, or an alert that isn't firing | `references/alerting.md` |
 | Adding **View data** (`?view=data`, the paginated table of rows behind a widget) | `references/data-view.md` |
+| Adding **filters** — a customer, plan, region or status picker, a toggle or a search the viewer filters the board (or one widget) by | `references/filters.md` |
 | Adding **point details** (`?view=point`, the rows behind one reading of a chart, opened from its tooltip) | `references/point-details.md` |
 | Pushing **events / notifications / sounds** to a dashboard, or wiring an event webhook into an existing codebase | `references/events.md` |
 | Production **hosting** / TLS / status codes / latency | `references/hosting-and-http.md` |
@@ -318,7 +332,7 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 - **Enums are case-sensitive.** Use `"Success"`, not `"success"`. See the styling tables below. (The one lowercase enum is the envelope's `alert.level`: `"critical"`, not `"Critical"`.)
 - **`additionalProperties: false`.** Extra fields not in the schema cause render failures. Strip them before responding.
 - **Idempotent `GET`.** The same request should yield the same data (modulo time). Do not mutate state.
-- **Query strings in a widget URL are preserved.** `dateRange` is appended to whatever URL you configure, so a widget wired to `?widget=mrr` is polled as `?widget=mrr&dateRange=SevenDays`. Read both.
+- **Query strings in a widget URL are preserved.** `dateRange` and any `filter[...]` picks are appended to whatever URL you configure, so a widget wired to `?widget=mrr` is polled as `?widget=mrr&dateRange=SevenDays&filter[plan]=pro`. Read all of them.
 - **Know what the widget exposes.** Before settling on an auth method, state in one line what the endpoint actually returns. A widget serving personal data — names, email addresses, customer records — or anything else the project would not publish deserves a deliberate decision rather than the default, so call it out to the user; the project's own `SECURITY.md` may describe the feed as aggregate-only.
 - **An existing convention beats the recommended default.** Where the project already checks a particular auth header on its other widget endpoints, or already uses a route prefix or folder layout, reuse it and ask "reuse X?" rather than offering the menu below.
 - **Alerting needs a toggle you cannot set from code.** An `alert` in the envelope renders and feeds notifications only once the user enables alerts on that widget in the dashboard editor, on a published dashboard. Returning `alert` is never enough on its own — tell the user to switch it on.
@@ -334,7 +348,7 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 ## Top 5 gotchas (full list: `references/gotchas.md`)
 
 1. **Enum casing.** `"color": "success"` is invalid — use `"Success"`.
-2. **Extra fields fail silently.** `additionalProperties: false` applies to the `data` payload — an unrecognised key inside `data` turns the render off. Strip them. The envelope level allows exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, and `alert`; a tab allows exactly `id`, `label` and `data`.
+2. **Extra fields fail silently.** `additionalProperties: false` applies to the `data` payload — an unrecognised key inside `data` turns the render off. Strip them. The envelope level allows exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, `filters`, `filtered`, and `alert`; a tab allows exactly `id`, `label` and `data`.
 3. **Action URLs must be absolute HTTPS.** Relative URLs and `http://` are rejected.
 4. **`datasets` is always an array.** Even single-series charts use `"datasets": [{ ... }]`. Multi-series is just multiple entries — see each chart widget's "Multiple series" section.
 5. **`null` ≠ missing.** Most optional fields should be omitted rather than set to `null`. Returning `"color": null` may render differently from omitting `color`.
@@ -444,4 +458,4 @@ Each has its own reference file under `references/` — see the filename list ab
 
 ---
 
-*Skill generated at `2026-12-17T13:42:27Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-18T06:33:42Z` from the dashboardbase API contract.*

@@ -31,7 +31,7 @@ The full JSON Schema is bundled at `assets/setup-file.schema.json`. Load it when
 - `refreshInterval` is one of `1m`, `5m`, `10m`, `30m`.
 - `mappings[]` is the array of widget-to-endpoint wires — each entry is in one of four states described below.
 
-A mapping's `path` may carry a query string: `"/api/v1/dashboard/widget?widget=revenue-mrr"` is valid, and it is how a dashboard served by **one shared endpoint** is wired (see `references/endpoint-layout.md`). dashboardbase appends `dateRange` to whatever URL you configure, using `&` when a query string is already present.
+A mapping's `path` may carry a query string: `"/api/v1/dashboard/widget?widget=revenue-mrr"` is valid, and it is how a dashboard served by **one shared endpoint** is wired (see `references/endpoint-layout.md`). dashboardbase appends `dateRange` to whatever URL you configure, using `&` when a query string is already present. Filters have no place in a setup file: an endpoint declares them in its own response (`filters`) and receives the viewer's picks as `filter[key]` — see `references/filters.md`.
 
 ## Widget `type` values
 
