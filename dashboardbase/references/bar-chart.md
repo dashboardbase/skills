@@ -1700,7 +1700,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 ## Common mistakes
 
 - Leaving this month's (or this week's) bar as an ordinary bar while the period is still running — it reads as a drop. Send `lastIncomplete: true` and it is drawn as "so far".
-- Faking a forecast or a quiet series with a lighter colour — a dataset's `style` hatches its bars (`Striped`) or draws only a dashed outline (`Outline`), and a single value's `style` overrides it: a run of striped months with the current one `Solid` and the months still to come `Outline` is one dataset.
+- Faking a forecast or a quiet series with a lighter colour — a dataset's `style` hatches its bars (`Striped`) or draws a dashed outline over faint hatching (`Outline`), and a single value's `style` overrides it: a run of striped months with the current one `Solid` and the months still to come `Outline` is one dataset.
 - Mismatched lengths: if `labels` has 6 entries, every dataset's `data` should have 6 entries.
 - Sending `value` as a string (`"65"`) — values must be numbers.
 - Setting `color` inside `data` items when you meant the whole series — series color goes on the dataset.
