@@ -409,6 +409,15 @@
           "maxLength": 40,
           "type": "string",
           "nullable": true
+        },
+        "good": {
+          "enum": [
+            "Above",
+            "Below"
+          ],
+          "type": "string",
+          "title": "Colour by target",
+          "nullable": true
         }
       },
       "additionalProperties": false,
@@ -439,6 +448,11 @@
       "title": "Bar ends",
       "default": "Rounded",
       "nullable": true
+    },
+    "lastIncomplete": {
+      "type": "boolean",
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false

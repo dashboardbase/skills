@@ -399,6 +399,15 @@
           "maxLength": 40,
           "type": "string",
           "nullable": true
+        },
+        "good": {
+          "enum": [
+            "Above",
+            "Below"
+          ],
+          "type": "string",
+          "title": "Colour by target",
+          "nullable": true
         }
       },
       "additionalProperties": false,
@@ -412,6 +421,60 @@
     },
     "stackedPercent": {
       "title": "Show as 100%",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
+    },
+    "lastIncomplete": {
+      "type": "boolean",
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "extremes": {
+      "title": "High and low labels",
       "type": "boolean",
       "default": false,
       "nullable": true

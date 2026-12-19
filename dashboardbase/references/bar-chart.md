@@ -424,6 +424,15 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
           "maxLength": 40,
           "type": "string",
           "nullable": true
+        },
+        "good": {
+          "enum": [
+            "Above",
+            "Below"
+          ],
+          "type": "string",
+          "title": "Colour by target",
+          "nullable": true
         }
       },
       "additionalProperties": false,
@@ -454,6 +463,11 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       "title": "Bar ends",
       "default": "Rounded",
       "nullable": true
+    },
+    "lastIncomplete": {
+      "type": "boolean",
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false
@@ -655,6 +669,16 @@ The canonical example shows two datasets ("Online" and "In store") with no expli
     { "label": "Signups", "data": [{"value": 250}, {"value": 290}, {"value": 320}] },
     { "label": "Conversion", "type": "Line", "axis": "Right", "data": [{"value": 3.9, "postfix": "%"}, {"value": 4.4, "postfix": "%"}, {"value": 4.7, "postfix": "%"}] }
   ]
+}
+```
+
+**Mark the bucket still filling** with `lastIncomplete: true` when the last label is a period that has not ended — this week, this month, this quarter. Its bar is drawn faded with a dashed outline and its tooltip says "so far", so a month that is half over doesn't read as a drop. Leave it out and a chart whose last label is today's `YYYY-MM-DD` date is treated the same way on its own; `false` switches that off.
+
+```json
+{
+  "lastIncomplete": true,
+  "labels": ["Aug", "Sep", "Oct"],
+  "datasets": [{ "label": "Revenue", "data": [{"value": 41000, "prefix": "$"}, {"value": 44500, "prefix": "$"}, {"value": 19800, "prefix": "$"}] }]
 }
 ```
 
@@ -1654,6 +1678,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `bar-color` — **Bars on a coloured card.** A breakdown that should anchor the board — a weekly total in a dark card on a light board, or a brand-coloured card on a dark one.
 - `bar-highlight-latest` — **Bars with the latest one highlighted.** A run of periods where the current one is what the reader came for — this week against the last twelve — drawn in grey with the latest bar in the card's ink.
 - `bar-striped` — **Striped bars with this month solid.** A year by month where the current month is the point: the past months quiet and hatched, this month solid, and the forecast months still to come as dashed outlines, with the average as a line.
+- `bar-so-far` — **Weekly bars with this week so far.** Bars by week, month or quarter whose last period has not ended yet, so the short bar reads as unfinished rather than as a slump — send `lastIncomplete: true`.
 - `bar-tabs` — **Tabs: week, month, quarter.** A chart with its own time windows the viewer switches between (week by day, month by week, quarter by month), independent of the dashboard's date range — up to 3 `tabs`.
 
 ## Validation
@@ -1674,6 +1699,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 
+- Leaving this month's (or this week's) bar as an ordinary bar while the period is still running — it reads as a drop. Send `lastIncomplete: true` and it is drawn as "so far".
 - Faking a forecast or a quiet series with a lighter colour — a dataset's `style` hatches its bars (`Striped`) or draws only a dashed outline (`Outline`), and a single value's `style` overrides it: a run of striped months with the current one `Solid` and the months still to come `Outline` is one dataset.
 - Mismatched lengths: if `labels` has 6 entries, every dataset's `data` should have 6 entries.
 - Sending `value` as a string (`"65"`) — values must be numbers.

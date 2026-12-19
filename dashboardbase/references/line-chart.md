@@ -414,6 +414,15 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
           "maxLength": 40,
           "type": "string",
           "nullable": true
+        },
+        "good": {
+          "enum": [
+            "Above",
+            "Below"
+          ],
+          "type": "string",
+          "title": "Colour by target",
+          "nullable": true
         }
       },
       "additionalProperties": false,
@@ -427,6 +436,60 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "stackedPercent": {
       "title": "Show as 100%",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
+    },
+    "lastIncomplete": {
+      "type": "boolean",
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4"
+            ],
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "extremes": {
+      "title": "High and low labels",
       "type": "boolean",
       "default": false,
       "nullable": true
@@ -586,6 +649,30 @@ The canonical example shows a single dataset because colors and multi-series are
 }
 ```
 
+**Mark what happened** with `markers`: each names the reading it belongs to by its label (`at`) and is drawn as a dashed guide with its `label` in a chip above the plot, so a spike lines up with the release or campaign behind it. A `note` is shown in that reading's tooltip. Up to 8. **Label the extremes** with `extremes: true`, which prints the highest and lowest reading on the line.
+
+```json
+{
+  "labels": ["Sep 1", "Sep 2", "Sep 3", "Sep 4"],
+  "datasets": [{ "label": "Signups", "data": [{"value": 120}, {"value": 310}, {"value": 180}, {"value": 90}] }],
+  "markers": [
+    { "at": "Sep 2", "label": "Launch", "note": "Product Hunt launch" },
+    { "at": "Sep 4", "label": "Outage", "color": "Danger" }
+  ],
+  "extremes": true
+}
+```
+
+**Colour the line by the target** with `good` on it: `"Above"` draws the line and its fill green where it is above the target and red where it is below, so the story reads without the numbers; `"Below"` flips it for a metric where lower is better (churn, latency, spend). It applies to a single line that is not stacked.
+
+```json
+{
+  "labels": ["Jul", "Aug", "Sep"],
+  "datasets": [{ "label": "Churn", "data": [{"value": 2.4, "postfix": "%"}, {"value": 1.8, "postfix": "%"}, {"value": 2.1, "postfix": "%"}] }],
+  "target": { "value": 2, "label": "Churn limit", "good": "Below" }
+}
+```
+
 **Stack the areas** with `stacked: true` when the series are parts of one total in the same unit — visitors by channel, MRR by plan, requests by region. Each series is drawn as a band on top of the one before it, so the top edge is the total: put that total in `header.title`. The tooltip lists every part and the total. Do not stack series that do not add up (rates, averages, mixed units), and send no negative values.
 
 ```json
@@ -615,6 +702,8 @@ The canonical example shows a single dataset because colors and multi-series are
 ```
 
 In a stacked chart a `style: "Comparison"` series is never added to the stack: send the previous period's **total** and it is drawn as a dashed line against the top edge. `target` is measured against the total too, or against 0–100 on a 100% chart.
+
+**Mark the bucket still filling** with `lastIncomplete: true` when the last label is a period that has not ended — this week, this month, this quarter. The line's last stretch is dashed and its tooltip says "so far", so a month that is half over doesn't read as a crash. Leave it out and a chart whose last label is today's `YYYY-MM-DD` date is treated the same way on its own; `false` switches that off.
 
 
 
@@ -1271,6 +1360,9 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `line-smooth-clean` — **Smooth curve, no gridlines.** A longer trend read for its shape rather than its exact values — daily active users over two weeks on a wallboard.
 - `line-icon-hint` — **Chart with a title icon and an explanation.** A chart whose metric needs defining for the people reading it (who counts as an active user), with an icon that ties it to the KPI tiles beside it.
 - `line-color` — **Chart on a coloured card.** The trend a board is built around, given the brand colour so it reads as the headline chart rather than one card among many.
+- `line-target-colored` — **Line coloured by its target.** One metric judged against a limit or goal, where the reader should see on track or missing it before reading a number — churn under 2%, latency under an SLA, signups above a daily goal.
+- `line-markers` — **Events and the high and low on a trend.** A trend whose spikes and dips have known causes — a launch, a campaign, an outage — marked on the day they happened (up to 8 `markers`), with `extremes` printing the highest and lowest reading.
+- `line-so-far` — **This month so far.** A trend by week, month or quarter whose last period has not ended yet, so a half-over month doesn't read as a drop — send `lastIncomplete: true`.
 - `line-tabs` — **Tabs: switch the metric.** One chart the viewer flips between related metrics over the same days (visitors, signups, conversion) — up to 3 `tabs`, each a full LineChart `data`.
 
 ## Validation
@@ -1301,5 +1393,8 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Using a flat second series, or a header block, to show a goal — send `target: { "value": 50000, "label": "Q3 goal" }` instead. It draws one labelled line and keeps it on the chart even when every reading is below it.
 - Stacking series that do not add up — `stacked: true` says the top edge is a total. Rates, averages and series in different units are separate lines; leave `stacked` out.
 - Sending percentages to a 100% chart — with `stackedPercent: true` send the real values (users, dollars); the chart works out each part's share per column and still shows the value in the tooltip.
+- Leaving this month's (or this week's) point as an ordinary reading while the period is still running — the line appears to crash. Send `lastIncomplete: true` and its last stretch is drawn dashed, "so far".
+- Annotating an event with a second series, a point `note` nobody hovers, or the header — send `markers: [{ "at": "Sep 2", "label": "Launch" }]` and it is drawn on the chart at that reading. `at` must be one of `labels`.
+- Colouring readings red or green one by one to show a goal being missed — set `good` on the `target` (`"Above"`, or `"Below"` when lower is better) and the line is coloured by the side of the target it is on, fill included.
 - Sending a negative value to a stacked chart — bands cannot hang below zero, and the response fails validation. For gains and losses use a BarChart.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

@@ -6,7 +6,7 @@
 
 Your widget endpoint must be:
 
-- **Publicly reachable.** dashboardbase polls from its own infrastructure; localhost or private-network URLs do not work.
+- **Publicly reachable.** dashboardbase polls from its own infrastructure; localhost or private-network URLs do not work. While developing, expose `localhost` through ngrok — see `references/local-development.md`.
 - **HTTPS-only** with a valid (non-self-signed) TLS certificate. `http://` is rejected.
 - **DNS-stable.** Use a stable hostname; IP-only URLs are accepted but discouraged.
 - **Fast.** Aim for a p95 response time under 2 seconds. Hard timeout is 10 seconds per attempt.
