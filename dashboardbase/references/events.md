@@ -217,6 +217,6 @@ Events are fire-and-forget; the same event sent twice will appear twice. If your
 
 - **Hardcoding the secret in client-side code.** The secret authenticates the *sender*; it must stay server-side.
 - **Sending an event on every signal.** Reserve events for things humans care about in real time; routine logs belong in a Status or Table widget, not an event.
-- **Long `message`.** Keep it under ~100 characters; events are designed for glance-able notifications.
+- **Long `message`.** Keep it under ~100 characters; events are designed for glance-able notifications. A `message` over 280 characters is shortened to 280, ending in `…`, and an `emoji` over 32 characters is dropped. The call still succeeds.
 - **Guessing the webhook ID.** An unknown ID returns `404` and a wrong secret returns `401` — neither is silent, so check the status code before assuming the platform lost the event.
 - **Sending an event from a request that might still roll back.** Send after the work commits.
