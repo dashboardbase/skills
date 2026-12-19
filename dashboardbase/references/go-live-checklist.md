@@ -9,6 +9,7 @@ Walk through this list before declaring the integration ready.
 - [ ] Endpoint is reachable over `https://` (not `http://`) with a valid certificate.
 - [ ] DNS is stable; the hostname will not change.
 - [ ] No private-network or `localhost` URLs.
+- [ ] No ngrok URLs left: the editor's **⋮ → Datasources** shows no **ngrok** marker, and `baseUrl` in `.dashboardbase/<slug>.json` is the deployed host (`references/local-development.md` → "Switch to the live URL").
 - [ ] Endpoint responds in under 2 seconds p95, well under the 5-second hard timeout.
 
 ## Response correctness

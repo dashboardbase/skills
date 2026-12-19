@@ -106,7 +106,7 @@ For local development:
 ngrok http 3000
 ```
 
-Copy the `https://` URL ngrok prints (e.g. `https://abc123.ngrok.app`).
+Copy the `https://` URL ngrok prints (e.g. `https://abc123.ngrok.app`). A free URL changes when ngrok restarts, and request signing covers it — see `references/local-development.md` for a stable URL, the origin to verify against, and moving the board to your deployed URL later.
 
 ## Step 3 — Wire in dashboardbase
 

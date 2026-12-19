@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Show a block of free text with optional attribution — ideal for announcements, a message-of-the-day, the current on-call name, or a rotating quote. Pairs well with a TV wall.
+Show a block of free text with optional attribution — ideal for announcements, a message-of-the-day, the current on-call name, or a rotating quote — or a short written read of the numbers with a few bullet points. Pairs well with a TV wall.
 
 In a setup file, this widget's `type` is `text` (see `references/setup-files.md`).
 
@@ -264,6 +264,91 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         "additionalProperties": false
       },
       "nullable": true
+    },
+    "style": {
+      "enum": [
+        "Text",
+        "Insight"
+      ],
+      "type": "string",
+      "nullable": true
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "badge": {
+            "required": [
+              "text"
+            ],
+            "type": "object",
+            "properties": {
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "icon": {
+                "enum": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Star"
+                ],
+                "type": "string",
+                "nullable": true
+              },
+              "color": {
+                "enum": [
+                  "Success",
+                  "Warning",
+                  "Danger",
+                  "Blue",
+                  "Green",
+                  "Red",
+                  "Yellow",
+                  "Orange",
+                  "Light",
+                  "Dark",
+                  "Gray",
+                  "Gray1",
+                  "Gray3",
+                  "Gray4"
+                ],
+                "type": "string",
+                "nullable": true
+              },
+              "fill": {
+                "enum": [
+                  "Solid",
+                  "Clear",
+                  "Outline",
+                  "Dot"
+                ],
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "additionalProperties": false,
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false
@@ -333,7 +418,24 @@ readable there too.
 Every block in `headers` needs a `title` — an entry without one renders as an empty column, so it is
 rejected.
 
+## Multiple series
 
+**Write a summary** with `style: "Insight"`: `text` is the lead sentence, `points` adds up to 5 bullets under it — each `{ "text" }` with an optional `badge` after it — and `updatedAt` (an ISO 8601 time) prints when it was written. A small sparkle "Insight" tag sits above the lead. Your endpoint writes the words, with an LLM or a template; dashboardbase only draws them, as plain text — no Markdown.
+
+```json
+{
+  "style": "Insight",
+  "text": "Revenue is up on last month, carried by annual plans.",
+  "points": [
+    { "text": "Annual plans were 41% of new revenue", "badge": { "text": "+12 pts", "color": "Success" } },
+    { "text": "Churn held at 2.1%" },
+    { "text": "Refunds doubled after the price change", "badge": { "text": "Watch", "color": "Warning" } }
+  ],
+  "updatedAt": "2026-09-14T08:00:00Z"
+}
+```
+
+`points` and `updatedAt` are drawn in the plain style too, for release notes or a checklist that should not look like an insight.
 
 
 
@@ -401,6 +503,40 @@ A rotating quote with attribution — culture dashboards, kickoff screens.
 }
 ```
 
+### Insight summary
+
+A short written read of the numbers — a weekly summary, what changed and why — that your endpoint writes.
+
+```json
+{
+  "title": "This month",
+  "data": {
+    "text": "Revenue is up on last month, carried by annual plans.",
+    "style": "Insight",
+    "points": [
+      {
+        "text": "Annual plans were 41% of new revenue",
+        "badge": {
+          "text": "+12 pts",
+          "color": "Success"
+        }
+      },
+      {
+        "text": "Churn held at 2.1%"
+      },
+      {
+        "text": "Refunds doubled after the price change",
+        "badge": {
+          "text": "Watch",
+          "color": "Warning"
+        }
+      }
+    ],
+    "updatedAt": "2026-09-14T08:00:00+00:00"
+  }
+}
+```
+
 ### More examples
 
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
@@ -428,4 +564,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 - Leaving `text` empty — it is required and cannot be blank.
 - Putting the author inside `text` (e.g. `"— Ada"`) instead of the `author` field — attribution renders separately.
 - Using this for a single headline number — that's the KPI widget.
+- Writing bullets into `text` with `•`, `-` or line breaks — send them as `points`, which are laid out as a list and keep the lead sentence on its own.
+- Sending Markdown (`**bold**`, `[link](…)`) — text is drawn exactly as sent. Keep each point to one plain sentence; put a figure that needs emphasis in its `badge`.
+- Putting the time the summary was written in the text ("as of 8am") — send `updatedAt` and it is printed under the points in the viewer's own time.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

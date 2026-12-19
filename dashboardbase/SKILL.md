@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-18T06:33:42Z"
+  generated-at: "2026-12-19T12:27:07Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -111,6 +111,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
 4. **Choose an endpoint layout, then build or plan each endpoint.** Default to **one endpoint per widget** — dedicated endpoints can back the same widget on several dashboards, keep each handler to one response shape, and make wiring a single obvious step. Switch to **one shared endpoint** taking `?widget=<slug>` when the project is a single serverless function or one handler file, or when the user asks for it. Ask which they want when the project doesn't make it obvious, and load `references/endpoint-layout.md` before implementing the shared layout.
    - Endpoints already exist → wire them with mapping State A (existing widgets) or State B (new widgets); see `references/setup-files.md`.
    - You're building them now → implement them in the chosen layout using each widget's `references/<widget>.md`, then map with State B.
+   - The endpoints run on the developer's machine and aren't deployed yet → don't fall back to a stand-alone HTML page: expose them through ngrok and build the real board on that URL, then switch it to the deployed URL later. See `references/local-development.md`.
    - Endpoints can't be built yet → describe each widget with a State C `plan` mapping; the setup file still imports as the finished layout, each widget described, to implement later.
    - The endpoint can be built but its data source can't be reached yet → offer the user a choice: wait, or return realistic sample data in the right shape now (hardcoded, with a `TODO` naming the real source) so the dashboard is connected and looks finished today. Only on their say-so, and say at handover exactly which widgets show sample numbers — never pass them off as real.
 5. **Write the setup file** per `references/setup-files.md` and save it as `.dashboardbase/<dashboard-slug>.json` in the repo — named after the dashboard, never a generic `dashboard.json`. Write it as part of the build, as soon as the endpoint paths are settled; only the handover in step 7 waits for live endpoints. If that path already exists and describes a different dashboard, pick a distinct slug rather than overwriting it — two near-identical file names in one directory is the failure mode to avoid. That directory is also the first thing to read when you join an existing project: an existing setup file gives you the `baseUrl` and the path convention outright.
@@ -316,6 +317,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Adding **filters** — a customer, plan, region or status picker, a toggle or a search the viewer filters the board (or one widget) by | `references/filters.md` |
 | Adding **point details** (`?view=point`, the rows behind one reading of a chart, opened from its tooltip) | `references/point-details.md` |
 | Pushing **events / notifications / sounds** to a dashboard, or wiring an event webhook into an existing codebase | `references/events.md` |
+| Endpoints running on **localhost** — a live board through **ngrok** before deploying, a widget on an ngrok URL that stopped loading, or moving the board onto the deployed URL | `references/local-development.md` |
 | Production **hosting** / TLS / status codes / latency | `references/hosting-and-http.md` |
 | Endpoint returns 200 but widget is broken — **debugging** | `references/gotchas.md` |
 | Shipping to **production** | `references/go-live-checklist.md` |
@@ -458,4 +460,4 @@ Each has its own reference file under `references/` — see the filename list ab
 
 ---
 
-*Skill generated at `2026-12-18T06:33:42Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-19T12:27:07Z` from the dashboardbase API contract.*
