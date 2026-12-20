@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-19T12:27:07Z"
+  generated-at: "2026-12-19T18:32:52Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -284,7 +284,7 @@ Dashboards read dramatically better when every widget uses the styling surface t
 - **Echo the active date range in `header.subtitle`** when handling `?dateRange=` — it shows users their filter is applied.
 - **Keep axis labels on, and short.** LineChart and BarChart show the category labels by default; they stay level and thin themselves to fit, so a 30- or 90-day daily series reads fine. Send short labels (`"Sep 9"`, `"Mon"`, `"Jan"`), not timestamps. `ticksX: false` is for a sparkline-style tile with no room for an axis; `ticksY: true` adds value labels to the left.
 - **Leave the chart's look to the defaults.** A LineChart is filled, drawn with straight segments, shows dots only on a short series and carries faint value gridlines without being asked; a BarChart carries the same gridlines. `fill`, `smooth`, `points` and `grid` exist to opt out (or into curves) — omit them unless the developer asks for a different look.
-- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"min"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"` — a hairline pill with a coloured dot and neutral text.
+- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"min"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"` — a softly tinted pill with a coloured dot, its label in the same colour.
 - **Open a page with an equal stat strip.** Four to six numbers of the same weight (orders, sales, commission, refund rate) are one KPI with `header` + `headers` and `"strip": "Equal"` — every block the same size across the card, a hairline between each — not a row of separate tiles. Give each block a `label` (`"Orders"` above `"315"`), keep `subtitle` for the comparison (`"vs previous 30 days"`), and leave the widget's `title` out: the labels name the numbers. The default strip (`Headline`) is for a headline and its supporting figures above a chart.
 - **Say what a bar counts.** A `progress` (KPI goal, ProgressList row, table cell) shows its percentage unless `display` gives the endpoint's own figure — `"4,000"` reviews beside a ratings bar, `"57 projects"`. A `marker: { "value": 75, "label": "Benchmark 75%" }` draws a tick across the bar for the number it is measured against (a benchmark, last period, a target), on the bar's own scale.
 - **Keep a breakdown monochrome with the grey ramp.** Six neutrals run from the card's ink to the card: `Light`, `Gray1`, `Gray`, `Gray3`, `Gray4`, `Dark`. Colour a stacked or grouped chart's series (or a donut's slices) down that ramp and up to five parts stay distinct without a single hue — the calm look most product dashboards use. They follow the card like `Light` and `Dark` do, so the order holds on a light Scene. Save hues for the one series that should stand out.
@@ -460,4 +460,4 @@ Each has its own reference file under `references/` — see the filename list ab
 
 ---
 
-*Skill generated at `2026-12-19T12:27:07Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-19T18:32:52Z` from the dashboardbase API contract.*

@@ -315,6 +315,71 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         "additionalProperties": false
       },
       "nullable": true
+    },
+    "ticks": {
+      "title": "Tick marks",
+      "type": "boolean",
+      "default": false,
+      "nullable": true
+    },
+    "badge": {
+      "required": [
+        "text"
+      ],
+      "type": "object",
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "icon": {
+          "enum": [
+            "ArrowUp",
+            "ArrowDown",
+            "Star"
+          ],
+          "type": "string",
+          "nullable": true
+        },
+        "color": {
+          "enum": [
+            "Success",
+            "Warning",
+            "Danger",
+            "Blue",
+            "Green",
+            "Red",
+            "Yellow",
+            "Orange",
+            "Light",
+            "Dark",
+            "Gray",
+            "Gray1",
+            "Gray3",
+            "Gray4"
+          ],
+          "type": "string",
+          "nullable": true
+        },
+        "fill": {
+          "enum": [
+            "Solid",
+            "Clear",
+            "Outline",
+            "Dot"
+          ],
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "additionalProperties": false,
+      "nullable": true,
+      "x-placeholder": true
+    },
+    "label": {
+      "type": "string",
+      "nullable": true,
+      "x-placeholder": true
     }
   },
   "additionalProperties": false
@@ -392,7 +457,19 @@ readable there too.
 Every block in `headers` needs a `title` — an entry without one renders as an empty column, so it is
 rejected.
 
+## Multiple series
 
+**Dress the reading** with `badge` — the change since last time, drawn beside the number like a header's badge — and `label`, a short line under it (`"of 100 points"`). `ticks: true` rings the dial with a scale of tick marks, lit up to the reading — the look for a score.
+
+```json
+{
+  "ticks": true,
+  "value": { "value": 86 },
+  "maxValue": 100,
+  "badge": { "text": "+3", "icon": "ArrowUp", "color": "Green" },
+  "label": "of 100 points"
+}
+```
 
 
 
@@ -540,35 +617,32 @@ Progress toward a goal where the value can sit anywhere from 0 to the target.
 }
 ```
 
-### Capacity with a trend badge
+### Score with tick marks and a badge
 
-A capacity or quota dial where the recent change matters as much as the level — storage, seats, API quota used.
+A score out of a fixed total — sales performance, a health or NPS-style score — where the change since last time sits on the dial beside the number and the scale is spelled out under it.
 
 ```json
 {
-  "title": "Storage used",
+  "title": "Sales performance",
   "actions": [
     {
-      "title": "Manage storage",
+      "title": "Improve your score",
       "type": "link",
-      "url": "https://example.com/storage"
+      "url": "https://example.com/score"
     }
   ],
   "data": {
-    "header": {
-      "title": "412 GB",
-      "subtitle": "of 500 GB",
-      "badge": {
-        "text": "+18 GB",
-        "icon": "ArrowUp",
-        "color": "Warning"
-      }
-    },
     "value": {
-      "value": 82.4,
-      "postfix": "%"
+      "value": 86
     },
-    "maxValue": 100
+    "maxValue": 100,
+    "ticks": true,
+    "badge": {
+      "text": "+3",
+      "icon": "ArrowUp",
+      "color": "Green"
+    },
+    "label": "of 100 points"
   }
 }
 ```
@@ -578,6 +652,7 @@ A capacity or quota dial where the recent change matters as much as the level �
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
 
 - `gauge-contrast` — **Gauge on a contrast card.** A single reading lifted out of the board on a contrast card.
+- `gauge-storage-badge` — **Capacity with a trend badge.** A capacity or quota dial where the recent change matters as much as the level — storage, seats, API quota used.
 - `gauge-load-alert` — **Utilisation with a warning alert.** A utilisation dial nearing its ceiling — raise a warning alert before it maxes out.
 
 ## Validation
@@ -600,6 +675,7 @@ All values are case-sensitive (`"Success"`, not `"success"`).
 
 - Returning `value` outside `[0, maxValue]` — Dashboardbase will reject the response. Clamp upstream.
 - Setting `maxValue` to `0` — must be strictly greater than `0`.
+- Putting the change or the scale's meaning in `header` when it belongs on the dial — `badge` sits beside the reading and `label` under it (`"of 100 points"`).
 - Forgetting the `prefix`/`postfix` on `value` (e.g. `$` or `%`) — these go on `WidgetDataValue`, not on the header.
 - Returning `204` when the measured quantity is zero — send `value: 0` against the real `maxValue` instead. An empty dial reads as broken; a dial sitting at zero reads as "nothing yet". `204` is never the answer: an empty body cannot be parsed and renders the widget in an error state. Never signal emptiness with `maxValue: 0` either (that is rejected).
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.
