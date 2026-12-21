@@ -1,10 +1,10 @@
 ---
 name: dashboardbase
-description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, an event webhook). Covers the full workflow (design from a recipe or the project's data, choose widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting requirements, and a go-live checklist.
+description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, a webhook). Covers the full workflow (design from a recipe or the project's data, pick widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting requirements and a go-live checklist.
 license: Proprietary. Free to use; not open source. LICENSE has complete terms.
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-19T18:32:52Z"
+  generated-at: "2026-12-21T04:22:36Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -78,6 +78,7 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
 - **Table** (setup-file type `table`) — building a table / list / rows-and-columns widget.
 - **Text** (setup-file type `text`) — building a text / quote / announcement / message-of-the-day tile.
 - **Treemap** (setup-file type `treemap`) — building a treemap / share of a total split into many parts / revenue by product, spend by team, storage by folder.
+- **Uptime** (setup-file type `uptime`) — building a status page / uptime history per service.
 - **WorldMap** (setup-file type `map`) — building a world map / pins on a map / where offices, customers, servers or orders are / locations or countries around the world.
 
 <details>
@@ -306,7 +307,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Creating a **complete dashboard** from scratch | Follow "Creating a dashboard end-to-end" above, with `references/dashboard-recipes.md` for what goes on it and `references/setup-files.md` for layouts and the setup file |
 | **Deciding what goes on a dashboard** — the user named a domain, or only said "a dashboard" | `references/dashboard-recipes.md` |
 | The user has **no dashboardbase account** yet | "No dashboardbase account yet" above |
-| Building a **ActivityFeed / BarChart / Clock / Cohort / ContributionsGrid / Countdown / DonutChart / Funnel / GaugeChart / Image / KPI / LineChart / List / PieChart / ProgressList / Radar / Rings / Sankey / Scatter / Status / Table / Text / Treemap / WorldMap** endpoint | `references/<widget>.md` (e.g. `references/kpi.md`, `references/bar-chart.md`) |
+| Building a **ActivityFeed / BarChart / Clock / Cohort / ContributionsGrid / Countdown / DonutChart / Funnel / GaugeChart / Image / KPI / LineChart / List / PieChart / ProgressList / Radar / Rings / Sankey / Scatter / Status / Table / Text / Treemap / Uptime / WorldMap** endpoint | `references/<widget>.md` (e.g. `references/kpi.md`, `references/bar-chart.md`) |
 | Writing a **setup file** (declarative dashboard config) | `references/setup-files.md` (and `assets/setup-file.schema.json` for full schema) |
 | **Handing a finished dashboard to the user** — a setup link they click, or the file they upload | `references/setup-files.md` → "How to load your setup file into dashboardbase" |
 | Deciding between **one endpoint per widget** and **one shared endpoint** (`?widget=`) | `references/endpoint-layout.md` |
@@ -323,7 +324,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Shipping to **production** | `references/go-live-checklist.md` |
 | **First-time** users wanting an extended walkthrough | `references/quickstart.md` |
 
-The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.md`, `cohort.md`, `contributions-grid.md`, `countdown.md`, `donut-chart.md`, `funnel.md`, `gauge-chart.md`, `image.md`, `kpi.md`, `line-chart.md`, `list.md`, `pie-chart.md`, `progress-list.md`, `radar.md`, `rings.md`, `sankey.md`, `scatter.md`, `status.md`, `table.md`, `text.md`, `treemap.md`, `world-map.md`.
+The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.md`, `cohort.md`, `contributions-grid.md`, `countdown.md`, `donut-chart.md`, `funnel.md`, `gauge-chart.md`, `image.md`, `kpi.md`, `line-chart.md`, `list.md`, `pie-chart.md`, `progress-list.md`, `radar.md`, `rings.md`, `sankey.md`, `scatter.md`, `status.md`, `table.md`, `text.md`, `treemap.md`, `uptime.md`, `world-map.md`.
 
 ## Always-true rules (no need to read anything to apply these)
 
@@ -454,10 +455,11 @@ Unlike the styling enums above, alert levels are **lowercase**:
 - Table
 - Text
 - Treemap
+- Uptime
 - WorldMap
 
 Each has its own reference file under `references/` — see the filename list above.
 
 ---
 
-*Skill generated at `2026-12-19T18:32:52Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-21T04:22:36Z` from the dashboardbase API contract.*
