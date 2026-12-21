@@ -176,7 +176,8 @@
                   "sankey",
                   "rings",
                   "map",
-                  "feed"
+                  "feed",
+                  "uptime"
                 ],
                 "description": "Widget type."
               },
@@ -274,7 +275,8 @@
                   "sankey",
                   "rings",
                   "map",
-                  "feed"
+                  "feed",
+                  "uptime"
                 ],
                 "description": "Widget type."
               },
@@ -425,7 +427,8 @@
                   "sankey",
                   "rings",
                   "map",
-                  "feed"
+                  "feed",
+                  "uptime"
                 ],
                 "description": "Widget type."
               },
