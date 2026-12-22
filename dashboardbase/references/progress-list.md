@@ -321,5 +321,6 @@ The contract enforces the constraints declared in the schema above (required fie
 - Formatting the count into the label (`"5 stars (4,000)"`) when the row should show it instead of a percentage — send `display: "4,000"` and it replaces the percentage on the right.
 - Drawing a benchmark as a second row — send `marker: { "value": 75, "label": "Benchmark 75%" }` on the row and it is drawn as a tick across the bar, with its label under it.
 - Sending `value` greater than `max`, or a `max` of `0` — when `max` is set it must be `> 0` and `0 <= value <= max`.
+- Sending the parts of one total as rows — each row here fills against its own `max`. Parts that share one limit (what is using the disk, the budget, the context window) belong in the Breakdown widget, which stacks them on a single bar.
 - Using this for a single bar — a single goal bar belongs on the KPI widget's `progress` field.
 - Sending more than 6 header blocks — `header` and `headers` together may hold at most 6, one per pair of grid columns. Everything past the sixth is a validation error, not a silent truncation.

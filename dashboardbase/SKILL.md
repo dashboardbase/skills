@@ -1,10 +1,10 @@
 ---
 name: dashboardbase
-description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, a webhook). Covers the full workflow (design from a recipe or the project's data, pick widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting requirements and a go-live checklist.
+description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Breakdown, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, a webhook). Covers the full workflow (design from a recipe or the project's data, pick widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting and a go-live checklist.
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-22T10:38:24Z"
+  generated-at: "2026-12-22T11:16:21Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -39,6 +39,7 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
    | "How do a few categories or periods compare?" | **BarChart** — stacked for parts of a total | A pie with more than 6 slices |
    | "How is one total split?" (2–6 parts) | **DonutChart** or **PieChart** | Either, for values that don't sum to a whole |
    | "How is one total split?" (6–40 parts) | **Treemap** — real amounts; tiles sized and shaded for you | A donut with 15 slices |
+   | "What is using it up?" — parts of a quota, a budget, a context window, a disk | **Breakdown** — raw amounts and a `max`; one split bar over a list with every share | A DonutChart, which has no room for what is left |
    | "How do two measures relate? Who is the outlier?" | **Scatter** — `size` on each point makes it a bubble chart | A Table of pairs nobody can compare |
    | "How does one profile score across 3–8 dimensions?" | **Radar** — a second series is the dashed reference | A BarChart with one bar per dimension in different units |
    | "How many of each signup cohort stay?" | **Cohort** — real counts, first value the cohort size | A LineChart per cohort |
@@ -287,6 +288,7 @@ Load only what the current task needs — these files are progressive disclosure
 | --- | --- | --- |
 | ActivityFeed | `feed` | `references/activity-feed.md` |
 | BarChart | `bar` | `references/bar-chart.md` |
+| Breakdown | `breakdown` | `references/breakdown.md` |
 | Clock | `clock` | `references/clock.md` |
 | Cohort | `cohort` | `references/cohort.md` |
 | ContributionsGrid | `contributions` | `references/contributions-grid.md` |
@@ -356,4 +358,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-22T10:38:24Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-22T11:16:21Z` from the dashboardbase API contract.*

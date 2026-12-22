@@ -23,7 +23,7 @@ Everything here is opt-in. Apply it to the widgets the user named, and leave the
 
 ## Colour in charts
 
-- Give each series its own `color` on the dataset: `Success`, `Warning`, `Danger`, `Blue`, `Green`, `Red`, `Yellow`, `Orange`, `Light`, `Dark`, `Gray`, `Gray1`, `Gray3`, or `Gray4`. A Pie or Donut takes a list, one per slice.
+- Give each series its own `color` on the dataset: `Success`, `Warning`, `Danger`, `Blue`, `Green`, `Red`, `Yellow`, `Orange`, `Light`, `Dark`, `Gray`, `Gray1`, `Gray3`, or `Gray4`. A Pie or Donut takes a list, one per slice. A Breakdown takes `color` on an item, for its segment and its swatch.
 - `Light`, `Gray1`, `Gray`, `Gray3`, `Gray4`, `Dark` are a neutral ramp from the card's ink to the card, for up to five parts in a chosen order without a hue.
 - **Highlight one value:** colour a BarChart's dataset `Gray` and the last point `Light`. A dataset's `style` hatches its bars (`Striped`) or draws a dashed outline (`Outline`), and one value's `style` overrides it: striped past months, the current one `Solid` in `Light`, forecast months `Outline`.
 - In a Table, `progress` (`{ "value": 86 }`) draws an inline bar with its percentage, and `bar` a quiet ranking bar behind the row.

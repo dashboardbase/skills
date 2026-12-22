@@ -68,7 +68,7 @@ For an API, a backend or infrastructure. Layout: *Starter Kit*. This is the reci
 | Response time | `kpi` | `x:6 y:0` | `w:3 h:1` | Average or p95 latency, badge vs previous | Queue depth |
 | Error rate | `kpi` | `x:9 y:0` | `w:3 h:1` | Errors ÷ requests; badge `Danger` when rising; `alert` above the threshold | Open incidents |
 | Requests and errors | `line` | `x:0 y:1` | `w:8 h:5` | Error rate (or latency) over time; `target` for the SLA line | `bar` with a `Line` rate on the right axis |
-| Capacity | `progress` | `x:8 y:1` | `w:4 h:5` | Disk, memory, quota — each as used ÷ limit | `table`: recent incidents |
+| Capacity | `progress` | `x:8 y:1` | `w:4 h:5` | Disk, memory, quota — each as used ÷ limit | `breakdown`: what is using the disk, with the free space left; `table`: recent incidents |
 
 ## Product / mobile app
 
@@ -81,7 +81,7 @@ For usage analytics. Layout: *Starter Kit*.
 | Conversion to paid | `kpi` | `x:6 y:0` | `w:3 h:1` | Paid ÷ signups | Activation rate |
 | Crash-free sessions | `kpi` | `x:9 y:0` | `w:3 h:1` | Percentage; badge `Danger` when it drops | App rating |
 | Sessions started | `line` | `x:0 y:1` | `w:8 h:5` | Sessions per day | `contributions`: activity per day over months |
-| Platform split | `donut` | `x:8 y:1` | `w:4 h:5` | iOS / Android / web share | `table`: most-used features |
+| Platform split | `donut` | `x:8 y:1` | `w:4 h:5` | iOS / Android / web share | `table`: most-used features; `breakdown`: AI tokens or storage by feature against the plan's quota |
 
 ## Business overview / client report
 
@@ -94,7 +94,7 @@ For a founder, a team lead or a client who wants "how is it doing" on one screen
 | Open issues | `kpi` | `x:6 y:0` | `w:3 h:1` | Open tickets; badge `Danger` when rising | Unpaid invoices |
 | App health | `status` | `x:9 y:0` | `w:3 h:1` | `Ok` when it is up, `Error` when it is not | `countdown` to a launch |
 | Activity over time | `line` | `x:0 y:1` | `w:8 h:5` | The core activity per day for the range | `bar`: per week or per month |
-| Goals | `progress` | `x:8 y:1` | `w:4 h:5` | Quarterly goals, each as current ÷ target | `table`: latest customers |
+| Goals | `progress` | `x:8 y:1` | `w:4 h:5` | Quarterly goals, each as current ÷ target | `breakdown`: spend by category against the budget; `table`: latest customers |
 
 ## Wallboard (office TV)
 

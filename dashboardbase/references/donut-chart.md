@@ -306,6 +306,7 @@ The contract enforces the constraints declared in the schema above (required fie
 ## Common mistakes
 
 - Treating `color` as a single value — for Donut it is a list of `WidgetDataColor`, one per slice.
+- Drawing a limit as a slice (`"Free"`, `"Remaining"`) — a donut has no capacity. Parts of a quota, budget or context window belong in the Breakdown widget, whose `max` and `remainder` draw what is left.
 - Negative values produce undefined rendering — pass only non-negative numbers.
 - Mismatched lengths between `labels`, `data`, and `color` arrays.
 - Sending `datasets: []` when there is nothing to break down — it is rejected. Do not reach for `204` either: an empty body cannot be parsed and renders the widget in an error state. Return `200` with a single placeholder slice (e.g. label `"No data"`, value `0`) so the widget says so plainly.

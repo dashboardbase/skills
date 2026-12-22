@@ -1,0 +1,401 @@
+{
+  "required": [
+    "items"
+  ],
+  "type": "object",
+  "properties": {
+    "header": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "align": {
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "badge": {
+          "required": [
+            "text"
+          ],
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "icon": {
+              "enum": [
+                "ArrowUp",
+                "ArrowDown",
+                "Star",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "color": {
+              "enum": [
+                "Success",
+                "Warning",
+                "Danger",
+                "Blue",
+                "Green",
+                "Red",
+                "Yellow",
+                "Orange",
+                "Light",
+                "Dark",
+                "Gray",
+                "Gray1",
+                "Gray3",
+                "Gray4",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fill": {
+              "enum": [
+                "Solid",
+                "Clear",
+                "Outline",
+                "Dot",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "color": {
+          "enum": [
+            "Success",
+            "Warning",
+            "Danger",
+            "Blue",
+            "Green",
+            "Red",
+            "Yellow",
+            "Orange",
+            "Light",
+            "Dark",
+            "Gray",
+            "Gray1",
+            "Gray3",
+            "Gray4",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size": {
+          "enum": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "maxLength": 24,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "maxLength": 40,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "items": {
+      "maxItems": 24,
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "required": [
+          "label",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "maxLength": 60,
+            "minLength": 1,
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          },
+          "display": {
+            "maxLength": 24,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "excluded": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-placeholder": true
+    },
+    "max": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double",
+      "x-placeholder": true
+    },
+    "remainder": {
+      "required": [
+        "label"
+      ],
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "label": {
+          "maxLength": 60,
+          "minLength": 1,
+          "type": "string"
+        },
+        "display": {
+          "maxLength": 24,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-placeholder": true
+    },
+    "headers": {
+      "maxItems": 6,
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "align": {
+            "enum": [
+              "Left",
+              "Center",
+              "Right",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "badge": {
+            "required": [
+              "text"
+            ],
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "text": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "icon": {
+                "enum": [
+                  "ArrowUp",
+                  "ArrowDown",
+                  "Star",
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "color": {
+                "enum": [
+                  "Success",
+                  "Warning",
+                  "Danger",
+                  "Blue",
+                  "Green",
+                  "Red",
+                  "Yellow",
+                  "Orange",
+                  "Light",
+                  "Dark",
+                  "Gray",
+                  "Gray1",
+                  "Gray3",
+                  "Gray4",
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fill": {
+                "enum": [
+                  "Solid",
+                  "Clear",
+                  "Outline",
+                  "Dot",
+                  null
+                ],
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "color": {
+            "enum": [
+              "Success",
+              "Warning",
+              "Danger",
+              "Blue",
+              "Green",
+              "Red",
+              "Yellow",
+              "Orange",
+              "Light",
+              "Dark",
+              "Gray",
+              "Gray1",
+              "Gray3",
+              "Gray4",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "enum": [
+              "S",
+              "M",
+              "L",
+              "XL",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "maxLength": 24,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "maxLength": 40,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
