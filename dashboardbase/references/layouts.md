@@ -70,8 +70,8 @@ Sizes are for a desktop screen; a taller window shows more. Content past the bot
 | Slot role | Recommended widgets |
 | --- | --- |
 | `Kpi` | Clock, Countdown, GaugeChart, KPI, Rings, Status |
-| `Primary` | ActivityFeed, BarChart, Cohort, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Radar, Sankey, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
+| `Primary` | ActivityFeed, BarChart, Breakdown, Cohort, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Radar, Sankey, Scatter, Table, Text, Treemap, Uptime, WorldMap |
+| `Secondary` | ActivityFeed, BarChart, Breakdown, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
 
 ### Recommended widget sizes
 
@@ -82,6 +82,7 @@ tile has no room for its axis. Prefer the default when nothing else dictates the
 | --- | --- | --- | --- |
 | ActivityFeed | `w:3 h:3` | `w:4 h:5` | Secondary, Primary |
 | BarChart | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
+| Breakdown | `w:3 h:3` | `w:4 h:5` | Secondary, Primary |
 | Clock | `w:2 h:1` | `w:3 h:1` | Kpi, Secondary |
 | Cohort | `w:6 h:4` | `w:8 h:5` | Primary |
 | ContributionsGrid | `w:6 h:3` | `w:12 h:3` | Primary, Secondary |
