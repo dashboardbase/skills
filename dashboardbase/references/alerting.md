@@ -89,7 +89,7 @@ Worth knowing before you promise the user something the platform does not do:
 - [ ] `alert` is at the envelope level, with `active`, `level` and `message` all present.
 - [ ] `level` is lowercase.
 - [ ] The alert clears — verify the endpoint returns `active: false` (or no `alert`) when the metric is healthy.
-- [ ] The response validates with `validate_widget_response`, or `data` validates against `assets/schemas/<widget>.json`.
+- [ ] The response validates with `validate_widget_response`, or with the public validator (`SKILL.md` → step 6).
 - [ ] The user has enabled alerts on that widget in the editor.
 - [ ] The dashboard is published, not a draft.
 - [ ] The people who should hear about it have alert notifications switched on.

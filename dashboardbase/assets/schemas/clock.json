@@ -2,33 +2,44 @@
   "type": "object",
   "properties": {
     "timeZone": {
-      "type": "string",
-      "nullable": true
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "hourCycle": {
-      "type": "integer",
-      "format": "int32",
-      "nullable": true
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
     },
     "showDate": {
       "title": "Show date",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
     },
     "label": {
-      "type": "string",
-      "nullable": true
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "mode": {
       "enum": [
         "Text",
         "Digital",
-        "Analog"
+        "Analog",
+        null
       ],
-      "type": "string",
-      "title": "Clock face",
-      "nullable": true
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Clock face"
     }
   },
   "additionalProperties": false

@@ -52,9 +52,8 @@ const widgets = {
   "top-customers":  (range) => buildTopCustomers(range),
 };
 
-app.get("/api/v1/dashboard/widget", async (req, res) => {
-  if (req.get("x-api-key") !== process.env.DASHBOARDBASE_KEY) return res.sendStatus(401);
-
+// verifyDashboardbase: the verifier for the method you chose, from references/authentication.md.
+app.get("/api/v1/dashboard/widget", verifyDashboardbase, async (req, res) => {
   const build = widgets[req.query.widget];
   if (!build) return res.status(400).json({ error: `Unknown widget '${req.query.widget}'` });
 

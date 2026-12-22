@@ -14,357 +14,110 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "services"
-  ],
+  "required": ["services"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "services": {
       "maxItems": 24,
       "type": "array",
       "items": {
-        "required": [
-          "history",
-          "label"
-        ],
+        "required": ["history", "label"],
         "type": "object",
         "properties": {
-          "label": {
-            "maxLength": 60,
-            "minLength": 1,
-            "type": "string"
-          },
+          "label": { "maxLength": 60, "minLength": 1, "type": "string" },
           "history": {
             "maxItems": 120,
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "status": {
-                  "enum": [
-                    "Ok",
-                    "Error",
-                    "Warning"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                },
-                "label": {
-                  "maxLength": 80,
-                  "type": "string",
-                  "nullable": true
-                },
+                "status": { "enum": ["Ok", "Error", "Warning", null], "type": ["string", "null"] },
+                "label": { "maxLength": 80, "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 }
               },
               "additionalProperties": false
             }
           },
-          "value": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
+          "value": { "maxLength": 24, "type": ["string", "null"] },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           }
         },
         "additionalProperties": false
       },
       "x-placeholder": true
     },
-    "status": {
-      "enum": [
-        "Ok",
-        "Error",
-        "Warning"
-      ],
-      "type": "string",
-      "nullable": true
-    },
+    "status": { "enum": ["Ok", "Error", "Warning", null], "type": ["string", "null"] },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "startLabel": {
-      "maxLength": 24,
-      "type": "string",
-      "nullable": true
-    },
-    "endLabel": {
-      "maxLength": 24,
-      "type": "string",
-      "nullable": true
-    }
+    "startLabel": { "maxLength": 24, "type": ["string", "null"] },
+    "endLabel": { "maxLength": 24, "type": ["string", "null"] }
   },
   "additionalProperties": false
 }
@@ -375,1125 +128,391 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "System status",
-  "actions": [
-    {
-      "title": "Open Status Page",
-      "type": "link",
-      "url": "https://example.com/status-page"
-    }
-  ],
+  "actions": [{ "title": "Open Status Page", "type": "link", "url": "https://example.com/status-page" }],
   "data": {
-    "header": {
-      "title": "All systems operational",
-      "subtitle": "Last incident 12 days ago"
-    },
+    "header": { "title": "All systems operational", "subtitle": "Last incident 12 days ago" },
     "services": [
       {
         "label": "API",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Warning",
-            "label": "Elevated latency for 40 min"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Warning", "label": "Elevated latency for 40 min" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" }
         ],
         "value": "99.98% uptime"
       },
       {
         "label": "Dashboard",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" }
         ],
         "value": "100% uptime"
       },
       {
         "label": "Webhooks",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Warning",
-            "label": "Delayed deliveries for 1 h"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Error",
-            "label": "Deliveries failed for 2 h"
-          },
-          {
-            "status": "Warning",
-            "label": "Retrying backlog"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Warning", "label": "Delayed deliveries for 1 h" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Error", "label": "Deliveries failed for 2 h" },
+          { "status": "Warning", "label": "Retrying backlog" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" }
         ],
         "value": "99.91% uptime"
       },
       {
         "label": "Notifications",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Warning",
-            "label": "Push delays for 15 min"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Warning", "label": "Push delays for 15 min" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" }
         ],
         "value": "99.99% uptime"
       }
@@ -1582,383 +601,103 @@ The same status page in status colours — give every `history` point a `color` 
 ```json
 {
   "title": "System status",
-  "actions": [
-    {
-      "title": "Open Status Page",
-      "type": "link",
-      "url": "https://example.com/status-page"
-    }
-  ],
+  "actions": [{ "title": "Open Status Page", "type": "link", "url": "https://example.com/status-page" }],
   "data": {
-    "header": {
-      "title": "All systems operational",
-      "subtitle": "Last incident 12 days ago"
-    },
+    "header": { "title": "All systems operational", "subtitle": "Last incident 12 days ago" },
     "services": [
       {
         "label": "API",
         "history": [
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Warning",
-            "label": "Elevated latency for 40 min",
-            "color": "Warning"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          }
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Warning", "label": "Elevated latency for 40 min", "color": "Warning" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" }
         ],
         "value": "99.98% uptime",
         "color": "Success"
@@ -1966,366 +705,96 @@ The same status page in status colours — give every `history` point a `color` 
       {
         "label": "Dashboard",
         "history": [
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          }
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" }
         ],
         "value": "100% uptime",
         "color": "Success"
@@ -2333,369 +802,96 @@ The same status page in status colours — give every `history` point a `color` 
       {
         "label": "Webhooks",
         "history": [
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Warning",
-            "label": "Delayed deliveries for 1 h",
-            "color": "Warning"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Error",
-            "label": "Deliveries failed for 2 h",
-            "color": "Danger"
-          },
-          {
-            "status": "Warning",
-            "label": "Retrying backlog",
-            "color": "Warning"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          }
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Warning", "label": "Delayed deliveries for 1 h", "color": "Warning" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Error", "label": "Deliveries failed for 2 h", "color": "Danger" },
+          { "status": "Warning", "label": "Retrying backlog", "color": "Warning" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" }
         ],
         "value": "99.91% uptime",
         "color": "Success"
@@ -2703,367 +899,96 @@ The same status page in status colours — give every `history` point a `color` 
       {
         "label": "Notifications",
         "history": [
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Warning",
-            "label": "Push delays for 15 min",
-            "color": "Warning"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          },
-          {
-            "status": "Ok",
-            "color": "Success"
-          }
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Warning", "label": "Push delays for 15 min", "color": "Warning" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" },
+          { "status": "Ok", "color": "Success" }
         ],
         "value": "99.99% uptime",
         "color": "Success"
@@ -3081,175 +1006,67 @@ A short-range strip — one bar per hour, captioned with `startLabel` / `endLabe
 ```json
 {
   "title": "Last 24 hours",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
   "data": {
-    "header": {
-      "title": "Degraded",
-      "subtitle": "Queue is catching up"
-    },
+    "header": { "title": "Degraded", "subtitle": "Queue is catching up" },
     "services": [
       {
         "label": "API",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" }
         ],
         "value": "112 ms"
       },
       {
         "label": "Queue",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Warning",
-            "label": "Backlog growing"
-          },
-          {
-            "status": "Warning",
-            "label": "Backlog growing"
-          },
-          {
-            "status": "Warning",
-            "label": "Backlog growing"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Warning", "label": "Backlog growing" },
+          { "status": "Warning", "label": "Backlog growing" },
+          { "status": "Warning", "label": "Backlog growing" }
         ],
         "value": "1.2k jobs"
       }
@@ -3268,110 +1085,42 @@ A single service in an outage with no header — the dot and the word beside it 
 ```json
 {
   "title": "Payments",
-  "actions": [
-    {
-      "title": "Open Incident",
-      "type": "link",
-      "url": "https://example.com/incidents"
-    }
-  ],
+  "actions": [{ "title": "Open Incident", "type": "link", "url": "https://example.com/incidents" }],
   "data": {
     "services": [
       {
         "label": "Card payments",
         "history": [
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Ok"
-          },
-          {
-            "status": "Warning",
-            "label": "Elevated declines"
-          },
-          {
-            "status": "Error",
-            "label": "Card payments failing"
-          }
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Ok" },
+          { "status": "Warning", "label": "Elevated declines" },
+          { "status": "Error", "label": "Card payments failing" }
         ],
         "value": "Down"
       }
@@ -3383,19 +1132,7 @@ A single service in an outage with no header — the dot and the word beside it 
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/uptime.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

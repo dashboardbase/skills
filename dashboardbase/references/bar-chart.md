@@ -14,461 +14,141 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "datasets"
-  ],
+  "required": ["datasets"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "labels": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "nullable": true
-    },
+    "labels": { "type": ["array", "null"], "items": { "type": "string" } },
     "datasets": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "required": [
-          "label"
-        ],
+        "required": ["label"],
         "type": "object",
         "properties": {
           "data": {
-            "type": "array",
+            "type": ["array", "null"],
             "items": {
-              "required": [
-                "value"
-              ],
+              "required": ["value"],
               "type": "object",
               "properties": {
-                "value": {
-                  "type": "number",
-                  "format": "double"
-                },
-                "prefix": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "postfix": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "note": {
-                  "type": "string",
-                  "nullable": true
-                },
+                "value": { "type": "number", "format": "double" },
+                "prefix": { "type": ["string", "null"] },
+                "postfix": { "type": ["string", "null"] },
+                "note": { "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 },
-                "style": {
-                  "enum": [
-                    "Solid",
-                    "Striped",
-                    "Outline"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                }
+                "style": { "enum": ["Solid", "Striped", "Outline", null], "type": ["string", "null"] }
               },
               "additionalProperties": false
             },
-            "nullable": true,
             "x-placeholder": true
           },
-          "label": {
-            "minLength": 1,
-            "type": "string"
-          },
+          "label": { "minLength": 1, "type": "string" },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "type": {
-            "enum": [
-              "Bar",
-              "Line"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "axis": {
-            "enum": [
-              "Left",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "style": {
-            "enum": [
-              "Solid",
-              "Striped",
-              "Outline"
-            ],
-            "type": "string",
-            "nullable": true
-          }
+          "type": { "enum": ["Bar", "Line", null], "type": ["string", "null"] },
+          "axis": { "enum": ["Left", "Right", null], "type": ["string", "null"] },
+          "style": { "enum": ["Solid", "Striped", "Outline", null], "type": ["string", "null"] }
         },
         "additionalProperties": false
       }
     },
-    "ticksX": {
-      "title": "Category labels",
-      "type": "boolean",
-      "nullable": true
-    },
-    "ticksY": {
-      "title": "Value labels",
-      "type": "boolean",
-      "nullable": true
-    },
-    "indexAxis": {
-      "enum": [
-        "x",
-        "y"
-      ],
-      "type": "string",
-      "title": "Bar direction",
-      "nullable": true
-    },
+    "ticksX": { "title": "Category labels", "type": ["boolean", "null"] },
+    "ticksY": { "title": "Value labels", "type": ["boolean", "null"] },
+    "indexAxis": { "enum": ["x", "y", null], "type": ["string", "null"], "title": "Bar direction" },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "grid": {
-      "title": "Gridlines",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
+    "grid": { "title": "Gridlines", "type": ["boolean", "null"], "default": true },
     "target": {
-      "required": [
-        "value"
-      ],
-      "type": "object",
+      "required": ["value"],
+      "type": ["object", "null"],
       "properties": {
-        "value": {
-          "type": "number",
-          "format": "double"
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        },
-        "good": {
-          "enum": [
-            "Above",
-            "Below"
-          ],
-          "type": "string",
-          "title": "Colour by target",
-          "nullable": true
-        }
+        "value": { "type": "number", "format": "double" },
+        "label": { "maxLength": 40, "type": ["string", "null"] },
+        "good": { "enum": ["Above", "Below", null], "type": ["string", "null"], "title": "Colour by target" }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "stacked": {
-      "title": "Stacked bars",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    },
+    "stacked": { "title": "Stacked bars", "type": ["boolean", "null"], "default": false },
     "barWidth": {
-      "enum": [
-        "Regular",
-        "Slim"
-      ],
-      "type": "string",
+      "enum": ["Regular", "Slim", null],
+      "type": ["string", "null"],
       "title": "Bar width",
-      "default": "Regular",
-      "nullable": true
+      "default": "Regular"
     },
     "barShape": {
-      "enum": [
-        "Rounded",
-        "Pill"
-      ],
-      "type": "string",
+      "enum": ["Rounded", "Pill", null],
+      "type": ["string", "null"],
       "title": "Bar ends",
-      "default": "Rounded",
-      "nullable": true
+      "default": "Rounded"
     },
-    "lastIncomplete": {
-      "type": "boolean",
-      "nullable": true,
-      "x-placeholder": true
-    }
+    "lastIncomplete": { "type": ["boolean", "null"], "x-placeholder": true }
   },
   "additionalProperties": false
 }
@@ -479,76 +159,21 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Monthly Sales",
-  "actions": [
-    {
-      "title": "View Details",
-      "type": "link",
-      "url": "https://example.com/barchart-details"
-    }
-  ],
+  "actions": [{ "title": "View Details", "type": "link", "url": "https://example.com/barchart-details" }],
   "data": {
     "header": {
       "title": "644",
       "subtitle": "Last 6 months",
-      "badge": {
-        "text": "-42%",
-        "icon": "ArrowDown",
-        "color": "Danger"
-      }
+      "badge": { "text": "-42%", "icon": "ArrowDown", "color": "Danger" }
     },
-    "labels": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-    ],
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     "datasets": [
       {
-        "data": [
-          {
-            "value": 65
-          },
-          {
-            "value": 59
-          },
-          {
-            "value": 80
-          },
-          {
-            "value": 81
-          },
-          {
-            "value": 56
-          },
-          {
-            "value": 55
-          }
-        ],
+        "data": [{ "value": 65 }, { "value": 59 }, { "value": 80 }, { "value": 81 }, { "value": 56 }, { "value": 55 }],
         "label": "Online"
       },
       {
-        "data": [
-          {
-            "value": 28
-          },
-          {
-            "value": 48
-          },
-          {
-            "value": 40
-          },
-          {
-            "value": 19
-          },
-          {
-            "value": 86
-          },
-          {
-            "value": 27
-          }
-        ],
+        "data": [{ "value": 28 }, { "value": 48 }, { "value": 40 }, { "value": 19 }, { "value": 86 }, { "value": 27 }],
         "label": "In store"
       }
     ]
@@ -614,8 +239,8 @@ The canonical example shows two datasets ("Online" and "In store") with no expli
 {
   "labels": ["Jan", "Feb"],
   "datasets": [
-    { "label": "Online", "color": "Blue", "data": [{"value": 65}, {"value": 59}] },
-    { "label": "In store", "color": "Green", "data": [{"value": 28}, {"value": 48}] }
+    { "label": "Online", "data": [{"value": 65}, {"value": 59}] },
+    { "label": "In store", "data": [{"value": 28}, {"value": 48}] }
   ]
 }
 ```
@@ -695,61 +320,25 @@ A run of months where this month is the headline — dark bars with the current 
 ```json
 {
   "title": "Subscriptions",
-  "actions": [
-    {
-      "title": "Subscribers",
-      "type": "link",
-      "url": "https://example.com/subscribers"
-    }
-  ],
+  "actions": [{ "title": "Subscribers", "type": "link", "url": "https://example.com/subscribers" }],
   "data": {
     "header": {
       "title": "+4,850",
       "subtitle": "vs last month",
-      "badge": {
-        "text": "+18.1%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+18.1%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov"
-    ],
+    "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 3100
-          },
-          {
-            "value": 3900
-          },
-          {
-            "value": 2700
-          },
-          {
-            "value": 3600
-          },
-          {
-            "value": 2500
-          },
-          {
-            "value": 3000
-          },
-          {
-            "value": 3800
-          },
-          {
-            "value": 4850,
-            "color": "Light"
-          }
+          { "value": 3100 },
+          { "value": 3900 },
+          { "value": 2700 },
+          { "value": 3600 },
+          { "value": 2500 },
+          { "value": 3000 },
+          { "value": 3800 },
+          { "value": 4850, "color": "Light" }
         ],
         "label": "New subscribers",
         "color": "Gray"
@@ -768,133 +357,45 @@ Money in and money out per period on one chart — inflow rising above zero, out
 ```json
 {
   "title": "Cash flow",
-  "actions": [
-    {
-      "title": "Statements",
-      "type": "link",
-      "url": "https://example.com/cash-flow"
-    }
-  ],
+  "actions": [{ "title": "Statements", "type": "link", "url": "https://example.com/cash-flow" }],
   "data": {
     "header": {
       "title": "$608,000",
       "subtitle": "Net inflow vs last year",
-      "badge": {
-        "text": "+87.7%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+87.7%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Q1 '22",
-      "Q2 '22",
-      "Q3 '22",
-      "Q4 '22",
-      "Q1 '23",
-      "Q2 '23",
-      "Q3 '23",
-      "Q4 '23",
-      "Q1 '24",
-      "Q2 '24",
-      "Q3 '24"
-    ],
+    "labels": ["Q1 '22", "Q2 '22", "Q3 '22", "Q4 '22", "Q1 '23", "Q2 '23", "Q3 '23", "Q4 '23", "Q1 '24", "Q2 '24", "Q3 '24"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 31000,
-            "prefix": "$"
-          },
-          {
-            "value": 38000,
-            "prefix": "$"
-          },
-          {
-            "value": 41000,
-            "prefix": "$"
-          },
-          {
-            "value": 46000,
-            "prefix": "$"
-          },
-          {
-            "value": 44000,
-            "prefix": "$"
-          },
-          {
-            "value": 55000,
-            "prefix": "$"
-          },
-          {
-            "value": 60000,
-            "prefix": "$"
-          },
-          {
-            "value": 58000,
-            "prefix": "$"
-          },
-          {
-            "value": 66000,
-            "prefix": "$"
-          },
-          {
-            "value": 70000,
-            "prefix": "$"
-          },
-          {
-            "value": 69000,
-            "prefix": "$"
-          }
+          { "value": 31000, "prefix": "$" },
+          { "value": 38000, "prefix": "$" },
+          { "value": 41000, "prefix": "$" },
+          { "value": 46000, "prefix": "$" },
+          { "value": 44000, "prefix": "$" },
+          { "value": 55000, "prefix": "$" },
+          { "value": 60000, "prefix": "$" },
+          { "value": 58000, "prefix": "$" },
+          { "value": 66000, "prefix": "$" },
+          { "value": 70000, "prefix": "$" },
+          { "value": 69000, "prefix": "$" }
         ],
         "label": "Inflow",
         "color": "Light"
       },
       {
         "data": [
-          {
-            "value": -14000,
-            "prefix": "$"
-          },
-          {
-            "value": -17000,
-            "prefix": "$"
-          },
-          {
-            "value": -15000,
-            "prefix": "$"
-          },
-          {
-            "value": -19000,
-            "prefix": "$"
-          },
-          {
-            "value": -16000,
-            "prefix": "$"
-          },
-          {
-            "value": -21000,
-            "prefix": "$"
-          },
-          {
-            "value": -18000,
-            "prefix": "$"
-          },
-          {
-            "value": -24000,
-            "prefix": "$"
-          },
-          {
-            "value": -23000,
-            "prefix": "$"
-          },
-          {
-            "value": -22000,
-            "prefix": "$"
-          },
-          {
-            "value": -20000,
-            "prefix": "$"
-          }
+          { "value": -14000, "prefix": "$" },
+          { "value": -17000, "prefix": "$" },
+          { "value": -15000, "prefix": "$" },
+          { "value": -19000, "prefix": "$" },
+          { "value": -16000, "prefix": "$" },
+          { "value": -21000, "prefix": "$" },
+          { "value": -18000, "prefix": "$" },
+          { "value": -24000, "prefix": "$" },
+          { "value": -23000, "prefix": "$" },
+          { "value": -22000, "prefix": "$" },
+          { "value": -20000, "prefix": "$" }
         ],
         "label": "Outflow",
         "color": "Gray3"
@@ -915,179 +416,47 @@ A long daily series that should read as a rhythm — thirty thin bars in grey, t
 ```json
 {
   "title": "Gross volume",
-  "actions": [
-    {
-      "title": "Payments",
-      "type": "link",
-      "url": "https://example.com/payments"
-    }
-  ],
+  "actions": [{ "title": "Payments", "type": "link", "url": "https://example.com/payments" }],
   "data": {
     "header": {
       "title": "$3,528,199",
       "subtitle": "$3,077,692 last month",
-      "badge": {
-        "text": "+14.6%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+14.6%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Nov 1",
-      "Nov 2",
-      "Nov 3",
-      "Nov 4",
-      "Nov 5",
-      "Nov 6",
-      "Nov 7",
-      "Nov 8",
-      "Nov 9",
-      "Nov 10",
-      "Nov 11",
-      "Nov 12",
-      "Nov 13",
-      "Nov 14",
-      "Nov 15",
-      "Nov 16",
-      "Nov 17",
-      "Nov 18",
-      "Nov 19",
-      "Nov 20",
-      "Nov 21",
-      "Nov 22",
-      "Nov 23",
-      "Nov 24",
-      "Nov 25",
-      "Nov 26",
-      "Nov 27",
-      "Nov 28",
-      "Nov 29",
-      "Nov 30"
-    ],
+    "labels": ["Nov 1", "Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6", "Nov 7", "Nov 8", "Nov 9", "Nov 10", "Nov 11", "Nov 12", "Nov 13", "Nov 14", "Nov 15", "Nov 16", "Nov 17", "Nov 18", "Nov 19", "Nov 20", "Nov 21", "Nov 22", "Nov 23", "Nov 24", "Nov 25", "Nov 26", "Nov 27", "Nov 28", "Nov 29", "Nov 30"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 92000,
-            "prefix": "$"
-          },
-          {
-            "value": 118000,
-            "prefix": "$"
-          },
-          {
-            "value": 104000,
-            "prefix": "$"
-          },
-          {
-            "value": 131000,
-            "prefix": "$"
-          },
-          {
-            "value": 97000,
-            "prefix": "$"
-          },
-          {
-            "value": 88000,
-            "prefix": "$"
-          },
-          {
-            "value": 142000,
-            "prefix": "$"
-          },
-          {
-            "value": 126000,
-            "prefix": "$"
-          },
-          {
-            "value": 109000,
-            "prefix": "$"
-          },
-          {
-            "value": 95000,
-            "prefix": "$"
-          },
-          {
-            "value": 151000,
-            "prefix": "$"
-          },
-          {
-            "value": 133000,
-            "prefix": "$"
-          },
-          {
-            "value": 120000,
-            "prefix": "$"
-          },
-          {
-            "value": 101000,
-            "prefix": "$"
-          },
-          {
-            "value": 98000,
-            "prefix": "$"
-          },
-          {
-            "value": 137000,
-            "prefix": "$"
-          },
-          {
-            "value": 159000,
-            "prefix": "$"
-          },
-          {
-            "value": 128000,
-            "prefix": "$"
-          },
-          {
-            "value": 112000,
-            "prefix": "$"
-          },
-          {
-            "value": 104000,
-            "prefix": "$"
-          },
-          {
-            "value": 146000,
-            "prefix": "$"
-          },
-          {
-            "value": 162000,
-            "prefix": "$"
-          },
-          {
-            "value": 139000,
-            "prefix": "$"
-          },
-          {
-            "value": 118000,
-            "prefix": "$"
-          },
-          {
-            "value": 107000,
-            "prefix": "$"
-          },
-          {
-            "value": 152000,
-            "prefix": "$"
-          },
-          {
-            "value": 168000,
-            "prefix": "$"
-          },
-          {
-            "value": 141000,
-            "prefix": "$"
-          },
-          {
-            "value": 126000,
-            "prefix": "$"
-          },
-          {
-            "value": 173000,
-            "prefix": "$",
-            "color": "Light"
-          }
+          { "value": 92000, "prefix": "$" },
+          { "value": 118000, "prefix": "$" },
+          { "value": 104000, "prefix": "$" },
+          { "value": 131000, "prefix": "$" },
+          { "value": 97000, "prefix": "$" },
+          { "value": 88000, "prefix": "$" },
+          { "value": 142000, "prefix": "$" },
+          { "value": 126000, "prefix": "$" },
+          { "value": 109000, "prefix": "$" },
+          { "value": 95000, "prefix": "$" },
+          { "value": 151000, "prefix": "$" },
+          { "value": 133000, "prefix": "$" },
+          { "value": 120000, "prefix": "$" },
+          { "value": 101000, "prefix": "$" },
+          { "value": 98000, "prefix": "$" },
+          { "value": 137000, "prefix": "$" },
+          { "value": 159000, "prefix": "$" },
+          { "value": 128000, "prefix": "$" },
+          { "value": 112000, "prefix": "$" },
+          { "value": 104000, "prefix": "$" },
+          { "value": 146000, "prefix": "$" },
+          { "value": 162000, "prefix": "$" },
+          { "value": 139000, "prefix": "$" },
+          { "value": 118000, "prefix": "$" },
+          { "value": 107000, "prefix": "$" },
+          { "value": 152000, "prefix": "$" },
+          { "value": 168000, "prefix": "$" },
+          { "value": 141000, "prefix": "$" },
+          { "value": 126000, "prefix": "$" },
+          { "value": 173000, "prefix": "$", "color": "Light" }
         ],
         "label": "Gross volume",
         "color": "Gray"
@@ -1107,82 +476,37 @@ Two channels side by side per month — desktop and mobile, plan A and plan B �
 ```json
 {
   "title": "Total Revenue",
-  "actions": [
-    {
-      "title": "Revenue",
-      "type": "link",
-      "url": "https://example.com/revenue"
-    }
-  ],
+  "actions": [{ "title": "Revenue", "type": "link", "url": "https://example.com/revenue" }],
   "data": {
-    "header": {
-      "title": "24,828",
-      "subtitle": "Desktop"
-    },
-    "labels": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun"
-    ],
+    "header": { "title": "24,828", "subtitle": "Desktop" },
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 3200
-          },
-          {
-            "value": 4800
-          },
-          {
-            "value": 4600
-          },
-          {
-            "value": 2600
-          },
-          {
-            "value": 2300
-          },
-          {
-            "value": 4900
-          }
+          { "value": 3200 },
+          { "value": 4800 },
+          { "value": 4600 },
+          { "value": 2600 },
+          { "value": 2300 },
+          { "value": 4900 }
         ],
         "label": "Desktop",
         "color": "Light"
       },
       {
         "data": [
-          {
-            "value": 2900
-          },
-          {
-            "value": 3400
-          },
-          {
-            "value": 2100
-          },
-          {
-            "value": 3700
-          },
-          {
-            "value": 2700
-          },
-          {
-            "value": 2600
-          }
+          { "value": 2900 },
+          { "value": 3400 },
+          { "value": 2100 },
+          { "value": 3700 },
+          { "value": 2700 },
+          { "value": 2600 }
         ],
         "label": "Mobile",
         "color": "Gray"
       }
     ],
-    "headers": [
-      {
-        "title": "25,010",
-        "subtitle": "Mobile"
-      }
-    ],
+    "headers": [{ "title": "25,010", "subtitle": "Mobile" }],
     "grid": true
   }
 }
@@ -1195,100 +519,29 @@ A result that can go either way — net profit, cash flow, net new customers —
 ```json
 {
   "title": "Net profit",
-  "actions": [
-    {
-      "title": "P&L",
-      "type": "link",
-      "url": "https://example.com/profit-and-loss"
-    }
-  ],
+  "actions": [{ "title": "P&L", "type": "link", "url": "https://example.com/profit-and-loss" }],
   "data": {
     "header": {
       "title": "$48,600",
       "subtitle": "Net, last 12 months",
-      "badge": {
-        "text": "+$12.4k",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+$12.4k", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ],
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 8200,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": 6400,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": -3100,
-            "prefix": "$",
-            "color": "Danger"
-          },
-          {
-            "value": 4800,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": 9100,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": -5600,
-            "prefix": "$",
-            "color": "Danger"
-          },
-          {
-            "value": -2200,
-            "prefix": "$",
-            "color": "Danger"
-          },
-          {
-            "value": 7300,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": 10400,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": 6900,
-            "prefix": "$",
-            "color": "Success"
-          },
-          {
-            "value": -4100,
-            "prefix": "$",
-            "color": "Danger"
-          },
-          {
-            "value": 6400,
-            "prefix": "$",
-            "color": "Success"
-          }
+          { "value": 8200, "prefix": "$", "color": "Success" },
+          { "value": 6400, "prefix": "$", "color": "Success" },
+          { "value": -3100, "prefix": "$", "color": "Danger" },
+          { "value": 4800, "prefix": "$", "color": "Success" },
+          { "value": 9100, "prefix": "$", "color": "Success" },
+          { "value": -5600, "prefix": "$", "color": "Danger" },
+          { "value": -2200, "prefix": "$", "color": "Danger" },
+          { "value": 7300, "prefix": "$", "color": "Success" },
+          { "value": 10400, "prefix": "$", "color": "Success" },
+          { "value": 6900, "prefix": "$", "color": "Success" },
+          { "value": -4100, "prefix": "$", "color": "Danger" },
+          { "value": 6400, "prefix": "$", "color": "Success" }
         ],
         "label": "Net profit"
       }
@@ -1306,340 +559,119 @@ A month of days split into what counts for you above the line and what counts ag
 ```json
 {
   "title": "Occupancy",
-  "actions": [
-    {
-      "title": "Rooms",
-      "type": "link",
-      "url": "https://example.com/rooms"
-    }
-  ],
+  "actions": [{ "title": "Rooms", "type": "link", "url": "https://example.com/rooms" }],
   "data": {
     "header": {
       "title": "78%",
       "subtitle": "Occupancy rate, November",
-      "badge": {
-        "text": "+3.2%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+3.2%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "01",
-      "02",
-      "03",
-      "04",
-      "05",
-      "06",
-      "07",
-      "08",
-      "09",
-      "10",
-      "11",
-      "12",
-      "13",
-      "14",
-      "15",
-      "16",
-      "17",
-      "18",
-      "19",
-      "20",
-      "21",
-      "22",
-      "23",
-      "24",
-      "25",
-      "26",
-      "27",
-      "28",
-      "29",
-      "30"
-    ],
+    "labels": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 95
-          },
-          {
-            "value": 78
-          },
-          {
-            "value": 60
-          },
-          {
-            "value": 75
-          },
-          {
-            "value": 100
-          },
-          {
-            "value": 112
-          },
-          {
-            "value": 80
-          },
-          {
-            "value": 92
-          },
-          {
-            "value": 98
-          },
-          {
-            "value": 110
-          },
-          {
-            "value": 84
-          },
-          {
-            "value": 108
-          },
-          {
-            "value": 114
-          },
-          {
-            "value": 120
-          },
-          {
-            "value": 118
-          },
-          {
-            "value": 88
-          },
-          {
-            "value": 84
-          },
-          {
-            "value": 136
-          },
-          {
-            "value": 140
-          },
-          {
-            "value": 132
-          },
-          {
-            "value": 96
-          },
-          {
-            "value": 108
-          },
-          {
-            "value": 92
-          },
-          {
-            "value": 102
-          },
-          {
-            "value": 126
-          },
-          {
-            "value": 124
-          },
-          {
-            "value": 138
-          },
-          {
-            "value": 128
-          },
-          {
-            "value": 108
-          },
-          {
-            "value": 114
-          }
+          { "value": 95 },
+          { "value": 78 },
+          { "value": 60 },
+          { "value": 75 },
+          { "value": 100 },
+          { "value": 112 },
+          { "value": 80 },
+          { "value": 92 },
+          { "value": 98 },
+          { "value": 110 },
+          { "value": 84 },
+          { "value": 108 },
+          { "value": 114 },
+          { "value": 120 },
+          { "value": 118 },
+          { "value": 88 },
+          { "value": 84 },
+          { "value": 136 },
+          { "value": 140 },
+          { "value": 132 },
+          { "value": 96 },
+          { "value": 108 },
+          { "value": 92 },
+          { "value": 102 },
+          { "value": 126 },
+          { "value": 124 },
+          { "value": 138 },
+          { "value": 128 },
+          { "value": 108 },
+          { "value": 114 }
         ],
         "label": "Occupied",
         "color": "Light"
       },
       {
         "data": [
-          {
-            "value": 25
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 28
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 25
-          },
-          {
-            "value": 35
-          },
-          {
-            "value": 28
-          },
-          {
-            "value": 26
-          },
-          {
-            "value": 20
-          },
-          {
-            "value": 22
-          },
-          {
-            "value": 22
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 35
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 24
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 26
-          },
-          {
-            "value": 34
-          },
-          {
-            "value": 34
-          },
-          {
-            "value": 34
-          },
-          {
-            "value": 30
-          },
-          {
-            "value": 22
-          },
-          {
-            "value": 24
-          },
-          {
-            "value": 28
-          },
-          {
-            "value": 32
-          },
-          {
-            "value": 40
-          },
-          {
-            "value": 30
-          }
+          { "value": 25 },
+          { "value": 30 },
+          { "value": 30 },
+          { "value": 28 },
+          { "value": 30 },
+          { "value": 25 },
+          { "value": 35 },
+          { "value": 28 },
+          { "value": 26 },
+          { "value": 20 },
+          { "value": 22 },
+          { "value": 22 },
+          { "value": 30 },
+          { "value": 30 },
+          { "value": 30 },
+          { "value": 35 },
+          { "value": 30 },
+          { "value": 24 },
+          { "value": 30 },
+          { "value": 26 },
+          { "value": 34 },
+          { "value": 34 },
+          { "value": 34 },
+          { "value": 30 },
+          { "value": 22 },
+          { "value": 24 },
+          { "value": 28 },
+          { "value": 32 },
+          { "value": 40 },
+          { "value": 30 }
         ],
         "label": "Available",
         "color": "Gray"
       },
       {
         "data": [
-          {
-            "value": -30
-          },
-          {
-            "value": -28
-          },
-          {
-            "value": -25
-          },
-          {
-            "value": -40
-          },
-          {
-            "value": -32
-          },
-          {
-            "value": -30
-          },
-          {
-            "value": -22
-          },
-          {
-            "value": -28
-          },
-          {
-            "value": -26
-          },
-          {
-            "value": -24
-          },
-          {
-            "value": -36
-          },
-          {
-            "value": -30
-          },
-          {
-            "value": -32
-          },
-          {
-            "value": -26
-          },
-          {
-            "value": -22
-          },
-          {
-            "value": -24
-          },
-          {
-            "value": -18
-          },
-          {
-            "value": -36
-          },
-          {
-            "value": -46
-          },
-          {
-            "value": -34
-          },
-          {
-            "value": -30
-          },
-          {
-            "value": -28
-          },
-          {
-            "value": -34
-          },
-          {
-            "value": -46
-          },
-          {
-            "value": -24
-          },
-          {
-            "value": -28
-          },
-          {
-            "value": -22
-          },
-          {
-            "value": -30
-          },
-          {
-            "value": -48
-          },
-          {
-            "value": -26
-          }
+          { "value": -30 },
+          { "value": -28 },
+          { "value": -25 },
+          { "value": -40 },
+          { "value": -32 },
+          { "value": -30 },
+          { "value": -22 },
+          { "value": -28 },
+          { "value": -26 },
+          { "value": -24 },
+          { "value": -36 },
+          { "value": -30 },
+          { "value": -32 },
+          { "value": -26 },
+          { "value": -22 },
+          { "value": -24 },
+          { "value": -18 },
+          { "value": -36 },
+          { "value": -46 },
+          { "value": -34 },
+          { "value": -30 },
+          { "value": -28 },
+          { "value": -34 },
+          { "value": -46 },
+          { "value": -24 },
+          { "value": -28 },
+          { "value": -22 },
+          { "value": -30 },
+          { "value": -48 },
+          { "value": -26 }
         ],
         "label": "Not ready",
         "color": "Gray3"
@@ -1655,7 +687,7 @@ A month of days split into what counts for you above the line and what counts ag
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
 - `bar-stacked-two-tone` — **Stacked bars in two tones.** A monthly total and its two parts in one bar — transfers by device, revenue by new vs existing — in light and grey.
 - `bar-best-day` — **Week with its best day called out.** A week of daily totals where the best day is lit and named beside the weekly total.
@@ -1664,8 +696,6 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `bar-commission-by-day` — **Thirty days with the total on the right.** A month of daily earnings or orders as one series, with the period total and the best day pinned to the right of the header.
 - `bar-clicks-by-channel` — **Daily stack across five channels.** Daily volume split across up to five sources — channels, regions, plans — stacked down the grey ramp (Light, Gray1, Gray, Gray3, Gray4) so every part stays distinct without a hue.
 - `bar-attendance-stacked` — **Daily make-up in three tones.** Each day split into three states — on time, late, absent — stacked so the full height is the headcount.
-- `bar-green-gradient` — **Bars on a gradient card.** The one chart a board is about — a week of revenue on a gradient card, bars in the card's ink.
-- `bar-contrast` — **Bars on a contrast card.** A comparison chart lifted out of the board on a contrast card — it reads first on any Scene.
 - `bar-revenue-by-category` — **Single series breakdown.** A single metric broken down by category (revenue per category, signups per plan).
 - `bar-multi-series` — **Segment split.** Comparing two segments of the same total side by side (new vs returning, mobile vs desktop).
 - `bar-target-alert` — **Comparison with a success alert.** A breakdown where every category beat its goal — celebrate it with a success alert.
@@ -1674,28 +704,21 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `bar-quota-target` — **Comparison against a quota.** Categories measured against one shared goal — deals per rep against quota, tickets per agent against an SLA.
 - `bar-stacked-by-plan` — **Stacked total and its make-up.** Series that are parts of one total in the same unit — MRR by plan, visitors by channel, tickets by priority. Set `stacked: true`.
 - `bar-combo-rate` — **Volume with a rate line (combo).** A count and a rate that explain each other — signups and conversion, orders and average order value, requests and error rate. Give the rate `type: "Line"` and `axis: "Right"`.
-- `bar-icon-hint` — **Bars with a title icon and an explanation.** A breakdown whose numbers need a one-line definition (which orders count, which time zone the days are in), with an icon matching the rest of the row.
-- `bar-color` — **Bars on a coloured card.** A breakdown that should anchor the board — a weekly total in a dark card on a light board, or a brand-coloured card on a dark one.
 - `bar-highlight-latest` — **Bars with the latest one highlighted.** A run of periods where the current one is what the reader came for — this week against the last twelve — drawn in grey with the latest bar in the card's ink.
 - `bar-striped` — **Striped bars with this month solid.** A year by month where the current month is the point: the past months quiet and hatched, this month solid, and the forecast months still to come as dashed outlines, with the average as a line.
 - `bar-so-far` — **Weekly bars with this week so far.** Bars by week, month or quarter whose last period has not ended yet, so the short bar reads as unfinished rather than as a slump — send `lastIncomplete: true`.
 - `bar-tabs` — **Tabs: week, month, quarter.** A chart with its own time windows the viewer switches between (week by day, month by week, quarter by month), independent of the dashboard's date range — up to 3 `tabs`.
 
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `bar-green-gradient` — **Bars on a gradient card.** The one chart a board is about — a week of revenue on a gradient card, bars in the card's ink.
+- `bar-contrast` — **Bars on a contrast card.** A comparison chart lifted out of the board on a contrast card — it reads first on any Scene.
+- `bar-icon-hint` — **Bars with a title icon and an explanation.** A breakdown whose numbers need a one-line definition (which orders count, which time zone the days are in), with an icon matching the rest of the row.
+- `bar-color` — **Bars on a coloured card.** A breakdown that should anchor the board — a weekly total in a dark card on a light board, or a brand-coloured card on a dark one.
+
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/bar-chart.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

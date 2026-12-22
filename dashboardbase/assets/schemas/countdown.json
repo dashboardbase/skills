@@ -9,8 +9,10 @@
       "format": "date-time"
     },
     "label": {
-      "type": "string",
-      "nullable": true
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": false

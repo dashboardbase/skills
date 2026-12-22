@@ -5,30 +5,43 @@
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
         "title": {
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "subtitle": {
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "align": {
           "enum": [
             "Left",
             "Center",
-            "Right"
+            "Right",
+            null
           ],
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "badge": {
           "required": [
             "text"
           ],
-          "type": "object",
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
             "text": {
               "minLength": 1,
@@ -38,10 +51,13 @@
               "enum": [
                 "ArrowUp",
                 "ArrowDown",
-                "Star"
+                "Star",
+                null
               ],
-              "type": "string",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "color": {
               "enum": [
@@ -58,24 +74,29 @@
                 "Gray",
                 "Gray1",
                 "Gray3",
-                "Gray4"
+                "Gray4",
+                null
               ],
-              "type": "string",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "fill": {
               "enum": [
                 "Solid",
                 "Clear",
                 "Outline",
-                "Dot"
+                "Dot",
+                null
               ],
-              "type": "string",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
           "enum": [
@@ -92,53 +113,68 @@
             "Gray",
             "Gray1",
             "Gray3",
-            "Gray4"
+            "Gray4",
+            null
           ],
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "size": {
           "enum": [
             "S",
             "M",
             "L",
-            "XL"
+            "XL",
+            null
           ],
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "unit": {
           "maxLength": 24,
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "label": {
           "maxLength": 40,
-          "type": "string",
-          "nullable": true
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "columns": {
-      "type": "array",
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "properties": {
           "text": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "width": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
           }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
     "rows": {
       "minItems": 1,
@@ -150,19 +186,26 @@
           "type": "object",
           "properties": {
             "text": {
-              "type": "string",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "imageUrl": {
-              "type": "string",
-              "nullable": true,
+              "type": [
+                "string",
+                "null"
+              ],
               "x-placeholder": true
             },
             "badge": {
               "required": [
                 "text"
               ],
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "text": {
                   "minLength": 1,
@@ -172,10 +215,13 @@
                   "enum": [
                     "ArrowUp",
                     "ArrowDown",
-                    "Star"
+                    "Star",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "color": {
                   "enum": [
@@ -192,36 +238,45 @@
                     "Gray",
                     "Gray1",
                     "Gray3",
-                    "Gray4"
+                    "Gray4",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "fill": {
                   "enum": [
                     "Solid",
                     "Clear",
                     "Outline",
-                    "Dot"
+                    "Dot",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
             "link": {
-              "type": "string",
-              "nullable": true,
+              "type": [
+                "string",
+                "null"
+              ],
               "x-placeholder": true
             },
             "bar": {
               "maximum": 100,
               "minimum": 0,
-              "type": "number",
-              "format": "double",
-              "nullable": true
+              "type": [
+                "number",
+                "null"
+              ],
+              "format": "double"
             },
             "trend": {
               "oneOf": [
@@ -266,56 +321,75 @@
                         "Gray",
                         "Gray1",
                         "Gray3",
-                        "Gray4"
+                        "Gray4",
+                        null
                       ],
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "smooth": {
                       "title": "Smooth line",
-                      "type": "boolean",
-                      "default": false,
-                      "nullable": true
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "default": false
                     },
                     "fill": {
                       "title": "Filled area",
-                      "type": "boolean",
-                      "default": true,
-                      "nullable": true
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "default": true
                     },
                     "type": {
                       "enum": [
                         "Line",
-                        "Bars"
+                        "Bars",
+                        null
                       ],
-                      "type": "string",
-                      "title": "Trend style",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "title": "Trend style"
                     }
                   },
                   "additionalProperties": false
+                },
+                {
+                  "type": "null"
                 }
-              ],
-              "nullable": true
+              ]
             },
             "progress": {
               "required": [
                 "value"
               ],
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "value": {
                   "type": "number",
                   "format": "double"
                 },
                 "max": {
-                  "type": "number",
-                  "format": "double",
-                  "nullable": true
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "format": "double"
                 },
                 "label": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "color": {
                   "enum": [
@@ -332,30 +406,41 @@
                     "Gray",
                     "Gray1",
                     "Gray3",
-                    "Gray4"
+                    "Gray4",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "shape": {
                   "enum": [
                     "Bar",
                     "Ring",
-                    "Meter"
+                    "Meter",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "display": {
                   "maxLength": 24,
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "marker": {
                   "required": [
                     "value"
                   ],
-                  "type": "object",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
                   "properties": {
                     "value": {
                       "type": "number",
@@ -363,19 +448,22 @@
                     },
                     "label": {
                       "maxLength": 32,
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
-                  "additionalProperties": false,
-                  "nullable": true
+                  "additionalProperties": false
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
             "icon": {
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "name": {
                   "enum": [
@@ -423,18 +511,25 @@
                     "TrendingUp",
                     "Trophy",
                     "Wallet",
-                    "Warning"
+                    "Warning",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "country": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "initials": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "color": {
                   "enum": [
@@ -451,27 +546,36 @@
                     "Gray",
                     "Gray1",
                     "Gray3",
-                    "Gray4"
+                    "Gray4",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
             "subtitle": {
-              "type": "string",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "actions": {
-              "type": "array",
+              "type": [
+                "array",
+                "null"
+              ],
               "items": {
                 "type": "object",
                 "properties": {
                   "title": {
-                    "type": "string",
-                    "nullable": true
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   },
                   "type": {
                     "enum": [
@@ -480,20 +584,24 @@
                     "type": "string"
                   },
                   "url": {
-                    "type": "string",
-                    "nullable": true,
+                    "type": [
+                      "string",
+                      "null"
+                    ],
                     "x-placeholder": true
                   }
                 },
                 "additionalProperties": false
-              },
-              "nullable": true
+              }
             },
             "avatars": {
               "required": [
                 "items"
               ],
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "items": {
                   "maxItems": 10,
@@ -503,12 +611,16 @@
                     "type": "object",
                     "properties": {
                       "initials": {
-                        "type": "string",
-                        "nullable": true
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       },
                       "imageUrl": {
-                        "type": "string",
-                        "nullable": true,
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "x-placeholder": true
                       },
                       "color": {
@@ -526,10 +638,13 @@
                           "Gray",
                           "Gray1",
                           "Gray3",
-                          "Gray4"
+                          "Gray4",
+                          null
                         ],
-                        "type": "string",
-                        "nullable": true
+                        "type": [
+                          "string",
+                          "null"
+                        ]
                       }
                     },
                     "additionalProperties": false
@@ -538,26 +653,33 @@
                 "more": {
                   "maximum": 2147483647,
                   "minimum": 0,
-                  "type": "integer",
-                  "format": "int32",
-                  "nullable": true
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "int32"
                 }
               },
               "additionalProperties": false,
-              "nullable": true,
               "x-placeholder": true
             },
             "imageShape": {
               "enum": [
                 "Square",
-                "Circle"
+                "Circle",
+                null
               ],
-              "type": "string",
-              "default": "Square",
-              "nullable": true
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": "Square"
             },
             "imageBadge": {
-              "type": "object",
+              "type": [
+                "object",
+                "null"
+              ],
               "properties": {
                 "name": {
                   "enum": [
@@ -605,18 +727,25 @@
                     "TrendingUp",
                     "Trophy",
                     "Wallet",
-                    "Warning"
+                    "Warning",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "country": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "initials": {
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "color": {
                   "enum": [
@@ -633,14 +762,16 @@
                     "Gray",
                     "Gray1",
                     "Gray3",
-                    "Gray4"
+                    "Gray4",
+                    null
                   ],
-                  "type": "string",
-                  "nullable": true
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
@@ -650,32 +781,45 @@
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "object",
         "properties": {
           "title": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "subtitle": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "align": {
             "enum": [
               "Left",
               "Center",
-              "Right"
+              "Right",
+              null
             ],
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "badge": {
             "required": [
               "text"
             ],
-            "type": "object",
+            "type": [
+              "object",
+              "null"
+            ],
             "properties": {
               "text": {
                 "minLength": 1,
@@ -685,10 +829,13 @@
                 "enum": [
                   "ArrowUp",
                   "ArrowDown",
-                  "Star"
+                  "Star",
+                  null
                 ],
-                "type": "string",
-                "nullable": true
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "color": {
                 "enum": [
@@ -705,24 +852,29 @@
                   "Gray",
                   "Gray1",
                   "Gray3",
-                  "Gray4"
+                  "Gray4",
+                  null
                 ],
-                "type": "string",
-                "nullable": true
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "fill": {
                 "enum": [
                   "Solid",
                   "Clear",
                   "Outline",
-                  "Dot"
+                  "Dot",
+                  null
                 ],
-                "type": "string",
-                "nullable": true
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
             "enum": [
@@ -739,42 +891,54 @@
               "Gray",
               "Gray1",
               "Gray3",
-              "Gray4"
+              "Gray4",
+              null
             ],
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "size": {
             "enum": [
               "S",
               "M",
               "L",
-              "XL"
+              "XL",
+              null
             ],
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "unit": {
             "maxLength": 24,
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "label": {
             "maxLength": 40,
-            "type": "string",
-            "nullable": true
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
     "pagination": {
       "required": [
         "page",
         "pageSize"
       ],
-      "type": "object",
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
         "page": {
           "type": "integer",
@@ -785,17 +949,20 @@
           "format": "int32"
         },
         "total": {
-          "type": "integer",
-          "format": "int32",
-          "nullable": true
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
         },
         "hasMore": {
-          "type": "boolean",
-          "nullable": true
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

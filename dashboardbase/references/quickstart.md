@@ -1,6 +1,6 @@
 # Extended quickstart
 
-> **Load this file when:** a developer is starting from zero and wants a worked example beyond the inline KPI quickstart in `SKILL.md`. Walks through wiring two widgets (KPI + Table) end-to-end.
+> **Load this file when:** a developer is starting from zero and wants a worked example. Walks through wiring two widgets (KPI + Table) end-to-end.
 
 This guide builds a small Node.js service that exposes two widget endpoints — a KPI and a Table — wires them to dashboardbase, and ends with a setup file you can share.
 
@@ -118,7 +118,7 @@ Both widgets should render within a few seconds.
 
 ## Step 4 — Ship as a setup file
 
-To let users reproduce the same dashboard with one click, export a setup file. The `position` / `size` values come from the *Starter Kit Single Column* layout in `references/setup-files.md` → "Recommended layouts" — the table takes the `Primary` slot, and the one KPI is widened to the full row so the board has no hole (see "Composition rules" there). Don't invent grid values:
+To let users reproduce the same dashboard with one click, export a setup file. The `position` / `size` values come from the *Starter Kit Single Column* layout in `references/layouts.md` — the table takes the `Primary` slot, and the one KPI is widened to the full row so the board has no hole (see "Composition rules" there). Don't invent grid values:
 
 ```json
 {

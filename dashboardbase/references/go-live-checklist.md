@@ -10,11 +10,12 @@ Walk through this list before declaring the integration ready.
 - [ ] DNS is stable; the hostname will not change.
 - [ ] No private-network or `localhost` URLs.
 - [ ] No ngrok URLs left: the editor's **⋮ → Datasources** shows no **ngrok** marker, and `baseUrl` in `.dashboardbase/<slug>.json` is the deployed host (`references/local-development.md` → "Switch to the live URL").
-- [ ] Endpoint responds in under 2 seconds p95, well under the 5-second hard timeout.
+- [ ] Endpoint responds in under 2 seconds p95, well under the 10-second hard timeout.
 
 ## Response correctness
 
-- [ ] Response JSON validates against the widget's schema — via the `validate_widget_response` tool if it is available (pass the full response body), otherwise against `assets/schemas/<widget>.json` (see `references/<widget>.md`).
+- [ ] Response JSON validates against the widget's schema — via the `validate_widget_response` tool if it is available (pass the full response body), otherwise via `POST https://api.dashboardbase.com/tools/v1/validate/widget-response`.
+- [ ] That holds for every `dateRange` value, and for a period or a database with no data in it.
 - [ ] No extra fields outside the schema (`additionalProperties: false` will reject them).
 - [ ] All enum values use exact case (`Success`, not `success`).
 - [ ] Action URLs are absolute `https://`.
@@ -31,6 +32,7 @@ Walk through this list before declaring the integration ready.
 - [ ] If verifying the signature: **no endpoint authorizes on a query parameter** — the query string is not covered by the signature.
 - [ ] If one endpoint serves more than one workspace: the key is selected by the `x-dashboardbase-workspace` header, not by trying every trusted key in turn.
 - [ ] If verifying the Endpoint Secret instead: both `x-dashboardbase-secret` and `x-dashboardbase-secret-previous` are accepted, and the value is stored in a secret manager or environment variable (`DASHBOARDBASE_ENDPOINT_SECRET`), not in committed config.
+- [ ] If verifying the Endpoint Secret or an API key: with that variable unset, the endpoint returns `401`, not data.
 - [ ] Endpoint returns `401` (not `302` redirect) on bad credentials.
 - [ ] An unauthenticated request to the endpoint returns `401`, not data — confirm with the datasource "Test" in the editor.
 - [ ] Key rotation procedure is documented.
@@ -52,7 +54,7 @@ Walk through this list before declaring the integration ready.
 
 ## Setup file
 
-- [ ] If publishing a dashboard via setup file: the file validates — via the `validate_setup_file` tool if it is available (no org ID and no credentials needed), otherwise via `POST /bff/v1/organizations/{orgId}/setup-files/validate`.
+- [ ] If publishing a dashboard via setup file: the file validates — via the `validate_setup_file` tool if it is available (no org ID and no credentials needed), otherwise via `POST https://api.dashboardbase.com/tools/v1/validate/setup-file`.
 - [ ] `refreshInterval` in the setup file matches upstream rate limits.
 - [ ] Datasource baseUrls in the setup file are correct.
 - [ ] No credentials in the setup file.
