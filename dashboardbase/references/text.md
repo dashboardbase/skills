@@ -14,342 +14,103 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "text"
-  ],
+  "required": ["text"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "text": {
-      "minLength": 1,
-      "type": "string"
-    },
-    "author": {
-      "type": "string",
-      "nullable": true
-    },
+    "text": { "minLength": 1, "type": "string" },
+    "author": { "type": ["string", "null"] },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "style": {
-      "enum": [
-        "Text",
-        "Insight"
-      ],
-      "type": "string",
-      "nullable": true
-    },
+    "style": { "enum": ["Text", "Insight", null], "type": ["string", "null"] },
     "points": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
-        "required": [
-          "text"
-        ],
+        "required": ["text"],
         "type": "object",
         "properties": {
-          "text": {
-            "minLength": 1,
-            "type": "string"
-          },
+          "text": { "minLength": 1, "type": "string" },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
       },
-      "nullable": true,
       "x-placeholder": true
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "nullable": true,
-      "x-placeholder": true
-    }
+    "updatedAt": { "type": ["string", "null"], "format": "date-time", "x-placeholder": true }
   },
   "additionalProperties": false
 }
@@ -361,9 +122,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 {
   "title": "Notice",
   "data": {
-    "header": {
-      "title": "On call"
-    },
+    "header": { "title": "On call" },
     "text": "Ada Lovelace is on call this week. Ping #ops for anything urgent."
   }
 }
@@ -443,52 +202,6 @@ rejected.
 
 Other shapes and styling for this widget — pick the one closest to your data:
 
-### Customer review
-
-A testimonial or latest review — the rating above, the words, and who said it.
-
-```json
-{
-  "title": "Warm, but runs small",
-  "actions": [
-    {
-      "title": "All reviews",
-      "type": "link",
-      "url": "https://example.com/reviews"
-    }
-  ],
-  "data": {
-    "header": {
-      "subtitle": "Mar 12, 2025",
-      "badge": {
-        "text": "★★★★☆",
-        "color": "Yellow",
-        "fill": "Clear"
-      }
-    },
-    "text": "Wore it on a week of cold morning runs and never needed a second layer. Order a size up if you're between sizes.",
-    "author": "Sarah J. · Verified purchase"
-  }
-}
-```
-
-### Message on a gradient card
-
-An announcement that should be impossible to miss, on a gradient card.
-
-```json
-{
-  "title": "Launch week",
-  "data": {
-    "text": "Dashboards ship on Thursday. Freeze merges to main from Wednesday noon."
-  },
-  "color": {
-    "name": "Blue",
-    "style": "Gradient"
-  }
-}
-```
-
 ### Attributed quote
 
 A rotating quote with attribution — culture dashboards, kickoff screens.
@@ -496,10 +209,7 @@ A rotating quote with attribution — culture dashboards, kickoff screens.
 ```json
 {
   "title": "Quote of the day",
-  "data": {
-    "text": "Simplicity is a prerequisite for reliability.",
-    "author": "Edsger W. Dijkstra"
-  }
+  "data": { "text": "Simplicity is a prerequisite for reliability.", "author": "Edsger W. Dijkstra" }
 }
 ```
 
@@ -514,23 +224,9 @@ A short written read of the numbers — a weekly summary, what changed and why �
     "text": "Revenue is up on last month, carried by annual plans.",
     "style": "Insight",
     "points": [
-      {
-        "text": "Annual plans were 41% of new revenue",
-        "badge": {
-          "text": "+12 pts",
-          "color": "Success"
-        }
-      },
-      {
-        "text": "Churn held at 2.1%"
-      },
-      {
-        "text": "Refunds doubled after the price change",
-        "badge": {
-          "text": "Watch",
-          "color": "Warning"
-        }
-      }
+      { "text": "Annual plans were 41% of new revenue", "badge": { "text": "+12 pts", "color": "Success" } },
+      { "text": "Churn held at 2.1%" },
+      { "text": "Refunds doubled after the price change", "badge": { "text": "Watch", "color": "Warning" } }
     ],
     "updatedAt": "2026-09-14T08:00:00+00:00"
   }
@@ -539,25 +235,18 @@ A short written read of the numbers — a weekly summary, what changed and why �
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `text-review` — **Customer review.** A testimonial or latest review — the rating above, the words, and who said it.
+- `text-gradient` — **Message on a gradient card.** An announcement that should be impossible to miss, on a gradient card.
 - `text-contrast` — **Message on a contrast card.** A short notice lifted out of the board on a contrast card.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/text.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

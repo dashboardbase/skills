@@ -14,202 +14,63 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "items"
-  ],
+  "required": ["items"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "items": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "required": [
-          "value"
-        ],
+        "required": ["value"],
         "type": "object",
         "properties": {
-          "value": {
-            "type": "number",
-            "format": "double"
-          },
-          "max": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
-          },
-          "label": {
-            "type": "string",
-            "nullable": true
-          },
+          "value": { "type": "number", "format": "double" },
+          "max": { "type": ["number", "null"], "format": "double" },
+          "label": { "type": ["string", "null"] },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "shape": {
-            "enum": [
-              "Bar",
-              "Ring",
-              "Meter"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "display": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
+          "shape": { "enum": ["Bar", "Ring", "Meter", null], "type": ["string", "null"] },
+          "display": { "maxLength": 24, "type": ["string", "null"] },
           "marker": {
-            "required": [
-              "value"
-            ],
-            "type": "object",
+            "required": ["value"],
+            "type": ["object", "null"],
             "properties": {
-              "value": {
-                "type": "number",
-                "format": "double"
-              },
-              "label": {
-                "maxLength": 32,
-                "type": "string",
-                "nullable": true
-              }
+              "value": { "type": "number", "format": "double" },
+              "label": { "maxLength": 32, "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           }
         },
         "additionalProperties": false
@@ -218,124 +79,37 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     }
   },
   "additionalProperties": false
@@ -347,34 +121,13 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Storage",
-  "actions": [
-    {
-      "title": "Manage",
-      "type": "link",
-      "url": "https://example.com/storage"
-    }
-  ],
+  "actions": [{ "title": "Manage", "type": "link", "url": "https://example.com/storage" }],
   "data": {
-    "header": {
-      "title": "Storage by service",
-      "subtitle": "Last synced 5m ago"
-    },
+    "header": { "title": "Storage by service", "subtitle": "Last synced 5m ago" },
     "items": [
-      {
-        "value": 820,
-        "max": 1000,
-        "label": "Postgres"
-      },
-      {
-        "value": 340,
-        "max": 500,
-        "label": "Blob"
-      },
-      {
-        "value": 470,
-        "max": 500,
-        "label": "Redis"
-      }
+      { "value": 820, "max": 1000, "label": "Postgres" },
+      { "value": 340, "max": 500, "label": "Blob" },
+      { "value": 470, "max": 500, "label": "Redis" }
     ]
   }
 }
@@ -437,72 +190,6 @@ rejected.
 
 Other shapes and styling for this widget — pick the one closest to your data:
 
-### Ratings by star
-
-A rating distribution — five stars down to one — each bar against the most common rating with its count beside it, the average and total above.
-
-```json
-{
-  "title": "Customer Reviews",
-  "actions": [
-    {
-      "title": "View all",
-      "type": "link",
-      "url": "https://example.com/reviews"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "4.5",
-      "subtitle": "Based on 7,875 verified purchases",
-      "badge": {
-        "text": "★★★★★",
-        "color": "Yellow",
-        "fill": "Clear"
-      },
-      "unit": "out of 5"
-    },
-    "items": [
-      {
-        "value": 4000,
-        "max": 4000,
-        "label": "5 stars",
-        "color": "Light",
-        "display": "4,000"
-      },
-      {
-        "value": 2100,
-        "max": 4000,
-        "label": "4 stars",
-        "color": "Light",
-        "display": "2,100"
-      },
-      {
-        "value": 800,
-        "max": 4000,
-        "label": "3 stars",
-        "color": "Light",
-        "display": "800"
-      },
-      {
-        "value": 631,
-        "max": 4000,
-        "label": "2 stars",
-        "color": "Light",
-        "display": "631"
-      },
-      {
-        "value": 344,
-        "max": 4000,
-        "label": "1 star",
-        "color": "Light",
-        "display": "344"
-      }
-    ]
-  }
-}
-```
-
 ### Usage against a benchmark
 
 One person or team against a benchmark — each bar their share, a tick where the benchmark sits, and both figures under it.
@@ -510,47 +197,30 @@ One person or team against a benchmark — each bar their share, a tick where th
 ```json
 {
   "title": "Model usage comparison",
-  "actions": [
-    {
-      "title": "Usage",
-      "type": "link",
-      "url": "https://example.com/usage"
-    }
-  ],
+  "actions": [{ "title": "Usage", "type": "link", "url": "https://example.com/usage" }],
   "data": {
-    "header": {
-      "subtitle": "Sarah vs team benchmark"
-    },
+    "header": { "subtitle": "Sarah vs team benchmark" },
     "items": [
       {
         "value": 45,
         "label": "GPT-4o",
         "color": "Light",
         "display": "Sarah 45%",
-        "marker": {
-          "value": 75,
-          "label": "Benchmark 75%"
-        }
+        "marker": { "value": 75, "label": "Benchmark 75%" }
       },
       {
         "value": 37,
         "label": "Deep research",
         "color": "Light",
         "display": "Sarah 37%",
-        "marker": {
-          "value": 55,
-          "label": "Benchmark 55%"
-        }
+        "marker": { "value": 55, "label": "Benchmark 55%" }
       },
       {
         "value": 62,
         "label": "Claude",
         "color": "Light",
         "display": "Sarah 62%",
-        "marker": {
-          "value": 48,
-          "label": "Benchmark 48%"
-        }
+        "marker": { "value": 48, "label": "Benchmark 48%" }
       }
     ]
   }
@@ -564,89 +234,15 @@ A few periods compared as bars against the best one — projects per year, reven
 ```json
 {
   "title": "Achievement by Year",
-  "actions": [
-    {
-      "title": "Reports",
-      "type": "link",
-      "url": "https://example.com/reports"
-    }
-  ],
+  "actions": [{ "title": "Reports", "type": "link", "url": "https://example.com/reports" }],
   "data": {
-    "header": {
-      "title": "57",
-      "subtitle": "in 2024",
-      "unit": "projects"
-    },
+    "header": { "title": "57", "subtitle": "in 2024", "unit": "projects" },
     "items": [
-      {
-        "value": 57,
-        "max": 57,
-        "label": "2024",
-        "color": "Light",
-        "display": "57 projects"
-      },
-      {
-        "value": 29,
-        "max": 57,
-        "label": "2023",
-        "color": "Gray",
-        "display": "29 projects"
-      },
-      {
-        "value": 35,
-        "max": 57,
-        "label": "2022",
-        "color": "Gray",
-        "display": "35 projects"
-      },
-      {
-        "value": 41,
-        "max": 57,
-        "label": "2021",
-        "color": "Gray",
-        "display": "41 projects"
-      }
+      { "value": 57, "max": 57, "label": "2024", "color": "Light", "display": "57 projects" },
+      { "value": 29, "max": 57, "label": "2023", "color": "Gray", "display": "29 projects" },
+      { "value": 35, "max": 57, "label": "2022", "color": "Gray", "display": "35 projects" },
+      { "value": 41, "max": 57, "label": "2021", "color": "Gray", "display": "41 projects" }
     ]
-  }
-}
-```
-
-### Goals on a gradient card
-
-Team or quarterly goals that are the board's focus, on a gradient card.
-
-```json
-{
-  "title": "Quarter goals",
-  "actions": [
-    {
-      "title": "Goals",
-      "type": "link",
-      "url": "https://example.com/goals"
-    }
-  ],
-  "data": {
-    "items": [
-      {
-        "value": 82,
-        "label": "New revenue",
-        "color": "Light"
-      },
-      {
-        "value": 64,
-        "label": "Expansion",
-        "color": "Light"
-      },
-      {
-        "value": 41,
-        "label": "Partnerships",
-        "color": "Light"
-      }
-    ]
-  },
-  "color": {
-    "name": "Orange",
-    "style": "Gradient"
   }
 }
 ```
@@ -660,21 +256,9 @@ Progress toward a set of goals or quotas, one bar per owner.
   "title": "Quarterly goals",
   "data": {
     "items": [
-      {
-        "value": 82,
-        "max": 100,
-        "label": "Sales"
-      },
-      {
-        "value": 45,
-        "max": 100,
-        "label": "Marketing"
-      },
-      {
-        "value": 63,
-        "max": 100,
-        "label": "Support"
-      }
+      { "value": 82, "max": 100, "label": "Sales" },
+      { "value": 45, "max": 100, "label": "Marketing" },
+      { "value": 63, "max": 100, "label": "Support" }
     ]
   }
 }
@@ -693,21 +277,9 @@ The same goals compared across periods the viewer switches between (this quarter
       "label": "This quarter",
       "data": {
         "items": [
-          {
-            "value": 82,
-            "max": 100,
-            "label": "Sales"
-          },
-          {
-            "value": 45,
-            "max": 100,
-            "label": "Marketing"
-          },
-          {
-            "value": 63,
-            "max": 100,
-            "label": "Support"
-          }
+          { "value": 82, "max": 100, "label": "Sales" },
+          { "value": 45, "max": 100, "label": "Marketing" },
+          { "value": 63, "max": 100, "label": "Support" }
         ]
       }
     },
@@ -716,21 +288,9 @@ The same goals compared across periods the viewer switches between (this quarter
       "label": "Last quarter",
       "data": {
         "items": [
-          {
-            "value": 96,
-            "max": 100,
-            "label": "Sales"
-          },
-          {
-            "value": 88,
-            "max": 100,
-            "label": "Marketing"
-          },
-          {
-            "value": 71,
-            "max": 100,
-            "label": "Support"
-          }
+          { "value": 96, "max": 100, "label": "Sales" },
+          { "value": 88, "max": 100, "label": "Marketing" },
+          { "value": 71, "max": 100, "label": "Support" }
         ]
       }
     }
@@ -740,29 +300,23 @@ The same goals compared across periods the viewer switches between (this quarter
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-- `progress-contrast` — **Bars on a contrast card.** A short list of progress bars lifted out of the board on a contrast card.
 - `progress-multi-header` — **Bars under a header strip.** A list of capacity bars that should be read against the aggregate — total used and remaining above the rows.
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `progress-rating-histogram` — **Ratings by star.** A rating distribution — five stars down to one — each bar against the most common rating with its count beside it, the average and total above.
+- `progress-gradient` — **Goals on a gradient card.** Team or quarterly goals that are the board's focus, on a gradient card.
+- `progress-contrast` — **Bars on a contrast card.** A short list of progress bars lifted out of the board on a contrast card.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/progress-list.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 
+- Sending an empty `items` when there is nothing to list — it needs at least one row. Send one that says so (`"Nothing is low on stock"`).
 - Leaving a row's `label` empty — every bar in the list must be labelled.
 - Formatting the count into the label (`"5 stars (4,000)"`) when the row should show it instead of a percentage — send `display: "4,000"` and it replaces the percentage on the right.
 - Drawing a benchmark as a second row — send `marker: { "value": 75, "label": "Benchmark 75%" }` on the row and it is drawn as a tick across the bar, with its label under it.

@@ -6,15 +6,15 @@ A recipe is a finished design: which widgets, which type each one is, and where 
 
 ## How to use a recipe
 
-1. **Pick the closest recipe** by what the user's product *is*, not by the words they used. A booking platform asking for "our numbers" is the *Business overview*; an API company is *Service health*.
+1. **Pick the closest recipe** by what the user's product *is*, not by the words they used. A booking platform asking for "our numbers" is the *Business overview*; an API company is *Service health*. When two fit — a booking platform is also a subscription product — take the one whose numbers the project can feed, and if both, the one with fewer widgets.
 2. **Map each widget to data the project has.** Look at the models, the billing or analytics integration, the admin pages and any existing reports. Rename widgets to the project's own vocabulary ("Bookings", not "Orders").
 3. **Swap what the project cannot feed** for something it can, keeping the widget's slot and a type that fits it (the "Swap for" column). Never keep a widget whose number you would have to invent.
 4. **Show the user the list** — title · widget type · what it shows — and build on a yes. One short confirmation, not a questionnaire.
-5. **Copy `position` / `size` exactly** into the setup file. They are the layout slots from `references/setup-files.md` → "Recommended layouts".
+5. **Copy `position` / `size` exactly** into the setup file. They are the layout slots from `references/layouts.md`.
 
-**Lead with one coloured card.** The first tile of every recipe below — the number the board exists for — is the one to give the envelope's `color` (`"color": "Contrast"`, which stands out on any Scene, or `"Light"`, `"Dark"` or the brand's `"Blue"`). One coloured card per board reads as designed; more than two reads as noise. Give that one card `"color": { "name": "Blue", "style": "Gradient" }` (any colour name works) to make it glow. See `SKILL.md` → "Make it look good".
+**Keep the default look.** Plain titles, white numbers, a white sparkline on every KPI (send it on a `w:2` tile too: it has no room there on a computer, but a phone draws it), uncoloured charts — see `SKILL.md` → "Make it look good". No icons, hints or coloured cards unless the user asks.
 
-Fewer headline numbers than the recipe has? Do not leave the slot empty — widen the rest so the row still spans 12 columns: three tiles are `w:4` at `x:0 / 4 / 8`, two are `w:6` at `x:0 / 6`. The full rules are in `references/setup-files.md` → "Composition rules".
+Fewer headline numbers than the recipe has? Do not leave the slot empty — widen the rest so the row still spans 12 columns: three tiles are `w:4` at `x:0 / 4 / 8`, two are `w:6` at `x:0 / 6`. The full rules are in `references/layouts.md` → "Composition rules".
 
 ## SaaS metrics
 
@@ -39,8 +39,23 @@ For anything that takes orders. Layout: *Starter Kit*.
 | Orders | `kpi` | `x:3 y:0` | `w:3 h:1` | Order count, badge vs previous | Bookings, deliveries |
 | Average order value | `kpi` | `x:6 y:0` | `w:3 h:1` | Revenue ÷ orders | Items per order |
 | Conversion rate | `kpi` | `x:9 y:0` | `w:3 h:1` | Orders ÷ sessions, as a percentage | Refund rate (`Danger` when rising) |
-| Revenue per day | `line` | `x:0 y:1` | `w:8 h:5` | Daily revenue; a `Comparison` dataset for the previous period | `bar`: orders per day |
+| Revenue per day | `line` | `x:0 y:1` | `w:8 h:5` | Daily revenue, a `Comparison` dataset for the previous period; the average per day in `header`, since the total is above it | `bar`: orders per day |
 | Revenue by category | `donut` | `x:8 y:1` | `w:4 h:5` | Up to 6 categories that sum to the total | `table`: best-selling products |
+
+## Store operations
+
+Only when the user asks for more than the headline numbers — stock, where orders come from, what needs doing. A plain "dashboard for our shop" is *Store / e-commerce* above. This one shows *what* sold, *where* and *what needs doing*: three stacked numbers, a chart, and four supporting widgets on one screen. The grid suits any board with a chart and four supporting widgets.
+
+| Widget | Type | position | size | What the endpoint returns | Swap for |
+| --- | --- | --- | --- | --- | --- |
+| Revenue | `kpi` | `x:0 y:0` | `w:2 h:1` | Revenue for the range, badge vs previous | — |
+| Orders | `kpi` | `x:0 y:1` | `w:2 h:1` | Order count, badge vs previous | Bookings |
+| Average order | `kpi` | `x:0 y:2` | `w:2 h:1` | Revenue ÷ orders | Conversion rate |
+| Revenue per day | `line` | `x:2 y:0` | `w:6 h:3` | Daily revenue, a `Comparison` dataset; the average per day in `header`, since the total is beside it | `bar`: orders per day |
+| Where orders come from | `map` | `x:8 y:0` | `w:4 h:3` | One `areas` entry per country with its count and share | `donut`: revenue by category |
+| Best sellers | `table` | `x:0 y:3` | `w:4 h:3` | Product, units, revenue with a `bar` | `treemap`: revenue by product |
+| Low stock | `progress` | `x:4 y:3` | `w:4 h:3` | Units left per product, `Danger` when nearly out; right now, not the range | `list`: orders to ship |
+| Latest orders | `feed` | `x:8 y:3` | `w:4 h:3` | The newest orders: number, country, amount — no customer emails | `table`: open refunds |
 
 ## Service health / ops
 
@@ -87,7 +102,7 @@ For a screen read from across the room: big numbers, one chart, nothing dense. L
 
 | Widget | Type | position | size | What the endpoint returns |
 | --- | --- | --- | --- | --- |
-| Headline 1–4 | `kpi` | `x:0 / 2 / 4 / 6  y:0` | `w:2 h:1` | The four numbers the room cares about; short titles, no `trend` (too narrow) |
+| Headline 1–4 | `kpi` | `x:0 / 2 / 4 / 6  y:0` | `w:2 h:1` | The four numbers the room cares about; short titles |
 | System health | `status` | `x:8 y:0` | `w:2 h:1` | One overall state: `Ok` / `Warning` / `Error` |
 | Clock | `clock` | `x:10 y:0` | `w:2 h:1` | The office timezone |
 | The main chart | `line` or `bar` | `x:0 y:1` | `w:12 h:5` | The one trend everyone watches; short labels, a `target` line if there is a goal |
@@ -155,4 +170,4 @@ The *SaaS metrics* recipe, written as plan-only mappings — it imports and show
 
 ## When nothing here fits
 
-Design from the data instead: list what the project can count, pick the widget type per item from `SKILL.md` → "Choose widgets", then lay them out with `references/setup-files.md` → "Choosing a layout" and "Composition rules". The shape that almost always works is the one every recipe above shares — a row of headline numbers, one main chart, one supporting widget.
+Design from the data instead: list what the project can count, pick the widget type per item from `SKILL.md` → "Choose widgets", then lay them out with `references/layouts.md` → "Choosing a layout" and "Composition rules". The shape that almost always works is the one every recipe above shares — a row of headline numbers, one main chart, one supporting widget.

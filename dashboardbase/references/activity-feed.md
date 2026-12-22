@@ -14,157 +14,50 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "items"
-  ],
+  "required": ["items"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "items": {
       "maxItems": 50,
       "type": "array",
       "items": {
-        "required": [
-          "text"
-        ],
+        "required": ["text"],
         "type": "object",
         "properties": {
-          "text": {
-            "maxLength": 140,
-            "minLength": 1,
-            "type": "string"
-          },
-          "emoji": {
-            "maxLength": 16,
-            "type": "string",
-            "nullable": true
-          },
-          "time": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "subtitle": {
-            "maxLength": 60,
-            "type": "string",
-            "nullable": true
-          }
+          "text": { "maxLength": 140, "minLength": 1, "type": "string" },
+          "emoji": { "maxLength": 16, "type": ["string", "null"] },
+          "time": { "type": ["string", "null"], "format": "date-time" },
+          "subtitle": { "maxLength": 60, "type": ["string", "null"] }
         },
         "additionalProperties": false
       },
@@ -172,136 +65,40 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "live": {
-      "title": "Live events",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
-    "emptyText": {
-      "maxLength": 80,
-      "type": "string",
-      "nullable": true
-    }
+    "live": { "title": "Live events", "type": ["boolean", "null"], "default": true },
+    "emptyText": { "maxLength": 80, "type": ["string", "null"] }
   },
   "additionalProperties": false
 }
@@ -312,18 +109,9 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Live activity",
-  "actions": [
-    {
-      "title": "Open events",
-      "type": "link",
-      "url": "https://example.com/events"
-    }
-  ],
+  "actions": [{ "title": "Open events", "type": "link", "url": "https://example.com/events" }],
   "data": {
-    "header": {
-      "title": "27",
-      "subtitle": "Events today"
-    },
+    "header": { "title": "27", "subtitle": "Events today" },
     "items": [
       {
         "text": "Larkspur Orthodontics took a booking online",
@@ -355,11 +143,7 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         "time": "2026-11-28T11:32:00+00:00",
         "subtitle": "Practice"
       },
-      {
-        "text": "Silverbirch Orthodontics cancelled",
-        "time": "2026-11-28T11:06:00+00:00",
-        "subtitle": "Group · $389"
-      }
+      { "text": "Silverbirch Orthodontics cancelled", "time": "2026-11-28T11:06:00+00:00", "subtitle": "Group · $389" }
     ]
   }
 }
@@ -445,18 +229,9 @@ Every deploy, rollback and release as it happens, for the board an engineering t
 ```json
 {
   "title": "Deploys",
-  "actions": [
-    {
-      "title": "Open pipeline",
-      "type": "link",
-      "url": "https://example.com/pipeline"
-    }
-  ],
+  "actions": [{ "title": "Open pipeline", "type": "link", "url": "https://example.com/pipeline" }],
   "data": {
-    "header": {
-      "title": "3",
-      "subtitle": "Deploys today"
-    },
+    "header": { "title": "3", "subtitle": "Deploys today" },
     "items": [
       {
         "text": "v4.12.0 deployed to production",
@@ -464,12 +239,7 @@ Every deploy, rollback and release as it happens, for the board an engineering t
         "time": "2026-11-28T11:57:00+00:00",
         "subtitle": "api · 2m 14s"
       },
-      {
-        "text": "v4.12.0 passed smoke tests",
-        "emoji": "✅",
-        "time": "2026-11-28T11:54:00+00:00",
-        "subtitle": "api"
-      },
+      { "text": "v4.12.0 passed smoke tests", "emoji": "✅", "time": "2026-11-28T11:54:00+00:00", "subtitle": "api" },
       {
         "text": "v4.12.0 deployed to staging",
         "emoji": "\uD83D\uDE80",
@@ -500,18 +270,9 @@ A store's day as it happens: orders coming in, parcels leaving, reviews and refu
 ```json
 {
   "title": "Store activity",
-  "actions": [
-    {
-      "title": "Open orders",
-      "type": "link",
-      "url": "https://example.com/orders"
-    }
-  ],
+  "actions": [{ "title": "Open orders", "type": "link", "url": "https://example.com/orders" }],
   "data": {
-    "header": {
-      "title": "2",
-      "subtitle": "Orders in the last hour"
-    },
+    "header": { "title": "2", "subtitle": "Orders in the last hour" },
     "items": [
       {
         "text": "New order from Acme Inc.",
@@ -555,85 +316,23 @@ Nothing has happened yet today: the feed shows its empty state and fills as even
 ```json
 {
   "title": "Signups",
-  "actions": [
-    {
-      "title": "Open signups",
-      "type": "link",
-      "url": "https://example.com/signups"
-    }
-  ],
-  "data": {
-    "items": [],
-    "emptyText": "No signups yet today. They appear here as they happen."
-  }
+  "actions": [{ "title": "Open signups", "type": "link", "url": "https://example.com/signups" }],
+  "data": { "items": [], "emptyText": "No signups yet today. They appear here as they happen." }
 }
 ```
 
-### Activity feed on a coloured card
+### More examples
 
-The team's wins as they land, on the brand colour so it reads as the board's headline card.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-```json
-{
-  "title": "Wins",
-  "actions": [
-    {
-      "title": "Open CRM",
-      "type": "link",
-      "url": "https://example.com/crm"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "3",
-      "subtitle": "Deals closed today"
-    },
-    "items": [
-      {
-        "text": "Globex signed the Enterprise plan",
-        "emoji": "\uD83C\uDF89",
-        "time": "2026-11-28T11:56:00+00:00",
-        "subtitle": "Maria · $48k ARR"
-      },
-      {
-        "text": "Initech moved to Negotiation",
-        "emoji": "\uD83E\uDD1D",
-        "time": "2026-11-28T11:41:00+00:00",
-        "subtitle": "Sam · $12k ARR"
-      },
-      {
-        "text": "Hooli renewed for two years",
-        "emoji": "\uD83C\uDF89",
-        "time": "2026-11-28T11:13:00+00:00",
-        "subtitle": "Priya · $31k ARR"
-      },
-      {
-        "text": "Umbrella added 40 seats",
-        "emoji": "\uD83C\uDF89",
-        "time": "2026-11-28T10:38:00+00:00",
-        "subtitle": "Maria · $9.6k ARR"
-      }
-    ]
-  },
-  "color": "Blue"
-}
-```
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `feed-color` — **Activity feed on a coloured card.** The team's wins as they land, on the brand colour so it reads as the board's headline card.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/activity-feed.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

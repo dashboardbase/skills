@@ -14,146 +14,49 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "rows"
-  ],
+  "required": ["rows"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "columns": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "text": {
-            "type": "string",
-            "nullable": true
-          },
-          "width": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          }
+          "text": { "type": ["string", "null"] },
+          "width": { "type": ["integer", "null"], "format": "int32" }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
     "rows": {
       "minItems": 1,
@@ -164,351 +67,114 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         "items": {
           "type": "object",
           "properties": {
-            "text": {
-              "type": "string",
-              "nullable": true
-            },
-            "imageUrl": {
-              "type": "string",
-              "nullable": true,
-              "x-placeholder": true
-            },
+            "text": { "type": ["string", "null"] },
+            "imageUrl": { "type": ["string", "null"], "x-placeholder": true },
             "badge": {
-              "required": [
-                "text"
-              ],
-              "type": "object",
+              "required": ["text"],
+              "type": ["object", "null"],
               "properties": {
-                "text": {
-                  "minLength": 1,
-                  "type": "string"
-                },
-                "icon": {
-                  "enum": [
-                    "ArrowUp",
-                    "ArrowDown",
-                    "Star"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                },
+                "text": { "minLength": 1, "type": "string" },
+                "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 },
-                "fill": {
-                  "enum": [
-                    "Solid",
-                    "Clear",
-                    "Outline",
-                    "Dot"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                }
+                "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
-            "link": {
-              "type": "string",
-              "nullable": true,
-              "x-placeholder": true
-            },
-            "bar": {
-              "maximum": 100,
-              "minimum": 0,
-              "type": "number",
-              "format": "double",
-              "nullable": true
-            },
+            "link": { "type": ["string", "null"], "x-placeholder": true },
+            "bar": { "maximum": 100, "minimum": 0, "type": ["number", "null"], "format": "double" },
             "trend": {
               "oneOf": [
                 {
                   "maxItems": 120,
                   "minItems": 2,
                   "type": "array",
-                  "items": {
-                    "type": "number",
-                    "format": "double"
-                  },
+                  "items": { "type": "number", "format": "double" },
                   "x-placeholder": true
                 },
                 {
-                  "required": [
-                    "values"
-                  ],
+                  "required": ["values"],
                   "type": "object",
                   "properties": {
                     "values": {
                       "maxItems": 120,
                       "minItems": 2,
                       "type": "array",
-                      "items": {
-                        "type": "number",
-                        "format": "double"
-                      },
+                      "items": { "type": "number", "format": "double" },
                       "x-placeholder": true
                     },
                     "color": {
-                      "enum": [
-                        "Success",
-                        "Warning",
-                        "Danger",
-                        "Blue",
-                        "Green",
-                        "Red",
-                        "Yellow",
-                        "Orange",
-                        "Light",
-                        "Dark",
-                        "Gray",
-                        "Gray1",
-                        "Gray3",
-                        "Gray4"
-                      ],
-                      "type": "string",
-                      "nullable": true
+                      "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                      "type": ["string", "null"]
                     },
-                    "smooth": {
-                      "title": "Smooth line",
-                      "type": "boolean",
-                      "default": false,
-                      "nullable": true
-                    },
-                    "fill": {
-                      "title": "Filled area",
-                      "type": "boolean",
-                      "default": true,
-                      "nullable": true
-                    },
-                    "type": {
-                      "enum": [
-                        "Line",
-                        "Bars"
-                      ],
-                      "type": "string",
-                      "title": "Trend style",
-                      "nullable": true
-                    }
+                    "smooth": { "title": "Smooth line", "type": ["boolean", "null"], "default": false },
+                    "fill": { "title": "Filled area", "type": ["boolean", "null"], "default": true },
+                    "type": { "enum": ["Line", "Bars", null], "type": ["string", "null"], "title": "Trend style" }
+                  },
+                  "additionalProperties": false
+                },
+                { "type": "null" }
+              ]
+            },
+            "progress": {
+              "required": ["value"],
+              "type": ["object", "null"],
+              "properties": {
+                "value": { "type": "number", "format": "double" },
+                "max": { "type": ["number", "null"], "format": "double" },
+                "label": { "type": ["string", "null"] },
+                "color": {
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
+                },
+                "shape": { "enum": ["Bar", "Ring", "Meter", null], "type": ["string", "null"] },
+                "display": { "maxLength": 24, "type": ["string", "null"] },
+                "marker": {
+                  "required": ["value"],
+                  "type": ["object", "null"],
+                  "properties": {
+                    "value": { "type": "number", "format": "double" },
+                    "label": { "maxLength": 32, "type": ["string", "null"] }
                   },
                   "additionalProperties": false
                 }
-              ],
-              "nullable": true
-            },
-            "progress": {
-              "required": [
-                "value"
-              ],
-              "type": "object",
-              "properties": {
-                "value": {
-                  "type": "number",
-                  "format": "double"
-                },
-                "max": {
-                  "type": "number",
-                  "format": "double",
-                  "nullable": true
-                },
-                "label": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                },
-                "shape": {
-                  "enum": [
-                    "Bar",
-                    "Ring",
-                    "Meter"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                },
-                "display": {
-                  "maxLength": 24,
-                  "type": "string",
-                  "nullable": true
-                },
-                "marker": {
-                  "required": [
-                    "value"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "value": {
-                      "type": "number",
-                      "format": "double"
-                    },
-                    "label": {
-                      "maxLength": 32,
-                      "type": "string",
-                      "nullable": true
-                    }
-                  },
-                  "additionalProperties": false,
-                  "nullable": true
-                }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
             "icon": {
-              "type": "object",
+              "type": ["object", "null"],
               "properties": {
                 "name": {
-                  "enum": [
-                    "Analytics",
-                    "Bag",
-                    "BarChart",
-                    "Briefcase",
-                    "Bug",
-                    "Calendar",
-                    "Card",
-                    "Cart",
-                    "Cash",
-                    "Chat",
-                    "CheckCircle",
-                    "Cloud",
-                    "Code",
-                    "Cube",
-                    "Desktop",
-                    "Download",
-                    "Eye",
-                    "Flash",
-                    "Gift",
-                    "Globe",
-                    "Heart",
-                    "Home",
-                    "Location",
-                    "Mail",
-                    "Megaphone",
-                    "Notifications",
-                    "People",
-                    "Person",
-                    "PersonAdd",
-                    "Phone",
-                    "PieChart",
-                    "Pulse",
-                    "Receipt",
-                    "Rocket",
-                    "Server",
-                    "Shield",
-                    "Speedometer",
-                    "Star",
-                    "Ticket",
-                    "Time",
-                    "TrendingDown",
-                    "TrendingUp",
-                    "Trophy",
-                    "Wallet",
-                    "Warning"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Analytics", "Bag", "BarChart", "Briefcase", "Bug", "Calendar", "Card", "Cart", "Cash", "Chat", "CheckCircle", "Cloud", "Code", "Cube", "Desktop", "Download", "Eye", "Flash", "Gift", "Globe", "Heart", "Home", "Location", "Mail", "Megaphone", "Notifications", "People", "Person", "PersonAdd", "Phone", "PieChart", "Pulse", "Receipt", "Rocket", "Server", "Shield", "Speedometer", "Star", "Ticket", "Time", "TrendingDown", "TrendingUp", "Trophy", "Wallet", "Warning", null],
+                  "type": ["string", "null"]
                 },
-                "country": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "initials": {
-                  "type": "string",
-                  "nullable": true
-                },
+                "country": { "type": ["string", "null"] },
+                "initials": { "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             },
-            "subtitle": {
-              "type": "string",
-              "nullable": true
-            },
+            "subtitle": { "type": ["string", "null"] },
             "actions": {
-              "type": "array",
+              "type": ["array", "null"],
               "items": {
                 "type": "object",
                 "properties": {
-                  "title": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "type": {
-                    "enum": [
-                      "link"
-                    ],
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string",
-                    "nullable": true,
-                    "x-placeholder": true
-                  }
+                  "title": { "type": ["string", "null"] },
+                  "type": { "enum": ["link"], "type": "string" },
+                  "url": { "type": ["string", "null"], "x-placeholder": true }
                 },
                 "additionalProperties": false
-              },
-              "nullable": true
+              }
             },
             "avatars": {
-              "required": [
-                "items"
-              ],
-              "type": "object",
+              "required": ["items"],
+              "type": ["object", "null"],
               "properties": {
                 "items": {
                   "maxItems": 10,
@@ -517,145 +183,37 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
                   "items": {
                     "type": "object",
                     "properties": {
-                      "initials": {
-                        "type": "string",
-                        "nullable": true
-                      },
-                      "imageUrl": {
-                        "type": "string",
-                        "nullable": true,
-                        "x-placeholder": true
-                      },
+                      "initials": { "type": ["string", "null"] },
+                      "imageUrl": { "type": ["string", "null"], "x-placeholder": true },
                       "color": {
-                        "enum": [
-                          "Success",
-                          "Warning",
-                          "Danger",
-                          "Blue",
-                          "Green",
-                          "Red",
-                          "Yellow",
-                          "Orange",
-                          "Light",
-                          "Dark",
-                          "Gray",
-                          "Gray1",
-                          "Gray3",
-                          "Gray4"
-                        ],
-                        "type": "string",
-                        "nullable": true
+                        "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                        "type": ["string", "null"]
                       }
                     },
                     "additionalProperties": false
                   }
                 },
-                "more": {
-                  "maximum": 2147483647,
-                  "minimum": 0,
-                  "type": "integer",
-                  "format": "int32",
-                  "nullable": true
-                }
+                "more": { "maximum": 2147483647, "minimum": 0, "type": ["integer", "null"], "format": "int32" }
               },
               "additionalProperties": false,
-              "nullable": true,
               "x-placeholder": true
             },
-            "imageShape": {
-              "enum": [
-                "Square",
-                "Circle"
-              ],
-              "type": "string",
-              "default": "Square",
-              "nullable": true
-            },
+            "imageShape": { "enum": ["Square", "Circle", null], "type": ["string", "null"], "default": "Square" },
             "imageBadge": {
-              "type": "object",
+              "type": ["object", "null"],
               "properties": {
                 "name": {
-                  "enum": [
-                    "Analytics",
-                    "Bag",
-                    "BarChart",
-                    "Briefcase",
-                    "Bug",
-                    "Calendar",
-                    "Card",
-                    "Cart",
-                    "Cash",
-                    "Chat",
-                    "CheckCircle",
-                    "Cloud",
-                    "Code",
-                    "Cube",
-                    "Desktop",
-                    "Download",
-                    "Eye",
-                    "Flash",
-                    "Gift",
-                    "Globe",
-                    "Heart",
-                    "Home",
-                    "Location",
-                    "Mail",
-                    "Megaphone",
-                    "Notifications",
-                    "People",
-                    "Person",
-                    "PersonAdd",
-                    "Phone",
-                    "PieChart",
-                    "Pulse",
-                    "Receipt",
-                    "Rocket",
-                    "Server",
-                    "Shield",
-                    "Speedometer",
-                    "Star",
-                    "Ticket",
-                    "Time",
-                    "TrendingDown",
-                    "TrendingUp",
-                    "Trophy",
-                    "Wallet",
-                    "Warning"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Analytics", "Bag", "BarChart", "Briefcase", "Bug", "Calendar", "Card", "Cart", "Cash", "Chat", "CheckCircle", "Cloud", "Code", "Cube", "Desktop", "Download", "Eye", "Flash", "Gift", "Globe", "Heart", "Home", "Location", "Mail", "Megaphone", "Notifications", "People", "Person", "PersonAdd", "Phone", "PieChart", "Pulse", "Receipt", "Rocket", "Server", "Shield", "Speedometer", "Star", "Ticket", "Time", "TrendingDown", "TrendingUp", "Trophy", "Wallet", "Warning", null],
+                  "type": ["string", "null"]
                 },
-                "country": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "initials": {
-                  "type": "string",
-                  "nullable": true
-                },
+                "country": { "type": ["string", "null"] },
+                "initials": { "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 }
               },
-              "additionalProperties": false,
-              "nullable": true
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
@@ -665,152 +223,48 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
     "pagination": {
-      "required": [
-        "page",
-        "pageSize"
-      ],
-      "type": "object",
+      "required": ["page", "pageSize"],
+      "type": ["object", "null"],
       "properties": {
-        "page": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "pageSize": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "total": {
-          "type": "integer",
-          "format": "int32",
-          "nullable": true
-        },
-        "hasMore": {
-          "type": "boolean",
-          "nullable": true
-        }
+        "page": { "type": "integer", "format": "int32" },
+        "pageSize": { "type": "integer", "format": "int32" },
+        "total": { "type": ["integer", "null"], "format": "int32" },
+        "hasMore": { "type": ["boolean", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
@@ -822,99 +276,36 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Products",
-  "actions": [
-    {
-      "title": "View All Products",
-      "type": "link",
-      "url": "https://example.com/products"
-    }
-  ],
+  "actions": [{ "title": "View All Products", "type": "link", "url": "https://example.com/products" }],
   "data": {
-    "header": {
-      "title": "128",
-      "subtitle": "Products in stock"
-    },
+    "header": { "title": "128", "subtitle": "Products in stock" },
     "columns": [
-      {
-        "text": "Product",
-        "width": 40
-      },
-      {
-        "text": "Status",
-        "width": 25
-      },
-      {
-        "text": "Price",
-        "width": 20
-      },
-      {
-        "text": "Link",
-        "width": 15
-      }
+      { "text": "Product", "width": 40 },
+      { "text": "Status", "width": 25 },
+      { "text": "Price", "width": 20 },
+      { "text": "Link", "width": 15 }
     ],
     "rows": [
       [
-        {
-          "text": "Graphic T-Shirt",
-          "imageUrl": "https://app.dashboardbase.com/assets/example/product1.jpeg"
-        },
-        {
-          "text": "In Stock",
-          "badge": {
-            "text": "Available",
-            "icon": "ArrowUp",
-            "color": "Success"
-          }
-        },
-        {
-          "text": "$29"
-        },
-        {
-          "text": "View",
-          "link": "https://example.com/products/graphic-t-shirt"
-        }
+        { "text": "Graphic T-Shirt", "imageUrl": "https://app.dashboardbase.com/assets/example/product1.jpeg" },
+        { "text": "In Stock", "badge": { "text": "Available", "icon": "ArrowUp", "color": "Success" } },
+        { "text": "$29" },
+        { "text": "View", "link": "https://example.com/products/graphic-t-shirt" }
       ],
       [
-        {
-          "text": "Slim Fit Pants",
-          "imageUrl": "https://app.dashboardbase.com/assets/example/product2.jpeg"
-        },
-        {
-          "text": "Low Stock",
-          "badge": {
-            "text": "Few left",
-            "color": "Warning"
-          }
-        },
-        {
-          "text": "$59"
-        },
-        {
-          "text": "View",
-          "link": "https://example.com/products/slim-fit-pants"
-        }
+        { "text": "Slim Fit Pants", "imageUrl": "https://app.dashboardbase.com/assets/example/product2.jpeg" },
+        { "text": "Low Stock", "badge": { "text": "Few left", "color": "Warning" } },
+        { "text": "$59" },
+        { "text": "View", "link": "https://example.com/products/slim-fit-pants" }
       ],
       [
-        {
-          "text": "Zip-Up Hoodie",
-          "imageUrl": "https://app.dashboardbase.com/assets/example/product3.jpeg"
-        },
+        { "text": "Zip-Up Hoodie", "imageUrl": "https://app.dashboardbase.com/assets/example/product3.jpeg" },
         {
           "text": "Out of Stock",
-          "badge": {
-            "text": "Sold out",
-            "icon": "ArrowDown",
-            "color": "Danger",
-            "fill": "Solid"
-          }
+          "badge": { "text": "Sold out", "icon": "ArrowDown", "color": "Danger", "fill": "Solid" }
         },
-        {
-          "text": "$79"
-        },
-        {
-          "text": "View",
-          "link": "https://example.com/products/zip-up-hoodie"
-        }
+        { "text": "$79" },
+        { "text": "View", "link": "https://example.com/products/zip-up-hoodie" }
       ]
     ]
   }
@@ -1015,517 +406,6 @@ Country codes with a flag:
 
 Other shapes and styling for this widget — pick the one closest to your data:
 
-### Payments with status pills
-
-Recent transactions or orders where each row ends in a calm status — Success, Processing, Failed — as a dot pill.
-
-```json
-{
-  "title": "Latest Payments",
-  "actions": [
-    {
-      "title": "View all",
-      "type": "link",
-      "url": "https://example.com/payments"
-    }
-  ],
-  "data": {
-    "header": {
-      "subtitle": "See recent payments from your customers here."
-    },
-    "columns": [
-      {
-        "text": "Customer",
-        "width": 30
-      },
-      {
-        "text": "Email",
-        "width": 32
-      },
-      {
-        "text": "Amount",
-        "width": 18
-      },
-      {
-        "text": "Status",
-        "width": 20
-      }
-    ],
-    "rows": [
-      [
-        {
-          "text": "Kenneth Thompson"
-        },
-        {
-          "text": "kenneth.thompson@example.com"
-        },
-        {
-          "text": "$316"
-        },
-        {
-          "badge": {
-            "text": "Success",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/1/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/1/refund"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Amara Lindqvist"
-        },
-        {
-          "text": "amara.lindqvist@example.com"
-        },
-        {
-          "text": "$242"
-        },
-        {
-          "badge": {
-            "text": "Success",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/2/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/2/refund"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Monserrat Rodriguez"
-        },
-        {
-          "text": "monserrat.rodriguez@example.com"
-        },
-        {
-          "text": "$837"
-        },
-        {
-          "badge": {
-            "text": "Processing",
-            "color": "Blue",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/3/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/3/refund"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Silas Johnson"
-        },
-        {
-          "text": "silas.johnson@example.com"
-        },
-        {
-          "text": "$874"
-        },
-        {
-          "badge": {
-            "text": "Success",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/4/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/4/refund"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Carmella DeVito"
-        },
-        {
-          "text": "carmella.devito@example.com"
-        },
-        {
-          "text": "$721"
-        },
-        {
-          "badge": {
-            "text": "Failed",
-            "color": "Danger",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/5/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/5/refund"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Maria Garcia"
-        },
-        {
-          "text": "maria.garcia@example.com"
-        },
-        {
-          "text": "$529"
-        },
-        {
-          "badge": {
-            "text": "Success",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "View payment",
-              "type": "link",
-              "url": "https://example.com/payments/6/view-payment"
-            },
-            {
-              "title": "Refund",
-              "type": "link",
-              "url": "https://example.com/payments/6/refund"
-            }
-          ]
-        }
-      ]
-    ]
-  }
-}
-```
-
-### Orders with people and a second line
-
-An order or ticket list where each row names a person and an item — initials tiles, the item under the order number, a status pill.
-
-```json
-{
-  "title": "Recent Orders",
-  "actions": [
-    {
-      "title": "All orders",
-      "type": "link",
-      "url": "https://example.com/orders"
-    }
-  ],
-  "data": {
-    "header": {
-      "subtitle": "16 orders in the last 30 days"
-    },
-    "columns": [
-      {
-        "text": "Order",
-        "width": 22
-      },
-      {
-        "text": "Customer",
-        "width": 38
-      },
-      {
-        "text": "Status",
-        "width": 20
-      },
-      {
-        "text": "Amount",
-        "width": 20
-      }
-    ],
-    "rows": [
-      [
-        {
-          "text": "#1023",
-          "subtitle": "Tire Doodad"
-        },
-        {
-          "text": "Theodore Bell",
-          "icon": {
-            "initials": "TB"
-          }
-        },
-        {
-          "badge": {
-            "text": "Processing",
-            "color": "Warning",
-            "fill": "Dot"
-          }
-        },
-        {
-          "text": "$300"
-        }
-      ],
-      [
-        {
-          "text": "#2045",
-          "subtitle": "Engine Kit"
-        },
-        {
-          "text": "Amelia Grant",
-          "icon": {
-            "initials": "AG"
-          }
-        },
-        {
-          "badge": {
-            "text": "Paid",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        },
-        {
-          "text": "$450"
-        }
-      ],
-      [
-        {
-          "text": "#3067",
-          "subtitle": "Brake Pads"
-        },
-        {
-          "text": "Eleanor Woods",
-          "icon": {
-            "initials": "EW"
-          }
-        },
-        {
-          "badge": {
-            "text": "Delivered",
-            "color": "Blue",
-            "fill": "Dot"
-          }
-        },
-        {
-          "text": "$820"
-        }
-      ],
-      [
-        {
-          "text": "#4089",
-          "subtitle": "Roof Rack"
-        },
-        {
-          "text": "Marcus Hale",
-          "icon": {
-            "initials": "MH"
-          }
-        },
-        {
-          "badge": {
-            "text": "Paid",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        },
-        {
-          "text": "$129"
-        }
-      ],
-      [
-        {
-          "text": "#5012",
-          "subtitle": "Floor Mats"
-        },
-        {
-          "text": "Priya Shah",
-          "icon": {
-            "initials": "PS"
-          }
-        },
-        {
-          "badge": {
-            "text": "Refunded",
-            "color": "Gray",
-            "fill": "Dot"
-          }
-        },
-        {
-          "text": "$64"
-        }
-      ]
-    ]
-  }
-}
-```
-
-### Best sellers with units and revenue
-
-Top products ranked by revenue — the price under the name, units sold as a bar against the best seller, and the total.
-
-```json
-{
-  "title": "Best Selling Products",
-  "actions": [
-    {
-      "title": "All products",
-      "type": "link",
-      "url": "https://example.com/products"
-    }
-  ],
-  "data": {
-    "header": {
-      "subtitle": "Top products by revenue"
-    },
-    "columns": [
-      {
-        "text": "Product",
-        "width": 40
-      },
-      {
-        "text": "Units sold",
-        "width": 32
-      },
-      {
-        "text": "Revenue",
-        "width": 28
-      }
-    ],
-    "rows": [
-      [
-        {
-          "text": "Red Sneakers",
-          "icon": {
-            "name": "Bag",
-            "color": "Red"
-          },
-          "subtitle": "$402"
-        },
-        {
-          "progress": {
-            "value": 40,
-            "max": 274,
-            "label": "40"
-          }
-        },
-        {
-          "text": "$16,080"
-        }
-      ],
-      [
-        {
-          "text": "Red Scarf",
-          "icon": {
-            "name": "Gift",
-            "color": "Orange"
-          },
-          "subtitle": "$280"
-        },
-        {
-          "progress": {
-            "value": 37,
-            "max": 274,
-            "label": "37"
-          }
-        },
-        {
-          "text": "$10,360"
-        }
-      ],
-      [
-        {
-          "text": "Bicycle",
-          "icon": {
-            "name": "Rocket",
-            "color": "Blue"
-          },
-          "subtitle": "$310"
-        },
-        {
-          "progress": {
-            "value": 25,
-            "max": 274,
-            "label": "25"
-          }
-        },
-        {
-          "text": "$7,750"
-        }
-      ],
-      [
-        {
-          "text": "Black T-Shirt",
-          "icon": {
-            "name": "Bag"
-          },
-          "subtitle": "$24"
-        },
-        {
-          "progress": {
-            "value": 274,
-            "max": 274,
-            "label": "274"
-          }
-        },
-        {
-          "text": "$6,576"
-        }
-      ],
-      [
-        {
-          "text": "Jeans",
-          "icon": {
-            "name": "Bag",
-            "color": "Blue"
-          },
-          "subtitle": "$59"
-        },
-        {
-          "progress": {
-            "value": 95,
-            "max": 274,
-            "label": "95"
-          }
-        },
-        {
-          "text": "$5,605"
-        }
-      ]
-    ]
-  }
-}
-```
-
 ### Wide list with trends and two-line cells
 
 A full-width list where every row is a thing with its own performance — links, campaigns, products — the identifier under the name, a sparkline beside the volume, rates and a status.
@@ -1533,610 +413,70 @@ A full-width list where every row is a thing with its own performance — links,
 ```json
 {
   "title": "Your links",
-  "actions": [
-    {
-      "title": "New link",
-      "type": "link",
-      "url": "https://example.com/links"
-    }
-  ],
+  "actions": [{ "title": "New link", "type": "link", "url": "https://example.com/links" }],
   "data": {
-    "header": {
-      "subtitle": "Clicks, conversions and EPC for the last 30 days. Commission is all time."
-    },
+    "header": { "subtitle": "Clicks, conversions and EPC for the last 30 days. Commission is all time." },
     "columns": [
-      {
-        "text": "Link",
-        "width": 20
-      },
-      {
-        "text": "Campaign",
-        "width": 15
-      },
-      {
-        "text": "Channel",
-        "width": 10
-      },
-      {
-        "text": "Clicks (30d)",
-        "width": 14
-      },
-      {
-        "text": "Conversions",
-        "width": 9
-      },
-      {
-        "text": "Conv. rate",
-        "width": 8
-      },
-      {
-        "text": "EPC",
-        "width": 6
-      },
-      {
-        "text": "Commission",
-        "width": 10
-      },
-      {
-        "text": "Status",
-        "width": 8
-      }
+      { "text": "Link", "width": 20 },
+      { "text": "Campaign", "width": 15 },
+      { "text": "Channel", "width": 10 },
+      { "text": "Clicks (30d)", "width": 14 },
+      { "text": "Conversions", "width": 9 },
+      { "text": "Conv. rate", "width": 8 },
+      { "text": "EPC", "width": 6 },
+      { "text": "Commission", "width": 10 },
+      { "text": "Status", "width": 8 }
     ],
     "rows": [
       [
+        { "text": "Aria ANC review video", "subtitle": "go.tobyb.link/aria-review" },
+        { "text": "Northwind Audio", "subtitle": "8% per sale" },
+        { "text": "YouTube" },
+        { "text": "1,324", "trend": { "values": [40, 38, 42, 39, 41, 44, 52], "color": "Light" } },
+        { "text": "44" },
+        { "text": "3.32%" },
+        { "text": "$0.59" },
+        { "text": "$3,431" },
         {
-          "text": "Aria ANC review video",
-          "subtitle": "go.tobyb.link/aria-review"
-        },
-        {
-          "text": "Northwind Audio",
-          "subtitle": "8% per sale"
-        },
-        {
-          "text": "YouTube"
-        },
-        {
-          "text": "1,324",
-          "trend": {
-            "values": [
-              40,
-              38,
-              42,
-              39,
-              41,
-              44,
-              52
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "44"
-        },
-        {
-          "text": "3.32%"
-        },
-        {
-          "text": "$0.59"
-        },
-        {
-          "text": "$3,431"
-        },
-        {
-          "badge": {
-            "text": "Active",
-            "color": "Success",
-            "fill": "Dot"
-          },
+          "badge": { "text": "Active", "color": "Success", "fill": "Dot" },
           "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/1/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/1/pause"
-            }
+            { "title": "Edit link", "type": "link", "url": "https://example.com/links/1/edit-link" },
+            { "title": "Pause", "type": "link", "url": "https://example.com/links/1/pause" }
           ]
         }
       ],
       [
+        { "text": "Black Friday story", "subtitle": "go.tobyb.link/bf-audio" },
+        { "text": "Northwind Audio", "subtitle": "8% per sale" },
+        { "text": "Instagram" },
+        { "text": "660", "trend": { "values": [2, 2, 3, 10, 18, 20, 22], "color": "Light" } },
+        { "text": "20" },
+        { "text": "3.03%" },
+        { "text": "$0.60" },
+        { "text": "$395" },
         {
-          "text": "Black Friday story",
-          "subtitle": "go.tobyb.link/bf-audio"
-        },
-        {
-          "text": "Northwind Audio",
-          "subtitle": "8% per sale"
-        },
-        {
-          "text": "Instagram"
-        },
-        {
-          "text": "660",
-          "trend": {
-            "values": [
-              2,
-              2,
-              3,
-              10,
-              18,
-              20,
-              22
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "20"
-        },
-        {
-          "text": "3.03%"
-        },
-        {
-          "text": "$0.60"
-        },
-        {
-          "text": "$395"
-        },
-        {
-          "badge": {
-            "text": "Active",
-            "color": "Success",
-            "fill": "Dot"
-          },
+          "badge": { "text": "Active", "color": "Success", "fill": "Dot" },
           "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/2/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/2/pause"
-            }
+            { "title": "Edit link", "type": "link", "url": "https://example.com/links/2/edit-link" },
+            { "title": "Pause", "type": "link", "url": "https://example.com/links/2/pause" }
           ]
         }
       ],
       [
+        { "text": "Morning routine TikTok", "subtitle": "go.tobyb.link/glow" },
+        { "text": "Lumen Skincare", "subtitle": "15% per sale" },
+        { "text": "TikTok" },
+        { "text": "2,290", "trend": { "values": [60, 55, 64, 58, 66, 60, 70], "color": "Light" } },
+        { "text": "113" },
+        { "text": "4.93%" },
+        { "text": "$0.49" },
+        { "text": "$4,562" },
         {
-          "text": "Morning routine TikTok",
-          "subtitle": "go.tobyb.link/glow"
-        },
-        {
-          "text": "Lumen Skincare",
-          "subtitle": "15% per sale"
-        },
-        {
-          "text": "TikTok"
-        },
-        {
-          "text": "2,290",
-          "trend": {
-            "values": [
-              60,
-              55,
-              64,
-              58,
-              66,
-              60,
-              70
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "113"
-        },
-        {
-          "text": "4.93%"
-        },
-        {
-          "text": "$0.49"
-        },
-        {
-          "text": "$4,562"
-        },
-        {
-          "badge": {
-            "text": "Active",
-            "color": "Success",
-            "fill": "Dot"
-          },
+          "badge": { "text": "Active", "color": "Success", "fill": "Dot" },
           "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/3/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/3/pause"
-            }
+            { "title": "Edit link", "type": "link", "url": "https://example.com/links/3/edit-link" },
+            { "title": "Pause", "type": "link", "url": "https://example.com/links/3/pause" }
           ]
-        }
-      ],
-      [
-        {
-          "text": "SPF reel",
-          "subtitle": "go.tobyb.link/spf"
-        },
-        {
-          "text": "Lumen Skincare",
-          "subtitle": "15% per sale"
-        },
-        {
-          "text": "Instagram"
-        },
-        {
-          "text": "119",
-          "trend": {
-            "values": [
-              4,
-              4,
-              4,
-              4,
-              4,
-              4,
-              4
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "6"
-        },
-        {
-          "text": "5.04%"
-        },
-        {
-          "text": "$0.40"
-        },
-        {
-          "text": "$630"
-        },
-        {
-          "badge": {
-            "text": "Paused",
-            "color": "Gray",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/4/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/4/pause"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Winter hiking kit guide",
-          "subtitle": "go.tobyb.link/winter-kit"
-        },
-        {
-          "text": "Trailhead Outdoor",
-          "subtitle": "10% per sale"
-        },
-        {
-          "text": "Blog"
-        },
-        {
-          "text": "1,045",
-          "trend": {
-            "values": [
-              30,
-              34,
-              33,
-              36,
-              35,
-              34,
-              30
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "24"
-        },
-        {
-          "text": "2.30%"
-        },
-        {
-          "text": "$0.62"
-        },
-        {
-          "text": "$1,004"
-        },
-        {
-          "badge": {
-            "text": "Active",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/5/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/5/pause"
-            }
-          ]
-        }
-      ],
-      [
-        {
-          "text": "Tools I use newsletter",
-          "subtitle": "go.tobyb.link/pixelforge"
-        },
-        {
-          "text": "PixelForge",
-          "subtitle": "$45 flat per signup"
-        },
-        {
-          "text": "Newsletter"
-        },
-        {
-          "text": "963",
-          "trend": {
-            "values": [
-              28,
-              30,
-              27,
-              33,
-              29,
-              35,
-              31
-            ],
-            "color": "Light"
-          }
-        },
-        {
-          "text": "20"
-        },
-        {
-          "text": "2.08%"
-        },
-        {
-          "text": "$0.93"
-        },
-        {
-          "text": "$3,555"
-        },
-        {
-          "badge": {
-            "text": "Active",
-            "color": "Success",
-            "fill": "Dot"
-          },
-          "actions": [
-            {
-              "title": "Edit link",
-              "type": "link",
-              "url": "https://example.com/links/6/edit-link"
-            },
-            {
-              "title": "Pause",
-              "type": "link",
-              "url": "https://example.com/links/6/pause"
-            }
-          ]
-        }
-      ]
-    ]
-  }
-}
-```
-
-### Listings with the people on each
-
-Properties, deals or projects where who is involved matters — the address under the name, a stack of avatars with a count, and a status.
-
-```json
-{
-  "title": "Active Listings",
-  "actions": [
-    {
-      "title": "All listings",
-      "type": "link",
-      "url": "https://example.com/listings"
-    }
-  ],
-  "data": {
-    "header": {
-      "subtitle": "7 properties on the market"
-    },
-    "columns": [
-      {
-        "text": "Property",
-        "width": 34
-      },
-      {
-        "text": "Type",
-        "width": 12
-      },
-      {
-        "text": "Cost",
-        "width": 12
-      },
-      {
-        "text": "Active leads",
-        "width": 18
-      },
-      {
-        "text": "Views",
-        "width": 10
-      },
-      {
-        "text": "Status",
-        "width": 14
-      }
-    ],
-    "rows": [
-      [
-        {
-          "text": "Summer House",
-          "icon": {
-            "name": "Home"
-          },
-          "subtitle": "Jl. Mencari Cinta Sejati, Jakarta"
-        },
-        {
-          "text": "House"
-        },
-        {
-          "text": "$655k"
-        },
-        {
-          "avatars": {
-            "items": [
-              {
-                "initials": "JC"
-              },
-              {
-                "initials": "MR"
-              }
-            ],
-            "more": 9
-          }
-        },
-        {
-          "text": "267"
-        },
-        {
-          "badge": {
-            "text": "Available",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        }
-      ],
-      [
-        {
-          "text": "Cheery Castle",
-          "icon": {
-            "name": "Home"
-          },
-          "subtitle": "Jl. Pantai Kuta, Bali"
-        },
-        {
-          "text": "House"
-        },
-        {
-          "text": "$602k"
-        },
-        {
-          "avatars": {
-            "items": [
-              {
-                "initials": "HS"
-              },
-              {
-                "initials": "EC"
-              }
-            ],
-            "more": 52
-          }
-        },
-        {
-          "text": "891"
-        },
-        {
-          "badge": {
-            "text": "24/28 Occupied",
-            "color": "Blue",
-            "fill": "Dot"
-          }
-        }
-      ],
-      [
-        {
-          "text": "Lazy Shore Palace",
-          "icon": {
-            "name": "Briefcase"
-          },
-          "subtitle": "Jl. Sudirman, Jakarta"
-        },
-        {
-          "text": "Medical"
-        },
-        {
-          "text": "$842k"
-        },
-        {
-          "avatars": {
-            "items": [
-              {
-                "initials": "AK"
-              },
-              {
-                "initials": "TB"
-              }
-            ],
-            "more": 6
-          }
-        },
-        {
-          "text": "124"
-        },
-        {
-          "badge": {
-            "text": "Available",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        }
-      ],
-      [
-        {
-          "text": "Willow Creek Villa",
-          "icon": {
-            "name": "Briefcase"
-          },
-          "subtitle": "Jl. Gatot Subroto, Bandung"
-        },
-        {
-          "text": "Office"
-        },
-        {
-          "text": "$748k"
-        },
-        {
-          "avatars": {
-            "items": [
-              {
-                "initials": "DM"
-              },
-              {
-                "initials": "LB"
-              }
-            ],
-            "more": 33
-          }
-        },
-        {
-          "text": "502"
-        },
-        {
-          "badge": {
-            "text": "Available",
-            "color": "Success",
-            "fill": "Dot"
-          }
         }
       ]
     ]
@@ -2151,162 +491,145 @@ A team or customer roster — initials, the email under the name, a role, a depa
 ```json
 {
   "title": "All Employees",
-  "actions": [
-    {
-      "title": "Directory",
-      "type": "link",
-      "url": "https://example.com/employees"
-    }
-  ],
+  "actions": [{ "title": "Directory", "type": "link", "url": "https://example.com/employees" }],
   "data": {
     "columns": [
-      {
-        "text": "Employee",
-        "width": 36
-      },
-      {
-        "text": "Role",
-        "width": 24
-      },
-      {
-        "text": "Department",
-        "width": 22
-      },
-      {
-        "text": "Status",
-        "width": 18
-      }
+      { "text": "Employee", "width": 36 },
+      { "text": "Role", "width": 24 },
+      { "text": "Department", "width": 22 },
+      { "text": "Status", "width": 18 }
     ],
     "rows": [
       [
+        { "text": "Justin Vetrovs", "icon": { "initials": "JV" }, "subtitle": "justin.vetrovs@example.com" },
+        { "text": "Project Manager" },
+        { "badge": { "text": "Team Projects", "color": "Gray", "fill": "Outline" } },
+        { "badge": { "text": "Full-time", "color": "Success", "fill": "Dot" } }
+      ],
+      [
+        { "text": "Ahmad Kenter", "icon": { "initials": "AK" }, "subtitle": "ahmad.kenter@example.com" },
+        { "text": "Web Designer" },
+        { "badge": { "text": "Head of Projects", "color": "Gray", "fill": "Outline" } },
+        { "badge": { "text": "Full-time", "color": "Success", "fill": "Dot" } }
+      ],
+      [
+        { "text": "Davis Herwitz", "icon": { "initials": "DH" }, "subtitle": "davis.herwitz@example.com" },
+        { "text": "Marketing Coordinator" },
+        { "badge": { "text": "Client & Team", "color": "Gray", "fill": "Outline" } },
+        { "badge": { "text": "Full-time", "color": "Success", "fill": "Dot" } }
+      ]
+    ]
+  }
+}
+```
+
+### Recent files with type icons
+
+A recent-activity list where an icon says what each row is — file types, event kinds — with size and date beside it.
+
+```json
+{
+  "title": "Recently Uploaded Files",
+  "actions": [{ "title": "View all", "type": "link", "url": "https://example.com/files" }],
+  "data": {
+    "columns": [{ "text": "Name", "width": 52 }, { "text": "Size", "width": 20 }, { "text": "Uploaded", "width": 28 }],
+    "rows": [
+      [
+        { "text": "project-proposal.docx", "icon": { "name": "Receipt" } },
+        { "text": "2.38 MB" },
+        { "text": "Aug 19, 2026" }
+      ],
+      [{ "text": "company-logo.png", "icon": { "name": "Eye" } }, { "text": "1.14 MB" }, { "text": "Aug 18, 2026" }],
+      [{ "text": "budget.xlsx", "icon": { "name": "Analytics" } }, { "text": "957.03 KB" }, { "text": "Aug 14, 2026" }]
+    ]
+  }
+}
+```
+
+### Transactions in and out
+
+A ledger where money moves both ways — an arrow tile per direction, the state and date under the description, incoming amounts in green.
+
+```json
+{
+  "title": "Transactions",
+  "actions": [{ "title": "View all", "type": "link", "url": "https://example.com/transactions" }],
+  "data": {
+    "header": { "subtitle": "Updated every few minutes" },
+    "columns": [{ "text": "Transaction", "width": 70 }, { "text": "Amount", "width": 30 }],
+    "rows": [
+      [
         {
-          "text": "Justin Vetrovs",
-          "icon": {
-            "initials": "JV"
-          },
-          "subtitle": "justin.vetrovs@example.com"
+          "text": "Withdrawal to JP Morgan Chase (1133)",
+          "icon": { "name": "TrendingUp" },
+          "subtitle": "Completed · Aug 20, 2025"
         },
-        {
-          "text": "Project Manager"
-        },
-        {
-          "badge": {
-            "text": "Team Projects",
-            "color": "Gray",
-            "fill": "Outline"
-          }
-        },
-        {
-          "badge": {
-            "text": "Full-time",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        }
+        { "text": "-3,420.00 USD" }
+      ],
+      [
+        { "text": "Payment from Stripe", "icon": { "name": "TrendingDown" }, "subtitle": "Completed · Aug 18, 2025" },
+        { "badge": { "text": "+2,345.75 USD", "color": "Success", "fill": "Clear" } }
       ],
       [
         {
-          "text": "Ahmad Kenter",
-          "icon": {
-            "initials": "AK"
-          },
-          "subtitle": "ahmad.kenter@example.com"
+          "text": "Withdrawal to Citibank (2290)",
+          "icon": { "name": "TrendingUp" },
+          "subtitle": "Completed · Aug 5, 2025"
         },
-        {
-          "text": "Web Designer"
-        },
-        {
-          "badge": {
-            "text": "Head of Projects",
-            "color": "Gray",
-            "fill": "Outline"
-          }
-        },
-        {
-          "badge": {
-            "text": "Full-time",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        }
+        { "text": "-202.99 USD" }
+      ]
+    ]
+  }
+}
+```
+
+### Countries with change under each
+
+Sales or traffic by country where each row carries its own change — the flag, the change as a second line, the total on the right.
+
+```json
+{
+  "title": "Sales by Countries",
+  "actions": [{ "title": "View all", "type": "link", "url": "https://example.com/countries" }],
+  "data": {
+    "header": { "subtitle": "Last 28 days" },
+    "rows": [
+      [
+        { "text": "United States", "icon": { "country": "US" }, "subtitle": "+27.4% vs last month" },
+        { "text": "$48,920" }
+      ],
+      [{ "text": "Australia", "icon": { "country": "AU" }, "subtitle": "+10.9% vs last month" }, { "text": "$14,310" }],
+      [{ "text": "Brazil", "icon": { "country": "BR" }, "subtitle": "+20.1% vs last month" }, { "text": "$12,460" }]
+    ]
+  }
+}
+```
+
+### Funnel steps with change
+
+A campaign or funnel read top to bottom — an icon per step, the count, and the change in colour.
+
+```json
+{
+  "title": "Monthly Campaign State",
+  "actions": [{ "title": "Campaigns", "type": "link", "url": "https://example.com/campaigns" }],
+  "data": {
+    "header": { "subtitle": "Last 30 days" },
+    "rows": [
+      [
+        { "text": "Emails sent", "icon": { "name": "Mail" } },
+        { "text": "12,400" },
+        { "badge": { "text": "-0.3%", "color": "Danger", "fill": "Clear" } }
       ],
       [
-        {
-          "text": "Davis Herwitz",
-          "icon": {
-            "initials": "DH"
-          },
-          "subtitle": "davis.herwitz@example.com"
-        },
-        {
-          "text": "Marketing Coordinator"
-        },
-        {
-          "badge": {
-            "text": "Client & Team",
-            "color": "Gray",
-            "fill": "Outline"
-          }
-        },
-        {
-          "badge": {
-            "text": "Full-time",
-            "color": "Success",
-            "fill": "Dot"
-          }
-        }
+        { "text": "Opened", "icon": { "name": "Eye" } },
+        { "text": "6,043" },
+        { "badge": { "text": "+2.1%", "color": "Success", "fill": "Clear" } }
       ],
       [
-        {
-          "text": "Marcus George",
-          "icon": {
-            "initials": "MG"
-          },
-          "subtitle": "marcus.george@example.com"
-        },
-        {
-          "text": "Product Designer"
-        },
-        {
-          "badge": {
-            "text": "Case Study",
-            "color": "Gray",
-            "fill": "Outline"
-          }
-        },
-        {
-          "badge": {
-            "text": "Freelance",
-            "color": "Warning",
-            "fill": "Dot"
-          }
-        }
-      ],
-      [
-        {
-          "text": "Lydia Bergson",
-          "icon": {
-            "initials": "LB"
-          },
-          "subtitle": "lydia.bergson@example.com"
-        },
-        {
-          "text": "Web Designer"
-        },
-        {
-          "badge": {
-            "text": "Design System",
-            "color": "Gray",
-            "fill": "Outline"
-          }
-        },
-        {
-          "badge": {
-            "text": "Freelance",
-            "color": "Warning",
-            "fill": "Dot"
-          }
-        }
+        { "text": "Clicked", "icon": { "name": "Flash" } },
+        { "text": "600" },
+        { "badge": { "text": "-2.1%", "color": "Danger", "fill": "Clear" } }
       ]
     ]
   }
@@ -2315,16 +638,8 @@ A team or customer roster — initials, the email under the name, a role, a depa
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-- `table-bookings` — **Bookings with type and status pills.** A reservation or ticket list with two tagged columns — the kind of thing booked and where it stands.
-- `table-recent-files` — **Recent files with type icons.** A recent-activity list where an icon says what each row is — file types, event kinds — with size and date beside it.
-- `table-transactions` — **Transactions in and out.** A ledger where money moves both ways — an arrow tile per direction, the state and date under the description, incoming amounts in green.
-- `table-projects` — **Projects with status and progress.** A portfolio list — the client, the deadline, where it stands and how far along it is.
-- `table-countries-change` — **Countries with change under each.** Sales or traffic by country where each row carries its own change — the flag, the change as a second line, the total on the right.
-- `table-campaign-funnel` — **Funnel steps with change.** A campaign or funnel read top to bottom — an icon per step, the count, and the change in colour.
-- `table-leads-contrast` — **Lead list on a contrast card.** A short follow-up list that should stand out from the board's charts — people with where they are, on a contrast card.
-- `table-team-gradient` — **Team list on a gradient card.** A small roster that is the board's focus — who is on call, who joined — on a gradient card.
 - `table-top-customers` — **Ranked top-N list.** A leaderboard / top-N list of text values with one badge column for a status or tier.
 - `table-row-bars` — **Ranked list with row bars.** A ranked breakdown (top pages, referrers, countries, customers) where the reader should see each row's size relative to the others at a glance — set `bar` on the cell holding the number, scaled so the top row is 100.
 - `table-sparklines` — **Rows with sparklines.** A breakdown (plans, products, regions, endpoints) where each row has a recent history worth seeing next to its current value — set `trend` on a cell, oldest reading first, ending with the value the row shows.
@@ -2338,21 +653,20 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `table-round-logos-list` — **Logo list with a flag badge.** A short related-items list — similar funds, competitors, top apps — where each row is a round logo with a flag in its corner, a name and one figure.
 - `table-tabs` — **Tabs: one breakdown three ways.** One total broken down by several dimensions the viewer switches between (pages, referrers, countries) — up to 3 `tabs`, each holding the Table's normal `data`.
 
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `table-payments` — **Payments with status pills.** Recent transactions or orders where each row ends in a calm status — Success, Processing, Failed — as a dot pill.
+- `table-orders-people` — **Orders with people and a second line.** An order or ticket list where each row names a person and an item — initials tiles, the item under the order number, a status pill.
+- `table-best-sellers` — **Best sellers with units and revenue.** Top products ranked by revenue — the price under the name, units sold as a bar against the best seller, and the total.
+- `table-listings` — **Listings with the people on each.** Properties, deals or projects where who is involved matters — the address under the name, a stack of avatars with a count, and a status.
+- `table-bookings` — **Bookings with type and status pills.** A reservation or ticket list with two tagged columns — the kind of thing booked and where it stands.
+- `table-projects` — **Projects with status and progress.** A portfolio list — the client, the deadline, where it stands and how far along it is.
+- `table-leads-contrast` — **Lead list on a contrast card.** A short follow-up list that should stand out from the board's charts — people with where they are, on a contrast card.
+- `table-team-gradient` — **Team list on a gradient card.** A small roster that is the board's focus — who is on call, who joined — on a gradient card.
+
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/table.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

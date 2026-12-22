@@ -14,323 +14,96 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "status"
-  ],
+  "required": ["status"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "status": {
-      "enum": [
-        "Ok",
-        "Error",
-        "Warning"
-      ],
-      "type": "string",
-      "x-placeholder": true
-    },
+    "status": { "enum": ["Ok", "Error", "Warning"], "type": "string", "x-placeholder": true },
     "mode": {
-      "enum": [
-        "Default",
-        "Heartbeat",
-        "Flower",
-        "Coffee",
-        "Weather",
-        "RubberDuck",
-        "Rocket",
-        "OpenSign",
-        "DeliveryVan",
-        "ShoppingBag"
-      ],
-      "type": "string",
-      "nullable": true
+      "enum": ["Default", "Heartbeat", "Flower", "Coffee", "Weather", "RubberDuck", "Rocket", "OpenSign", "DeliveryVan", "ShoppingBag", null],
+      "type": ["string", "null"]
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
     "legend": {
       "maxItems": 24,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
-        "required": [
-          "label"
-        ],
+        "required": ["label"],
         "type": "object",
         "properties": {
-          "label": {
-            "maxLength": 60,
-            "minLength": 1,
-            "type": "string"
-          },
+          "label": { "maxLength": 60, "minLength": 1, "type": "string" },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "value": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          }
+          "value": { "maxLength": 24, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "caption": {
-      "maxLength": 80,
-      "type": "string",
-      "nullable": true
-    }
+    "caption": { "maxLength": 80, "type": ["string", "null"] }
   },
   "additionalProperties": false
 }
@@ -341,16 +114,8 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Status",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
-  "data": {
-    "status": "Ok"
-  }
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
+  "data": { "status": "Ok" }
 }
 ```
 
@@ -428,24 +193,6 @@ Give the widget the whole board (12 columns, full height) to use it as a full-sc
 
 Other shapes and styling for this widget — pick the one closest to your data:
 
-### Healthy on a gradient card
-
-The one system the room watches, on a gradient card that turns the whole tile into the signal.
-
-```json
-{
-  "title": "Payments API",
-  "data": {
-    "status": "Ok",
-    "caption": "All checks passing"
-  },
-  "color": {
-    "name": "Green",
-    "style": "Gradient"
-  }
-}
-```
-
 ### Healthy heartbeat (pulsing)
 
 A healthy service you want to visibly 'beat' on a TV wall — set `mode` to `Heartbeat`.
@@ -453,18 +200,9 @@ A healthy service you want to visibly 'beat' on a TV wall — set `mode` to `Hea
 ```json
 {
   "title": "API health",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
   "data": {
-    "header": {
-      "title": "Operational",
-      "subtitle": "All checks passing"
-    },
+    "header": { "title": "Operational", "subtitle": "All checks passing" },
     "status": "Ok",
     "mode": "Heartbeat"
   }
@@ -478,18 +216,9 @@ A failing service you still want to render as an ECG pulse on a TV wall — set 
 ```json
 {
   "title": "API health",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
   "data": {
-    "header": {
-      "title": "Not operational",
-      "subtitle": "All checks failing"
-    },
+    "header": { "title": "Not operational", "subtitle": "All checks failing" },
     "status": "Error",
     "mode": "Heartbeat"
   }
@@ -503,20 +232,8 @@ A service is down/erroring — pair the Error indicator with a header naming the
 ```json
 {
   "title": "Payments API",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "Degraded",
-      "subtitle": "3 failing checks"
-    },
-    "status": "Error"
-  }
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
+  "data": { "header": { "title": "Degraded", "subtitle": "3 failing checks" }, "status": "Error" }
 }
 ```
 
@@ -527,45 +244,16 @@ A health board where one indicator gives the overall verdict and a `legend` list
 ```json
 {
   "title": "Platform health",
-  "actions": [
-    {
-      "title": "Open Status Page",
-      "type": "link",
-      "url": "https://example.com/status-page"
-    }
-  ],
+  "actions": [{ "title": "Open Status Page", "type": "link", "url": "https://example.com/status-page" }],
   "data": {
-    "header": {
-      "title": "Degraded",
-      "subtitle": "1 of 5 services failing"
-    },
+    "header": { "title": "Degraded", "subtitle": "1 of 5 services failing" },
     "status": "Error",
     "legend": [
-      {
-        "label": "API",
-        "color": "Success",
-        "value": "112 ms"
-      },
-      {
-        "label": "Database",
-        "color": "Success",
-        "value": "8 ms"
-      },
-      {
-        "label": "Queue",
-        "color": "Warning",
-        "value": "1.2k jobs"
-      },
-      {
-        "label": "Payments",
-        "color": "Danger",
-        "value": "Down"
-      },
-      {
-        "label": "CDN",
-        "color": "Success",
-        "value": "99.99%"
-      }
+      { "label": "API", "color": "Success", "value": "112 ms" },
+      { "label": "Database", "color": "Success", "value": "8 ms" },
+      { "label": "Queue", "color": "Warning", "value": "1.2k jobs" },
+      { "label": "Payments", "color": "Danger", "value": "Down" },
+      { "label": "CDN", "color": "Success", "value": "99.99%" }
     ]
   }
 }
@@ -578,24 +266,15 @@ A service is up but slow or partly failing — send `Warning` instead of `Error`
 ```json
 {
   "title": "Search API",
-  "actions": [
-    {
-      "title": "Check Logs",
-      "type": "link",
-      "url": "https://example.com/status-logs"
-    }
-  ],
-  "data": {
-    "status": "Warning"
-  }
+  "actions": [{ "title": "Check Logs", "type": "link", "url": "https://example.com/status-logs" }],
+  "data": { "status": "Warning" }
 }
 ```
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-- `status-contrast` — **Status on a contrast card.** A status tile lifted out of a row on a contrast card.
 - `status-outage-alert` — **Outage with a critical alert.** A service is fully down — pair the Error indicator with a critical alert spelling out the impact.
 - `status-multi-header` — **Healthy with a header strip.** A health tile that should also carry uptime and time-since-last-incident, instead of three separate tiles.
 - `status-flower` — **Flower (illustrated).** A friendly one-widget board for a TV — a flower that blooms while everything is healthy, droops when degraded and wilts when down. Omit `caption` for the built-in sentence.
@@ -608,21 +287,14 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `status-shopping-bag` — **Shopping bag (illustrated).** A storefront board — products drop into the bag as orders come in, slow to a trickle when degraded and stop when checkout is down.
 - `status-flower-no-caption` — **Flower with a header and no caption.** An illustrated mode under a header, with the sentence turned off — send `caption` as an empty string to show the illustration alone.
 
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `status-gradient` — **Healthy on a gradient card.** The one system the room watches, on a gradient card that turns the whole tile into the signal.
+- `status-contrast` — **Status on a contrast card.** A status tile lifted out of a row on a contrast card.
+
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/status.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

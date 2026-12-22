@@ -10,8 +10,10 @@
       "x-placeholder": true
     },
     "alt": {
-      "type": "string",
-      "nullable": true
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": false

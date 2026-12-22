@@ -14,304 +14,100 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "cohorts"
-  ],
+  "required": ["cohorts"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "cohorts": {
       "maxItems": 24,
       "minItems": 1,
       "type": "array",
       "items": {
-        "required": [
-          "label",
-          "values"
-        ],
+        "required": ["label", "values"],
         "type": "object",
         "properties": {
-          "label": {
-            "maxLength": 24,
-            "minLength": 1,
-            "type": "string"
-          },
-          "values": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "type": "number",
-              "format": "double"
-            }
-          }
+          "label": { "maxLength": 24, "minLength": 1, "type": "string" },
+          "values": { "minItems": 1, "type": "array", "items": { "type": "number", "format": "double" } }
         },
         "additionalProperties": false
       },
       "x-placeholder": true
     },
     "unit": {
-      "enum": [
-        "Day",
-        "Week",
-        "Month"
-      ],
-      "type": "string",
+      "enum": ["Day", "Week", "Month", null],
+      "type": ["string", "null"],
       "title": "Period",
-      "default": "Week",
-      "nullable": true
+      "default": "Week"
     },
     "display": {
-      "enum": [
-        "Percent",
-        "Count"
-      ],
-      "type": "string",
+      "enum": ["Percent", "Count", null],
+      "type": ["string", "null"],
       "title": "Cells show",
-      "default": "Percent",
-      "nullable": true
+      "default": "Percent"
     },
-    "average": {
-      "title": "Average row",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
+    "average": { "title": "Average row", "type": ["boolean", "null"], "default": true },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     }
   },
   "additionalProperties": false
@@ -323,100 +119,22 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Weekly retention",
-  "actions": [
-    {
-      "title": "Open analytics",
-      "type": "link",
-      "url": "https://example.com/retention"
-    }
-  ],
+  "actions": [{ "title": "Open analytics", "type": "link", "url": "https://example.com/retention" }],
   "data": {
     "header": {
       "title": "33%",
       "subtitle": "Week-4 retention, September cohorts",
-      "badge": {
-        "text": "+4 pts",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+4 pts", "icon": "ArrowUp", "color": "Success" }
     },
     "cohorts": [
-      {
-        "label": "Sep 1",
-        "values": [
-          1200,
-          540,
-          432,
-          396,
-          372,
-          351,
-          338,
-          330
-        ]
-      },
-      {
-        "label": "Sep 8",
-        "values": [
-          1350,
-          621,
-          513,
-          459,
-          432,
-          410,
-          397
-        ]
-      },
-      {
-        "label": "Sep 15",
-        "values": [
-          980,
-          470,
-          382,
-          343,
-          324,
-          309
-        ]
-      },
-      {
-        "label": "Sep 22",
-        "values": [
-          1410,
-          691,
-          578,
-          522,
-          494
-        ]
-      },
-      {
-        "label": "Sep 29",
-        "values": [
-          1280,
-          640,
-          538,
-          486
-        ]
-      },
-      {
-        "label": "Oct 6",
-        "values": [
-          1520,
-          775,
-          653
-        ]
-      },
-      {
-        "label": "Oct 13",
-        "values": [
-          1390,
-          723
-        ]
-      },
-      {
-        "label": "Oct 20",
-        "values": [
-          1460
-        ]
-      }
+      { "label": "Sep 1", "values": [1200, 540, 432, 396, 372, 351, 338, 330] },
+      { "label": "Sep 8", "values": [1350, 621, 513, 459, 432, 410, 397] },
+      { "label": "Sep 15", "values": [980, 470, 382, 343, 324, 309] },
+      { "label": "Sep 22", "values": [1410, 691, 578, 522, 494] },
+      { "label": "Sep 29", "values": [1280, 640, 538, 486] },
+      { "label": "Oct 6", "values": [1520, 775, 653] },
+      { "label": "Oct 13", "values": [1390, 723] },
+      { "label": "Oct 20", "values": [1460] }
     ]
   }
 }
@@ -504,70 +222,16 @@ Paying customers by the month they subscribed, followed month by month — the c
 ```json
 {
   "title": "Subscription retention",
-  "actions": [
-    {
-      "title": "Open billing",
-      "type": "link",
-      "url": "https://example.com/billing"
-    }
-  ],
+  "actions": [{ "title": "Open billing", "type": "link", "url": "https://example.com/billing" }],
   "data": {
-    "header": {
-      "title": "83%",
-      "subtitle": "Still paying after 3 months"
-    },
+    "header": { "title": "83%", "subtitle": "Still paying after 3 months" },
     "cohorts": [
-      {
-        "label": "May",
-        "values": [
-          420,
-          388,
-          362,
-          345,
-          331,
-          322
-        ]
-      },
-      {
-        "label": "Jun",
-        "values": [
-          465,
-          431,
-          405,
-          384,
-          370
-        ]
-      },
-      {
-        "label": "Jul",
-        "values": [
-          510,
-          476,
-          447,
-          426
-        ]
-      },
-      {
-        "label": "Aug",
-        "values": [
-          488,
-          459,
-          433
-        ]
-      },
-      {
-        "label": "Sep",
-        "values": [
-          532,
-          503
-        ]
-      },
-      {
-        "label": "Oct",
-        "values": [
-          571
-        ]
-      }
+      { "label": "May", "values": [420, 388, 362, 345, 331, 322] },
+      { "label": "Jun", "values": [465, 431, 405, 384, 370] },
+      { "label": "Jul", "values": [510, 476, 447, 426] },
+      { "label": "Aug", "values": [488, 459, 433] },
+      { "label": "Sep", "values": [532, 503] },
+      { "label": "Oct", "values": [571] }
     ],
     "unit": "Month"
   }
@@ -581,89 +245,17 @@ A mobile app's installs followed day by day through their first week — where n
 ```json
 {
   "title": "New user retention",
-  "actions": [
-    {
-      "title": "Open product analytics",
-      "type": "link",
-      "url": "https://example.com/app-retention"
-    }
-  ],
+  "actions": [{ "title": "Open product analytics", "type": "link", "url": "https://example.com/app-retention" }],
   "data": {
-    "header": {
-      "title": "22%",
-      "subtitle": "Day-7 retention"
-    },
+    "header": { "title": "22%", "subtitle": "Day-7 retention" },
     "cohorts": [
-      {
-        "label": "Nov 1",
-        "values": [
-          2400,
-          1010,
-          790,
-          670,
-          610,
-          570,
-          540,
-          528
-        ]
-      },
-      {
-        "label": "Nov 2",
-        "values": [
-          2210,
-          950,
-          742,
-          640,
-          585,
-          547,
-          521
-        ]
-      },
-      {
-        "label": "Nov 3",
-        "values": [
-          2630,
-          1080,
-          850,
-          726,
-          662,
-          620
-        ]
-      },
-      {
-        "label": "Nov 4",
-        "values": [
-          2320,
-          997,
-          788,
-          678,
-          612
-        ]
-      },
-      {
-        "label": "Nov 5",
-        "values": [
-          2510,
-          1100,
-          870,
-          742
-        ]
-      },
-      {
-        "label": "Nov 6",
-        "values": [
-          2280,
-          980,
-          772
-        ]
-      },
-      {
-        "label": "Nov 7",
-        "values": [
-          2450,
-          1060
-        ]
-      }
+      { "label": "Nov 1", "values": [2400, 1010, 790, 670, 610, 570, 540, 528] },
+      { "label": "Nov 2", "values": [2210, 950, 742, 640, 585, 547, 521] },
+      { "label": "Nov 3", "values": [2630, 1080, 850, 726, 662, 620] },
+      { "label": "Nov 4", "values": [2320, 997, 788, 678, 612] },
+      { "label": "Nov 5", "values": [2510, 1100, 870, 742] },
+      { "label": "Nov 6", "values": [2280, 980, 772] },
+      { "label": "Nov 7", "values": [2450, 1060] }
     ],
     "unit": "Day"
   }
@@ -677,59 +269,15 @@ The same triangle with the counts in the cells — for a team that thinks in cus
 ```json
 {
   "title": "Repeat customers",
-  "actions": [
-    {
-      "title": "Open CRM",
-      "type": "link",
-      "url": "https://example.com/customers"
-    }
-  ],
+  "actions": [{ "title": "Open CRM", "type": "link", "url": "https://example.com/customers" }],
   "data": {
-    "header": {
-      "title": "1,184",
-      "subtitle": "Still buying from the July cohort"
-    },
+    "header": { "title": "1,184", "subtitle": "Still buying from the July cohort" },
     "cohorts": [
-      {
-        "label": "Jul",
-        "values": [
-          3200,
-          1640,
-          1380,
-          1250,
-          1184
-        ]
-      },
-      {
-        "label": "Aug",
-        "values": [
-          3450,
-          1720,
-          1460,
-          1310
-        ]
-      },
-      {
-        "label": "Sep",
-        "values": [
-          3010,
-          1580,
-          1330
-        ]
-      },
-      {
-        "label": "Oct",
-        "values": [
-          3620,
-          1890
-        ]
-      },
-      {
-        "label": "Nov",
-        "values": [
-          3380
-        ]
-      }
+      { "label": "Jul", "values": [3200, 1640, 1380, 1250, 1184] },
+      { "label": "Aug", "values": [3450, 1720, 1460, 1310] },
+      { "label": "Sep", "values": [3010, 1580, 1330] },
+      { "label": "Oct", "values": [3620, 1890] },
+      { "label": "Nov", "values": [3380] }
     ],
     "unit": "Month",
     "display": "Count",
@@ -738,88 +286,18 @@ The same triangle with the counts in the cells — for a team that thinks in cus
 }
 ```
 
-### Cohorts on a coloured card
+### More examples
 
-The retention grid a board is built around, on the brand colour so it reads as the headline card.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-```json
-{
-  "title": "Workspace retention",
-  "actions": [
-    {
-      "title": "Open analytics",
-      "type": "link",
-      "url": "https://example.com/workspaces"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "64%",
-      "subtitle": "Month-3 retention"
-    },
-    "cohorts": [
-      {
-        "label": "Jul",
-        "values": [
-          310,
-          255,
-          219,
-          198,
-          188
-        ]
-      },
-      {
-        "label": "Aug",
-        "values": [
-          342,
-          284,
-          242,
-          219
-        ]
-      },
-      {
-        "label": "Sep",
-        "values": [
-          298,
-          251,
-          214
-        ]
-      },
-      {
-        "label": "Oct",
-        "values": [
-          365,
-          309
-        ]
-      },
-      {
-        "label": "Nov",
-        "values": [
-          388
-        ]
-      }
-    ],
-    "unit": "Month"
-  },
-  "color": "Blue"
-}
-```
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `cohort-color` — **Cohorts on a coloured card.** The retention grid a board is built around, on the brand colour so it reads as the headline card.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/cohort.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

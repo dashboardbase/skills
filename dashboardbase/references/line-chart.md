@@ -14,135 +14,40 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "datasets"
-  ],
+  "required": ["datasets"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "labels": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "nullable": true
-    },
+    "labels": { "type": ["array", "null"], "items": { "type": "string" } },
     "datasets": {
       "minItems": 1,
       "type": "array",
@@ -150,350 +55,106 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
         "type": "object",
         "properties": {
           "data": {
-            "type": "array",
+            "type": ["array", "null"],
             "items": {
-              "required": [
-                "value"
-              ],
+              "required": ["value"],
               "type": "object",
               "properties": {
-                "value": {
-                  "type": "number",
-                  "format": "double"
-                },
-                "prefix": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "postfix": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "note": {
-                  "type": "string",
-                  "nullable": true
-                },
+                "value": { "type": "number", "format": "double" },
+                "prefix": { "type": ["string", "null"] },
+                "postfix": { "type": ["string", "null"] },
+                "note": { "type": ["string", "null"] },
                 "color": {
-                  "enum": [
-                    "Success",
-                    "Warning",
-                    "Danger",
-                    "Blue",
-                    "Green",
-                    "Red",
-                    "Yellow",
-                    "Orange",
-                    "Light",
-                    "Dark",
-                    "Gray",
-                    "Gray1",
-                    "Gray3",
-                    "Gray4"
-                  ],
-                  "type": "string",
-                  "nullable": true
+                  "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                  "type": ["string", "null"]
                 },
-                "style": {
-                  "enum": [
-                    "Solid",
-                    "Striped",
-                    "Outline"
-                  ],
-                  "type": "string",
-                  "nullable": true
-                }
+                "style": { "enum": ["Solid", "Striped", "Outline", null], "type": ["string", "null"] }
               },
               "additionalProperties": false
             },
-            "nullable": true,
             "x-placeholder": true
           },
-          "label": {
-            "type": "string",
-            "nullable": true
-          },
+          "label": { "type": ["string", "null"] },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "style": {
-            "enum": [
-              "Solid",
-              "Comparison"
-            ],
-            "type": "string",
-            "nullable": true
-          }
+          "style": { "enum": ["Solid", "Comparison", null], "type": ["string", "null"] }
         },
         "additionalProperties": false
       }
     },
-    "fill": {
-      "title": "Filled area",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
-    "ticksX": {
-      "title": "X-axis labels",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
-    "ticksY": {
-      "title": "Y-axis labels",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    },
+    "fill": { "title": "Filled area", "type": ["boolean", "null"], "default": true },
+    "ticksX": { "title": "X-axis labels", "type": ["boolean", "null"], "default": true },
+    "ticksY": { "title": "Y-axis labels", "type": ["boolean", "null"], "default": false },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "smooth": {
-      "title": "Smooth lines",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    },
-    "points": {
-      "title": "Points",
-      "type": "boolean",
-      "nullable": true
-    },
-    "grid": {
-      "title": "Gridlines",
-      "type": "boolean",
-      "default": true,
-      "nullable": true
-    },
+    "smooth": { "title": "Smooth lines", "type": ["boolean", "null"], "default": false },
+    "points": { "title": "Points", "type": ["boolean", "null"] },
+    "grid": { "title": "Gridlines", "type": ["boolean", "null"], "default": true },
     "target": {
-      "required": [
-        "value"
-      ],
-      "type": "object",
+      "required": ["value"],
+      "type": ["object", "null"],
       "properties": {
-        "value": {
-          "type": "number",
-          "format": "double"
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        },
-        "good": {
-          "enum": [
-            "Above",
-            "Below"
-          ],
-          "type": "string",
-          "title": "Colour by target",
-          "nullable": true
-        }
+        "value": { "type": "number", "format": "double" },
+        "label": { "maxLength": 40, "type": ["string", "null"] },
+        "good": { "enum": ["Above", "Below", null], "type": ["string", "null"], "title": "Colour by target" }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
-    "stacked": {
-      "title": "Stacked area",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    },
-    "stackedPercent": {
-      "title": "Show as 100%",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    },
-    "lastIncomplete": {
-      "type": "boolean",
-      "nullable": true,
-      "x-placeholder": true
-    },
+    "stacked": { "title": "Stacked area", "type": ["boolean", "null"], "default": false },
+    "stackedPercent": { "title": "Show as 100%", "type": ["boolean", "null"], "default": false },
+    "lastIncomplete": { "type": ["boolean", "null"], "x-placeholder": true },
     "markers": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "at": {
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "type": "string",
-            "nullable": true
-          },
-          "note": {
-            "type": "string",
-            "nullable": true
-          },
+          "at": { "type": ["string", "null"] },
+          "label": { "type": ["string", "null"] },
+          "note": { "type": ["string", "null"] },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           }
         },
         "additionalProperties": false
       },
-      "nullable": true,
       "x-placeholder": true
     },
-    "extremes": {
-      "title": "High and low labels",
-      "type": "boolean",
-      "default": false,
-      "nullable": true
-    }
+    "extremes": { "title": "High and low labels", "type": ["boolean", "null"], "default": false }
   },
   "additionalProperties": false
 }
@@ -504,56 +165,24 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Website Traffic",
-  "actions": [
-    {
-      "title": "Analyze Traffic",
-      "type": "link",
-      "url": "https://example.com/traffic-analysis"
-    }
-  ],
+  "actions": [{ "title": "Analyze Traffic", "type": "link", "url": "https://example.com/traffic-analysis" }],
   "data": {
     "header": {
       "title": "1,010",
       "subtitle": "Last 7 days",
-      "badge": {
-        "text": "+12%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+12%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat",
-      "Sun"
-    ],
+    "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 100
-          },
-          {
-            "value": 120
-          },
-          {
-            "value": 150
-          },
-          {
-            "value": 130
-          },
-          {
-            "value": 160
-          },
-          {
-            "value": 180
-          },
-          {
-            "value": 170
-          }
+          { "value": 100 },
+          { "value": 120 },
+          { "value": 150 },
+          { "value": 130 },
+          { "value": 160 },
+          { "value": 180 },
+          { "value": 170 }
         ],
         "label": "Page Views"
       }
@@ -621,8 +250,8 @@ The canonical example shows a single dataset because colors and multi-series are
 {
   "labels": ["Mon", "Tue"],
   "datasets": [
-    { "label": "Page Views", "color": "Blue", "data": [{"value": 100}, {"value": 120}] },
-    { "label": "Unique Visitors", "color": "Green", "data": [{"value": 40}, {"value": 55}] }
+    { "label": "Page Views", "data": [{"value": 100}, {"value": 120}] },
+    { "label": "Unique Visitors", "data": [{"value": 40}, {"value": 55}] }
   ]
 }
 ```
@@ -718,68 +347,25 @@ A headline total with its trend as a soft area underneath — no grid, no value 
 ```json
 {
   "title": "Total Revenue",
-  "actions": [
-    {
-      "title": "Revenue",
-      "type": "link",
-      "url": "https://example.com/revenue"
-    }
-  ],
+  "actions": [{ "title": "Revenue", "type": "link", "url": "https://example.com/revenue" }],
   "data": {
     "header": {
       "title": "$15,232",
       "subtitle": "vs last month",
-      "badge": {
-        "text": "+20.1%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+20.1%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov"
-    ],
+    "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 9800,
-            "prefix": "$"
-          },
-          {
-            "value": 10200,
-            "prefix": "$"
-          },
-          {
-            "value": 10100,
-            "prefix": "$"
-          },
-          {
-            "value": 11900,
-            "prefix": "$"
-          },
-          {
-            "value": 11700,
-            "prefix": "$"
-          },
-          {
-            "value": 12100,
-            "prefix": "$"
-          },
-          {
-            "value": 12900,
-            "prefix": "$"
-          },
-          {
-            "value": 15231,
-            "prefix": "$"
-          }
+          { "value": 9800, "prefix": "$" },
+          { "value": 10200, "prefix": "$" },
+          { "value": 10100, "prefix": "$" },
+          { "value": 11900, "prefix": "$" },
+          { "value": 11700, "prefix": "$" },
+          { "value": 12100, "prefix": "$" },
+          { "value": 12900, "prefix": "$" },
+          { "value": 15231, "prefix": "$" }
         ],
         "label": "Revenue",
         "color": "Light"
@@ -794,152 +380,6 @@ A headline total with its trend as a soft area underneath — no grid, no value 
 }
 ```
 
-### Two coloured series with fill
-
-Two series that must never be confused — returning vs new, paid vs organic — in green and yellow with a soft fill.
-
-```json
-{
-  "title": "Returning Rate",
-  "actions": [
-    {
-      "title": "Customers",
-      "type": "link",
-      "url": "https://example.com/customers"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "$42,379",
-      "subtitle": "vs last period",
-      "badge": {
-        "text": "+2.5%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
-    },
-    "labels": [
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ],
-    "datasets": [
-      {
-        "data": [
-          {
-            "value": 1200,
-            "prefix": "$"
-          },
-          {
-            "value": 1500,
-            "prefix": "$"
-          },
-          {
-            "value": 2600,
-            "prefix": "$"
-          },
-          {
-            "value": 1900,
-            "prefix": "$"
-          },
-          {
-            "value": 2800,
-            "prefix": "$"
-          },
-          {
-            "value": 1700,
-            "prefix": "$"
-          },
-          {
-            "value": 3000,
-            "prefix": "$"
-          },
-          {
-            "value": 1900,
-            "prefix": "$"
-          },
-          {
-            "value": 2000,
-            "prefix": "$"
-          },
-          {
-            "value": 2700,
-            "prefix": "$"
-          },
-          {
-            "value": 4200,
-            "prefix": "$"
-          }
-        ],
-        "label": "Returning",
-        "color": "Green"
-      },
-      {
-        "data": [
-          {
-            "value": 600,
-            "prefix": "$"
-          },
-          {
-            "value": 900,
-            "prefix": "$"
-          },
-          {
-            "value": 1100,
-            "prefix": "$"
-          },
-          {
-            "value": 900,
-            "prefix": "$"
-          },
-          {
-            "value": 1300,
-            "prefix": "$"
-          },
-          {
-            "value": 900,
-            "prefix": "$"
-          },
-          {
-            "value": 1500,
-            "prefix": "$"
-          },
-          {
-            "value": 1100,
-            "prefix": "$"
-          },
-          {
-            "value": 1200,
-            "prefix": "$"
-          },
-          {
-            "value": 1400,
-            "prefix": "$"
-          },
-          {
-            "value": 2600,
-            "prefix": "$"
-          }
-        ],
-        "label": "New",
-        "color": "Yellow"
-      }
-    ],
-    "fill": true,
-    "smooth": true,
-    "points": false
-  }
-}
-```
-
 ### Stacked area — a total and its parts
 
 Series that add up to one total in the same unit — visitors by channel, MRR by plan, requests by region. Set `stacked: true` and the top edge reads as the total.
@@ -947,118 +387,51 @@ Series that add up to one total in the same unit — visitors by channel, MRR by
 ```json
 {
   "title": "Visitors by channel",
-  "actions": [
-    {
-      "title": "Traffic",
-      "type": "link",
-      "url": "https://example.com/traffic"
-    }
-  ],
+  "actions": [{ "title": "Traffic", "type": "link", "url": "https://example.com/traffic" }],
   "data": {
     "header": {
       "title": "9,840",
       "subtitle": "Visitors, Nov",
-      "badge": {
-        "text": "+8%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+8%", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov"
-    ],
+    "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 3900
-          },
-          {
-            "value": 4100
-          },
-          {
-            "value": 4300
-          },
-          {
-            "value": 4200
-          },
-          {
-            "value": 4600
-          },
-          {
-            "value": 5000
-          },
-          {
-            "value": 5100
-          },
-          {
-            "value": 5400
-          }
+          { "value": 3900 },
+          { "value": 4100 },
+          { "value": 4300 },
+          { "value": 4200 },
+          { "value": 4600 },
+          { "value": 5000 },
+          { "value": 5100 },
+          { "value": 5400 }
         ],
         "label": "Organic"
       },
       {
         "data": [
-          {
-            "value": 1800
-          },
-          {
-            "value": 2100
-          },
-          {
-            "value": 2000
-          },
-          {
-            "value": 2300
-          },
-          {
-            "value": 2600
-          },
-          {
-            "value": 2400
-          },
-          {
-            "value": 2700
-          },
-          {
-            "value": 2900
-          }
+          { "value": 1800 },
+          { "value": 2100 },
+          { "value": 2000 },
+          { "value": 2300 },
+          { "value": 2600 },
+          { "value": 2400 },
+          { "value": 2700 },
+          { "value": 2900 }
         ],
         "label": "Paid"
       },
       {
         "data": [
-          {
-            "value": 700
-          },
-          {
-            "value": 800
-          },
-          {
-            "value": 900
-          },
-          {
-            "value": 900
-          },
-          {
-            "value": 1100
-          },
-          {
-            "value": 1200
-          },
-          {
-            "value": 1300
-          },
-          {
-            "value": 1540
-          }
+          { "value": 700 },
+          { "value": 800 },
+          { "value": 900 },
+          { "value": 900 },
+          { "value": 1100 },
+          { "value": 1200 },
+          { "value": 1300 },
+          { "value": 1540 }
         ],
         "label": "Referral"
       }
@@ -1078,118 +451,51 @@ How the mix moves when the total does not matter — platform share of sessions,
 ```json
 {
   "title": "Sessions by platform",
-  "actions": [
-    {
-      "title": "Analytics",
-      "type": "link",
-      "url": "https://example.com/analytics"
-    }
-  ],
+  "actions": [{ "title": "Analytics", "type": "link", "url": "https://example.com/analytics" }],
   "data": {
     "header": {
       "title": "52%",
       "subtitle": "iOS share, Nov",
-      "badge": {
-        "text": "+1.3 pts",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+1.3 pts", "icon": "ArrowUp", "color": "Success" }
     },
-    "labels": [
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov"
-    ],
+    "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 5200
-          },
-          {
-            "value": 5600
-          },
-          {
-            "value": 5900
-          },
-          {
-            "value": 6400
-          },
-          {
-            "value": 6800
-          },
-          {
-            "value": 7100
-          },
-          {
-            "value": 7500
-          },
-          {
-            "value": 7900
-          }
+          { "value": 5200 },
+          { "value": 5600 },
+          { "value": 5900 },
+          { "value": 6400 },
+          { "value": 6800 },
+          { "value": 7100 },
+          { "value": 7500 },
+          { "value": 7900 }
         ],
         "label": "iOS"
       },
       {
         "data": [
-          {
-            "value": 4100
-          },
-          {
-            "value": 4200
-          },
-          {
-            "value": 4300
-          },
-          {
-            "value": 4300
-          },
-          {
-            "value": 4400
-          },
-          {
-            "value": 4500
-          },
-          {
-            "value": 4500
-          },
-          {
-            "value": 4600
-          }
+          { "value": 4100 },
+          { "value": 4200 },
+          { "value": 4300 },
+          { "value": 4300 },
+          { "value": 4400 },
+          { "value": 4500 },
+          { "value": 4500 },
+          { "value": 4600 }
         ],
         "label": "Android"
       },
       {
         "data": [
-          {
-            "value": 3400
-          },
-          {
-            "value": 3200
-          },
-          {
-            "value": 3100
-          },
-          {
-            "value": 2900
-          },
-          {
-            "value": 2800
-          },
-          {
-            "value": 2700
-          },
-          {
-            "value": 2700
-          },
-          {
-            "value": 2600
-          }
+          { "value": 3400 },
+          { "value": 3200 },
+          { "value": 3100 },
+          { "value": 2900 },
+          { "value": 2800 },
+          { "value": 2700 },
+          { "value": 2700 },
+          { "value": 2600 }
         ],
         "label": "Web"
       }
@@ -1208,59 +514,24 @@ A rate or price whose unit belongs beside it — an exchange rate, a cost per to
 ```json
 {
   "title": "Exchange rates",
-  "actions": [
-    {
-      "title": "Convert",
-      "type": "link",
-      "url": "https://example.com/convert"
-    }
-  ],
+  "actions": [{ "title": "Convert", "type": "link", "url": "https://example.com/convert" }],
   "data": {
     "header": {
       "title": "1.0907",
       "subtitle": "in 30D",
-      "badge": {
-        "text": "-1.28%",
-        "icon": "ArrowDown",
-        "color": "Danger"
-      },
+      "badge": { "text": "-1.28%", "icon": "ArrowDown", "color": "Danger" },
       "unit": "USD"
     },
-    "labels": [
-      "Jun 3",
-      "Jun 8",
-      "Jun 13",
-      "Jun 18",
-      "Jun 23",
-      "Jun 30"
-    ],
+    "labels": ["Jun 3", "Jun 8", "Jun 13", "Jun 18", "Jun 23", "Jun 30"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 1.108,
-            "postfix": " USD"
-          },
-          {
-            "value": 1.112,
-            "postfix": " USD"
-          },
-          {
-            "value": 1.104,
-            "postfix": " USD"
-          },
-          {
-            "value": 1.109,
-            "postfix": " USD"
-          },
-          {
-            "value": 1.098,
-            "postfix": " USD"
-          },
-          {
-            "value": 1.0907,
-            "postfix": " USD"
-          }
+          { "value": 1.108, "postfix": " USD" },
+          { "value": 1.112, "postfix": " USD" },
+          { "value": 1.104, "postfix": " USD" },
+          { "value": 1.109, "postfix": " USD" },
+          { "value": 1.098, "postfix": " USD" },
+          { "value": 1.0907, "postfix": " USD" }
         ],
         "label": "EUR → USD",
         "color": "Light"
@@ -1281,50 +552,20 @@ A cumulative count heading for a hard cap — the limit drawn as a target line s
 ```json
 {
   "title": "Additional Tokens",
-  "actions": [
-    {
-      "title": "Plan",
-      "type": "link",
-      "url": "https://example.com/plan"
-    }
-  ],
+  "actions": [{ "title": "Plan", "type": "link", "url": "https://example.com/plan" }],
   "data": {
-    "header": {
-      "subtitle": "Avg 307k"
-    },
-    "labels": [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu",
-      "Fri",
-      "Sat",
-      "Sun"
-    ],
+    "header": { "subtitle": "Avg 307k" },
+    "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     "datasets": [
       {
         "data": [
-          {
-            "value": 20000
-          },
-          {
-            "value": 160000
-          },
-          {
-            "value": 300000
-          },
-          {
-            "value": 370000
-          },
-          {
-            "value": 330000
-          },
-          {
-            "value": 320000
-          },
-          {
-            "value": 650000
-          }
+          { "value": 20000 },
+          { "value": 160000 },
+          { "value": 300000 },
+          { "value": 370000 },
+          { "value": 330000 },
+          { "value": 320000 },
+          { "value": 650000 }
         ],
         "label": "Tokens",
         "color": "Light"
@@ -1334,23 +575,64 @@ A cumulative count heading for a hard cap — the limit drawn as a target line s
     "ticksY": true,
     "smooth": true,
     "points": false,
-    "target": {
-      "value": 1000000,
-      "label": "Limit"
-    }
+    "target": { "value": 1000000, "label": "Limit" }
+  }
+}
+```
+
+### Multi-series (filled)
+
+Comparing two trends on one chart with a filled area beneath each line.
+
+```json
+{
+  "title": "Traffic breakdown",
+  "actions": [{ "title": "Analyze Traffic", "type": "link", "url": "https://example.com/traffic-analysis" }],
+  "data": {
+    "header": {
+      "title": "1,870",
+      "subtitle": "Page views, last 7 days",
+      "badge": { "text": "+18%", "icon": "ArrowUp", "color": "Success" }
+    },
+    "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "datasets": [
+      {
+        "data": [
+          { "value": 210 },
+          { "value": 240 },
+          { "value": 260 },
+          { "value": 250 },
+          { "value": 290 },
+          { "value": 320 },
+          { "value": 300 }
+        ],
+        "label": "Page Views"
+      },
+      {
+        "data": [
+          { "value": 88 },
+          { "value": 96 },
+          { "value": 104 },
+          { "value": 98 },
+          { "value": 115 },
+          { "value": 128 },
+          { "value": 121 }
+        ],
+        "label": "Unique Visitors"
+      }
+    ],
+    "fill": true,
+    "points": false
   }
 }
 ```
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
 - `line-week-vs-average` — **This week against the average.** This period's line against a quieter typical one, each total in the header with its unit.
 - `line-campaign-two` — **Visits and bookings over a week.** Two related series over a short window — visited and booked — with each total in the header and the change on the right.
-- `line-gradient` — **Trend on a gradient card.** The board's main trend on a gradient card — one series in the card's ink.
-- `line-contrast` — **Trend on a contrast card.** A single trend that should read first in the room, on a contrast card.
-- `line-multi-series` — **Multi-series (filled).** Comparing two trends on one chart with a filled area beneath each line.
 - `line-ops-latency` — **Latency trend (unit postfix).** An average/percentile metric over time where each point carries a unit (ms, %, $).
 - `line-traffic-alert` — **Trend with an info alert.** A trend where a spike has a known cause — add an info alert so viewers don't misread it.
 - `line-multi-header` — **Trend with a header strip.** One endpoint should carry several headline numbers above a single trend — visitors, new visitors, engagement and the running total, instead of four separate KPI widgets.
@@ -1358,28 +640,22 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `line-target` — **Trend toward a target.** A metric tracked against a goal, quota or budget — MRR toward this quarter's target, spend against a monthly budget.
 - `line-stacked-vs-last-year` — **Stacked total against last year.** A total split into its parts that should also be read against the same window a year earlier — MRR by plan vs last year. Send last year's total as a `Comparison` series; it is drawn against the top of the stack.
 - `line-smooth-clean` — **Smooth curve, no gridlines.** A longer trend read for its shape rather than its exact values — daily active users over two weeks on a wallboard.
-- `line-icon-hint` — **Chart with a title icon and an explanation.** A chart whose metric needs defining for the people reading it (who counts as an active user), with an icon that ties it to the KPI tiles beside it.
-- `line-color` — **Chart on a coloured card.** The trend a board is built around, given the brand colour so it reads as the headline chart rather than one card among many.
 - `line-target-colored` — **Line coloured by its target.** One metric judged against a limit or goal, where the reader should see on track or missing it before reading a number — churn under 2%, latency under an SLA, signups above a daily goal.
 - `line-markers` — **Events and the high and low on a trend.** A trend whose spikes and dips have known causes — a launch, a campaign, an outage — marked on the day they happened (up to 8 `markers`), with `extremes` printing the highest and lowest reading.
 - `line-so-far` — **This month so far.** A trend by week, month or quarter whose last period has not ended yet, so a half-over month doesn't read as a drop — send `lastIncomplete: true`.
 - `line-tabs` — **Tabs: switch the metric.** One chart the viewer flips between related metrics over the same days (visitors, signups, conversion) — up to 3 `tabs`, each a full LineChart `data`.
 
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `line-returning-new` — **Two coloured series with fill.** Two series that must never be confused — returning vs new, paid vs organic — in green and yellow with a soft fill.
+- `line-gradient` — **Trend on a gradient card.** The board's main trend on a gradient card — one series in the card's ink.
+- `line-contrast` — **Trend on a contrast card.** A single trend that should read first in the room, on a contrast card.
+- `line-icon-hint` — **Chart with a title icon and an explanation.** A chart whose metric needs defining for the people reading it (who counts as an active user), with an icon that ties it to the KPI tiles beside it.
+- `line-color` — **Chart on a coloured card.** The trend a board is built around, given the brand colour so it reads as the headline chart rather than one card among many.
+
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/line-chart.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

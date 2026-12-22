@@ -34,34 +34,41 @@ If your endpoint ignores this parameter, the widget always shows the same data a
 
 ### Mapping values to time windows
 
-Treat the values as windows ending "now":
+Use **whole calendar days**, including today, so a daily chart has exactly as many points as its label says and its sum matches the KPI beside it:
 
-| Value | Window |
-|---|---|
-| `Today` | Start of today (server time) → now |
-| `SevenDays` | now − 7 days → now |
-| `ThirtyDays` | now − 30 days → now |
-| `SixtyDays` | now − 60 days → now |
-| `NinetyDays` | now − 90 days → now |
-| _(absent)_ | Your sensible default — typically `ThirtyDays` for trend widgets, "all-time" or "today" for counters |
+| Value | Window | Chart buckets |
+|---|---|---|
+| `Today` | Start of today → now | Hours |
+| `SevenDays` / `ThirtyDays` | Start of the day 6 / 29 days ago → now | Days |
+| `SixtyDays` / `NinetyDays` | Start of the day 59 / 89 days ago → now | Days, or weeks for bars |
+| _(absent)_ | The same default on **every** widget of the board, typically `ThirtyDays` | Days |
 
-Whichever window you resolve, echo it in the response's `header.subtitle` (e.g. `"Last 7 days"`) — it's the only way viewers can see the date filter was applied.
+- **One default for the whole board.** A KPI that falls back to all-time beside a chart that falls back to 30 days shows two numbers that disagree.
+- **"Start of today" is in the business's timezone**, not the server's. Use the one the project already has; if there is none, use UTC and say so at handover.
+- **The comparison is the same length, immediately before:** `since − length` → `now − length`, so a half-finished today is compared with the same half of an earlier day. If the data does not reach back that far, leave the badge out rather than showing a jump that is only missing history.
+- **Some widgets have no period.** Stock levels, a system's status and "latest orders" describe now: ignore the parameter, and say so in `header.subtitle` (`"Right now"`).
+
+Echo the window you resolved in `header.subtitle` (e.g. `"Last 7 days"`) — it's the only way viewers can see the date filter was applied.
 
 ### Example (Node.js / SQL)
 
 ```js
+const DAY = 24 * 60 * 60 * 1000;
+const RANGES = { Today: [1, "Today"], SevenDays: [7, "Last 7 days"], ThirtyDays: [30, "Last 30 days"],
+                 SixtyDays: [60, "Last 60 days"], NinetyDays: [90, "Last 90 days"] };
+
+function period(req) {
+  // Fall back rather than reject: a 400 puts the widget in an error state.
+  const [days, label] = RANGES[req.query.dateRange] ?? RANGES.ThirtyDays;
+  const now = Date.now();
+  const since = Math.floor(now / DAY) * DAY - (days - 1) * DAY; // UTC days
+  return { since, now, label, previous: { since: since - days * DAY, until: now - days * DAY } };
+}
+
 app.get("/widgets/revenue", auth, async (req, res) => {
-  const range = req.query.dateRange ?? "ThirtyDays";
-  // Fall back rather than reject: a 400 puts the widget in an error state, and an
-  // unrecognised value should degrade to your default window, not break the tile.
-  const days = { Today: 0, SevenDays: 7, ThirtyDays: 30, SixtyDays: 60, NinetyDays: 90 }[range] ?? 30;
-
-  const since = days === 0
-    ? new Date(new Date().setHours(0, 0, 0, 0))
-    : new Date(Date.now() - days * 24 * 60 * 60 * 1000);
-
-  const total = await db.sum("amount").from("payments").where("created_at", ">=", since);
-  res.json({ title: "Revenue", data: { header: { title: `$${total}` } } });
+  const { since, label } = period(req);
+  const total = await db.sum("amount").from("payments").where("created_at", ">=", new Date(since));
+  res.json({ title: "Revenue", data: { header: { title: `$${total}`, subtitle: label } } });
 });
 ```
 

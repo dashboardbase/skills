@@ -14,339 +14,96 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "items"
-  ],
+  "required": ["items"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "items": {
       "minItems": 1,
       "type": "array",
       "items": {
-        "required": [
-          "title"
-        ],
+        "required": ["title"],
         "type": "object",
         "properties": {
-          "title": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "imageUrl": {
-            "type": "string",
-            "nullable": true,
-            "x-placeholder": true
-          },
+          "title": { "minLength": 1, "type": "string" },
+          "subtitle": { "type": ["string", "null"] },
+          "imageUrl": { "type": ["string", "null"], "x-placeholder": true },
           "icon": {
-            "type": "object",
+            "type": ["object", "null"],
             "properties": {
               "name": {
-                "enum": [
-                  "Analytics",
-                  "Bag",
-                  "BarChart",
-                  "Briefcase",
-                  "Bug",
-                  "Calendar",
-                  "Card",
-                  "Cart",
-                  "Cash",
-                  "Chat",
-                  "CheckCircle",
-                  "Cloud",
-                  "Code",
-                  "Cube",
-                  "Desktop",
-                  "Download",
-                  "Eye",
-                  "Flash",
-                  "Gift",
-                  "Globe",
-                  "Heart",
-                  "Home",
-                  "Location",
-                  "Mail",
-                  "Megaphone",
-                  "Notifications",
-                  "People",
-                  "Person",
-                  "PersonAdd",
-                  "Phone",
-                  "PieChart",
-                  "Pulse",
-                  "Receipt",
-                  "Rocket",
-                  "Server",
-                  "Shield",
-                  "Speedometer",
-                  "Star",
-                  "Ticket",
-                  "Time",
-                  "TrendingDown",
-                  "TrendingUp",
-                  "Trophy",
-                  "Wallet",
-                  "Warning"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Analytics", "Bag", "BarChart", "Briefcase", "Bug", "Calendar", "Card", "Cart", "Cash", "Chat", "CheckCircle", "Cloud", "Code", "Cube", "Desktop", "Download", "Eye", "Flash", "Gift", "Globe", "Heart", "Home", "Location", "Mail", "Megaphone", "Notifications", "People", "Person", "PersonAdd", "Phone", "PieChart", "Pulse", "Receipt", "Rocket", "Server", "Shield", "Speedometer", "Star", "Ticket", "Time", "TrendingDown", "TrendingUp", "Trophy", "Wallet", "Warning", null],
+                "type": ["string", "null"]
               },
-              "country": {
-                "type": "string",
-                "nullable": true
-              },
-              "initials": {
-                "type": "string",
-                "nullable": true
-              },
+              "country": { "type": ["string", "null"] },
+              "initials": { "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "date": {
-            "required": [
-              "day",
-              "month"
-            ],
-            "type": "object",
+            "required": ["day", "month"],
+            "type": ["object", "null"],
             "properties": {
-              "month": {
-                "maxLength": 4,
-                "minLength": 1,
-                "type": "string"
-              },
-              "day": {
-                "maxLength": 2,
-                "minLength": 1,
-                "type": "string"
-              }
+              "month": { "maxLength": 4, "minLength": 1, "type": "string" },
+              "day": { "maxLength": 2, "minLength": 1, "type": "string" }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "value": {
-            "type": "string",
-            "nullable": true
-          },
+          "value": { "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "avatars": {
-            "required": [
-              "items"
-            ],
-            "type": "object",
+            "required": ["items"],
+            "type": ["object", "null"],
             "properties": {
               "items": {
                 "maxItems": 10,
@@ -355,60 +112,23 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
                 "items": {
                   "type": "object",
                   "properties": {
-                    "initials": {
-                      "type": "string",
-                      "nullable": true
-                    },
-                    "imageUrl": {
-                      "type": "string",
-                      "nullable": true,
-                      "x-placeholder": true
-                    },
+                    "initials": { "type": ["string", "null"] },
+                    "imageUrl": { "type": ["string", "null"], "x-placeholder": true },
                     "color": {
-                      "enum": [
-                        "Success",
-                        "Warning",
-                        "Danger",
-                        "Blue",
-                        "Green",
-                        "Red",
-                        "Yellow",
-                        "Orange",
-                        "Light",
-                        "Dark",
-                        "Gray",
-                        "Gray1",
-                        "Gray3",
-                        "Gray4"
-                      ],
-                      "type": "string",
-                      "nullable": true
+                      "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                      "type": ["string", "null"]
                     }
                   },
                   "additionalProperties": false
                 }
               },
-              "more": {
-                "maximum": 2147483647,
-                "minimum": 0,
-                "type": "integer",
-                "format": "int32",
-                "nullable": true
-              }
+              "more": { "maximum": 2147483647, "minimum": 0, "type": ["integer", "null"], "format": "int32" }
             },
             "additionalProperties": false,
-            "nullable": true,
             "x-placeholder": true
           },
-          "done": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "link": {
-            "type": "string",
-            "nullable": true,
-            "x-placeholder": true
-          }
+          "done": { "type": ["boolean", "null"] },
+          "link": { "type": ["string", "null"], "x-placeholder": true }
         },
         "additionalProperties": false
       },
@@ -416,124 +136,37 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
     },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     }
   },
   "additionalProperties": false
@@ -545,101 +178,39 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Reminders",
-  "actions": [
-    {
-      "title": "All reminders",
-      "type": "link",
-      "url": "https://example.com/reminders"
-    }
-  ],
+  "actions": [{ "title": "All reminders", "type": "link", "url": "https://example.com/reminders" }],
   "data": {
-    "header": {
-      "subtitle": "Upcoming this month"
-    },
+    "header": { "subtitle": "Upcoming this month" },
     "items": [
       {
         "title": "Follow up with client",
         "subtitle": "Follow up with Mr. Aditya about payment status.",
-        "date": {
-          "month": "Oct",
-          "day": "08"
-        },
-        "avatars": {
-          "items": [
-            {
-              "initials": "AK"
-            },
-            {
-              "initials": "MR"
-            }
-          ]
-        }
+        "date": { "month": "Oct", "day": "08" },
+        "avatars": { "items": [{ "initials": "AK" }, { "initials": "MR" }] }
       },
       {
         "title": "Upload new photos",
         "subtitle": "Upload new listing photos for the new villa launch.",
-        "date": {
-          "month": "Oct",
-          "day": "12"
-        },
-        "avatars": {
-          "items": [
-            {
-              "initials": "JC"
-            }
-          ]
-        }
+        "date": { "month": "Oct", "day": "12" },
+        "avatars": { "items": [{ "initials": "JC" }] }
       },
       {
         "title": "Review sales contract",
         "subtitle": "Review and sign contract draft for The Somerset sale.",
-        "date": {
-          "month": "Oct",
-          "day": "17"
-        },
-        "avatars": {
-          "items": [
-            {
-              "initials": "SL"
-            },
-            {
-              "initials": "EW"
-            }
-          ]
-        }
+        "date": { "month": "Oct", "day": "17" },
+        "avatars": { "items": [{ "initials": "SL" }, { "initials": "EW" }] }
       },
       {
         "title": "Schedule property viewing",
         "subtitle": "Arrange a viewing of Cheery Castle for the Chen family.",
-        "date": {
-          "month": "Oct",
-          "day": "21"
-        },
-        "avatars": {
-          "items": [
-            {
-              "initials": "HC"
-            }
-          ]
-        }
+        "date": { "month": "Oct", "day": "21" },
+        "avatars": { "items": [{ "initials": "HC" }] }
       },
       {
         "title": "Renew listing agreement",
         "subtitle": "Renew the exclusive listing agreement for Summer House.",
-        "date": {
-          "month": "Oct",
-          "day": "28"
-        },
-        "avatars": {
-          "items": [
-            {
-              "initials": "DM"
-            },
-            {
-              "initials": "TK"
-            }
-          ]
-        }
+        "date": { "month": "Oct", "day": "28" },
+        "avatars": { "items": [{ "initials": "DM" }, { "initials": "TK" }] }
       }
     ]
   }
@@ -735,48 +306,32 @@ A feed of the latest requests, signups or comments — who, what they asked for,
 ```json
 {
   "title": "Recent activities",
-  "actions": [
-    {
-      "title": "View all",
-      "type": "link",
-      "url": "https://example.com/activity"
-    }
-  ],
+  "actions": [{ "title": "View all", "type": "link", "url": "https://example.com/activity" }],
   "data": {
-    "header": {
-      "subtitle": "Latest guest requests"
-    },
+    "header": { "subtitle": "Latest guest requests" },
     "items": [
       {
         "title": "Wade Warren",
         "subtitle": "Room 2747 · requested a coffee and water",
-        "icon": {
-          "initials": "WW"
-        },
+        "icon": { "initials": "WW" },
         "value": "16 mins ago"
       },
       {
         "title": "Esther Howard",
         "subtitle": "Room 3565 · book and manage conference",
-        "icon": {
-          "initials": "EH"
-        },
+        "icon": { "initials": "EH" },
         "value": "24 mins ago"
       },
       {
         "title": "Leslie Alexander",
         "subtitle": "Room 3546 · information about local tours",
-        "icon": {
-          "initials": "LA"
-        },
+        "icon": { "initials": "LA" },
         "value": "32 mins ago"
       },
       {
         "title": "Guy Hawkins",
         "subtitle": "Room 5654 · late checkout",
-        "icon": {
-          "initials": "GH"
-        },
+        "icon": { "initials": "GH" },
         "value": "48 mins ago"
       }
     ]
@@ -791,17 +346,9 @@ A to-do list where priority matters — a coloured dot per task, the due time an
 ```json
 {
   "title": "Reminders",
-  "actions": [
-    {
-      "title": "Set reminder",
-      "type": "link",
-      "url": "https://example.com/tasks"
-    }
-  ],
+  "actions": [{ "title": "Set reminder", "type": "link", "url": "https://example.com/tasks" }],
   "data": {
-    "header": {
-      "subtitle": "Your upcoming tasks and meetings"
-    },
+    "header": { "subtitle": "Your upcoming tasks and meetings" },
     "items": [
       {
         "title": "Create a design training for beginners",
@@ -841,50 +388,14 @@ A short list of people — leads, new signups, at-risk accounts — with where t
 ```json
 {
   "title": "Leads",
-  "actions": [
-    {
-      "title": "All leads",
-      "type": "link",
-      "url": "https://example.com/leads"
-    }
-  ],
+  "actions": [{ "title": "All leads", "type": "link", "url": "https://example.com/leads" }],
   "data": {
-    "header": {
-      "subtitle": "Recent inquiries to follow up"
-    },
+    "header": { "subtitle": "Recent inquiries to follow up" },
     "items": [
-      {
-        "title": "Jessica Chen",
-        "subtitle": "Albany, NY",
-        "icon": {
-          "initials": "JC"
-        },
-        "value": "2d ago"
-      },
-      {
-        "title": "Jonas Dahl",
-        "subtitle": "Los Angeles, CA",
-        "icon": {
-          "initials": "JD"
-        },
-        "value": "3d ago"
-      },
-      {
-        "title": "Hailey Simmons",
-        "subtitle": "Troy, NY",
-        "icon": {
-          "initials": "HS"
-        },
-        "value": "5d ago"
-      },
-      {
-        "title": "Evan Christensen",
-        "subtitle": "Columbus, OH",
-        "icon": {
-          "initials": "EC"
-        },
-        "value": "1w ago"
-      }
+      { "title": "Jessica Chen", "subtitle": "Albany, NY", "icon": { "initials": "JC" }, "value": "2d ago" },
+      { "title": "Jonas Dahl", "subtitle": "Los Angeles, CA", "icon": { "initials": "JD" }, "value": "3d ago" },
+      { "title": "Hailey Simmons", "subtitle": "Troy, NY", "icon": { "initials": "HS" }, "value": "5d ago" },
+      { "title": "Evan Christensen", "subtitle": "Columbus, OH", "icon": { "initials": "EC" }, "value": "1w ago" }
     ]
   }
 }
@@ -897,60 +408,33 @@ Meetings or events coming up — an icon for the kind, where and when under the 
 ```json
 {
   "title": "Work Calendar",
-  "actions": [
-    {
-      "title": "Calendar",
-      "type": "link",
-      "url": "https://example.com/calendar"
-    }
-  ],
+  "actions": [{ "title": "Calendar", "type": "link", "url": "https://example.com/calendar" }],
   "data": {
     "items": [
       {
         "title": "Employee Safety Workshop",
         "subtitle": "Online · 01:30 PM",
-        "icon": {
-          "name": "Desktop"
-        },
+        "icon": { "name": "Desktop" },
         "link": "https://example.com/meet/safety"
       },
       {
         "title": "Team Huddle",
         "subtitle": "Online · 08:30 AM",
-        "icon": {
-          "name": "People"
-        },
+        "icon": { "name": "People" },
         "link": "https://example.com/meet/huddle"
       },
       {
         "title": "Business Presentation",
         "subtitle": "Conference Room · 11:00 AM",
-        "icon": {
-          "name": "Megaphone"
-        },
+        "icon": { "name": "Megaphone" },
         "link": "https://example.com/meet/presentation"
       },
       {
         "title": "Monthly Evaluation",
         "subtitle": "Today, 08:30 AM – 10:30 AM",
-        "icon": {
-          "name": "Calendar"
-        },
+        "icon": { "name": "Calendar" },
         "avatars": {
-          "items": [
-            {
-              "initials": "AL"
-            },
-            {
-              "initials": "BK"
-            },
-            {
-              "initials": "CM"
-            },
-            {
-              "initials": "DN"
-            }
-          ],
+          "items": [{ "initials": "AL" }, { "initials": "BK" }, { "initials": "CM" }, { "initials": "DN" }],
           "more": 36
         }
       }
@@ -966,50 +450,14 @@ A ranked list where each row is a place — the flag, its change under the name,
 ```json
 {
   "title": "Sales by Countries",
-  "actions": [
-    {
-      "title": "View all",
-      "type": "link",
-      "url": "https://example.com/countries"
-    }
-  ],
+  "actions": [{ "title": "View all", "type": "link", "url": "https://example.com/countries" }],
   "data": {
-    "header": {
-      "subtitle": "Last 28 days"
-    },
+    "header": { "subtitle": "Last 28 days" },
     "items": [
-      {
-        "title": "United States",
-        "subtitle": "+27.4% vs last month",
-        "icon": {
-          "country": "US"
-        },
-        "value": "$48,920"
-      },
-      {
-        "title": "Australia",
-        "subtitle": "+10.9% vs last month",
-        "icon": {
-          "country": "AU"
-        },
-        "value": "$14,310"
-      },
-      {
-        "title": "Brazil",
-        "subtitle": "+20.1% vs last month",
-        "icon": {
-          "country": "BR"
-        },
-        "value": "$12,460"
-      },
-      {
-        "title": "India",
-        "subtitle": "-5% vs last month",
-        "icon": {
-          "country": "IN"
-        },
-        "value": "$6,240"
-      }
+      { "title": "United States", "subtitle": "+27.4% vs last month", "icon": { "country": "US" }, "value": "$48,920" },
+      { "title": "Australia", "subtitle": "+10.9% vs last month", "icon": { "country": "AU" }, "value": "$14,310" },
+      { "title": "Brazil", "subtitle": "+20.1% vs last month", "icon": { "country": "BR" }, "value": "$12,460" },
+      { "title": "India", "subtitle": "-5% vs last month", "icon": { "country": "IN" }, "value": "$6,240" }
     ]
   }
 }
@@ -1022,65 +470,33 @@ Named steps or channels with a number and how it moved — an icon each, the cou
 ```json
 {
   "title": "Monthly Campaign State",
-  "actions": [
-    {
-      "title": "Campaigns",
-      "type": "link",
-      "url": "https://example.com/campaigns"
-    }
-  ],
+  "actions": [{ "title": "Campaigns", "type": "link", "url": "https://example.com/campaigns" }],
   "data": {
-    "header": {
-      "subtitle": "Last 30 days"
-    },
+    "header": { "subtitle": "Last 30 days" },
     "items": [
       {
         "title": "Emails sent",
-        "icon": {
-          "name": "Mail"
-        },
+        "icon": { "name": "Mail" },
         "value": "12,400",
-        "badge": {
-          "text": "-0.3%",
-          "color": "Danger",
-          "fill": "Clear"
-        }
+        "badge": { "text": "-0.3%", "color": "Danger", "fill": "Clear" }
       },
       {
         "title": "Opened",
-        "icon": {
-          "name": "Eye"
-        },
+        "icon": { "name": "Eye" },
         "value": "6,043",
-        "badge": {
-          "text": "+2.1%",
-          "color": "Success",
-          "fill": "Clear"
-        }
+        "badge": { "text": "+2.1%", "color": "Success", "fill": "Clear" }
       },
       {
         "title": "Clicked",
-        "icon": {
-          "name": "Flash"
-        },
+        "icon": { "name": "Flash" },
         "value": "600",
-        "badge": {
-          "text": "-2.1%",
-          "color": "Danger",
-          "fill": "Clear"
-        }
+        "badge": { "text": "-2.1%", "color": "Danger", "fill": "Clear" }
       },
       {
         "title": "Subscribed",
-        "icon": {
-          "name": "PersonAdd"
-        },
+        "icon": { "name": "PersonAdd" },
         "value": "142",
-        "badge": {
-          "text": "+8.5%",
-          "color": "Success",
-          "fill": "Clear"
-        }
+        "badge": { "text": "+8.5%", "color": "Success", "fill": "Clear" }
       }
     ]
   }
@@ -1089,27 +505,18 @@ Named steps or channels with a number and how it moved — an icon each, the cou
 
 ### More examples
 
-To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
+
+- `list-tabs` — **Tabs: open, in review, done.** One list the viewer filters by status (open, in review, done) — up to 3 `tabs`, each a full List `data` with its own items.
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
 
 - `list-gradient` — **Agenda on a gradient card.** The one list a board is about — today's meetings, the on-call rota — on a gradient card.
 - `list-contrast` — **Tasks on a contrast card.** A short to-do list lifted out of the board on a contrast card.
-- `list-tabs` — **Tabs: open, in review, done.** One list the viewer filters by status (open, in review, done) — up to 3 `tabs`, each a full List `data` with its own items.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/list.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 

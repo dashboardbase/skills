@@ -1,10 +1,10 @@
 ---
 name: dashboardbase
 description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, a webhook). Covers the full workflow (design from a recipe or the project's data, pick widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting requirements and a go-live checklist.
-license: Proprietary. Free to use; not open source. LICENSE has complete terms.
+license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-21T04:22:36Z"
+  generated-at: "2026-12-22T10:38:24Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -52,34 +52,9 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
    | "Is it OK?" | **Status** — one indicator per widget | A KPI showing the word "Up" |
    | "How active, day by day, over months?" | **ContributionsGrid** | A 365-point line |
    | A date to count down to, the time, a notice, a picture | **Countdown**, **Clock**, **Text**, **Image** | — |
+   | "Has each service been up?" — a status page with history | **Uptime** | A Status per service |
 
-   The full list, with each widget's setup-file `type`:
-
-- **ActivityFeed** (setup-file type `feed`) — building an activity feed / event log / live stream of what just happened (signups, orders, deploys, payments).
-- **BarChart** (setup-file type `bar`) — building a bar chart / grouped or stacked bars / comparison by category / bars with a rate line (combo chart).
-- **Clock** (setup-file type `clock`) — building a clock / current-time / timezone tile.
-- **Cohort** (setup-file type `cohort`) — building a cohort / retention grid / how many of each signup cohort are still active / churn by cohort.
-- **ContributionsGrid** (setup-file type `contributions`) — building a GitHub-style contributions / activity heatmap grid.
-- **Countdown** (setup-file type `countdown`) — building a countdown / days-until / time-remaining tile.
-- **DonutChart** (setup-file type `donut`) — building a donut chart / ring breakdown.
-- **Funnel** (setup-file type `funnel`) — building a funnel / conversion steps / pipeline stages / drop-off between steps.
-- **GaugeChart** (setup-file type `gauge`) — building a gauge / dial / progress indicator.
-- **Image** (setup-file type `image`) — building an image / meme / GIF / picture tile.
-- **KPI** (setup-file type `kpi`) — building a single-number / headline / KPI tile.
-- **LineChart** (setup-file type `line`) — building a line chart / time series / trend over time / stacked or 100% area chart.
-- **List** (setup-file type `list`) — building a list of items — reminders, recent activity, people to follow up, an agenda, latest reviews.
-- **PieChart** (setup-file type `pie`) — building a pie chart / share-of-total / breakdown.
-- **ProgressList** (setup-file type `progress`) — building a list of labelled progress / goal / capacity bars.
-- **Radar** (setup-file type `radar`) — building a radar / spider chart / scores across several dimensions / a profile against a target or competitor.
-- **Rings** (setup-file type `rings`) — building goal rings / activity rings / several goals against their targets in one card / a radial progress chart.
-- **Sankey** (setup-file type `sankey`) — building a sankey / flow diagram / where traffic, money or users go between stages / source → page → outcome.
-- **Scatter** (setup-file type `scatter`) — building a scatter or bubble chart / two measures per item / correlation / outliers.
-- **Status** (setup-file type `status`) — building a status / health / up-or-down indicator.
-- **Table** (setup-file type `table`) — building a table / list / rows-and-columns widget.
-- **Text** (setup-file type `text`) — building a text / quote / announcement / message-of-the-day tile.
-- **Treemap** (setup-file type `treemap`) — building a treemap / share of a total split into many parts / revenue by product, spend by team, storage by folder.
-- **Uptime** (setup-file type `uptime`) — building a status page / uptime history per service.
-- **WorldMap** (setup-file type `map`) — building a world map / pins on a map / where offices, customers, servers or orders are / locations or countries around the world.
+   Every widget's setup-file `type` and reference file is in "Widget index" below.
 
 <details>
 <summary><b>One widget or four? — a worked example</b></summary>
@@ -108,7 +83,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
 
 </details>
 
-3. **Pick a layout, then make it fill the board.** A recipe already carries its layout. Otherwise load `references/setup-files.md` → "Recommended layouts", choose from "Choosing a layout" and copy each slot's `position` / `size` into the setup file — don't invent grid values, and put a widget only in a slot whose "fits" column names it. Then apply that file's "Composition rules": every row spans all 12 columns, the board is 6 rows tall, and no slot is left empty — an unused slot is a hole in the finished dashboard, so widen its neighbours instead. If no layout covers the mix, extend the closest one per "When no layout fits". Name the layout you picked when handing over (e.g. "arranged as *Spotlight*") so the user knows what to expect and can ask for a different arrangement.
+3. **Pick a layout, then make it fill the board.** A recipe already carries its layout. Otherwise load `references/layouts.md`, choose from "Choosing a layout" and copy each slot's `position` / `size` into the setup file — don't invent grid values, and put a widget only in a slot at least its minimum size. Then apply that file's "Composition rules": every row spans all 12 columns, the board is 6 rows tall, and no slot is left empty — an unused slot is a hole in the finished dashboard, so widen its neighbours instead. If no layout covers the mix, extend the closest one per "When no layout fits". Name the layout you picked when handing over (e.g. "arranged as *Spotlight*") so the user knows what to expect and can ask for a different arrangement.
 4. **Choose an endpoint layout, then build or plan each endpoint.** Default to **one endpoint per widget** — dedicated endpoints can back the same widget on several dashboards, keep each handler to one response shape, and make wiring a single obvious step. Switch to **one shared endpoint** taking `?widget=<slug>` when the project is a single serverless function or one handler file, or when the user asks for it. Ask which they want when the project doesn't make it obvious, and load `references/endpoint-layout.md` before implementing the shared layout.
    - Endpoints already exist → wire them with mapping State A (existing widgets) or State B (new widgets); see `references/setup-files.md`.
    - You're building them now → implement them in the chosen layout using each widget's `references/<widget>.md`, then map with State B.
@@ -118,16 +93,27 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
 5. **Write the setup file** per `references/setup-files.md` and save it as `.dashboardbase/<dashboard-slug>.json` in the repo — named after the dashboard, never a generic `dashboard.json`. Write it as part of the build, as soon as the endpoint paths are settled; only the handover in step 7 waits for live endpoints. If that path already exists and describes a different dashboard, pick a distinct slug rather than overwriting it — two near-identical file names in one directory is the failure mode to avoid. That directory is also the first thing to read when you join an existing project: an existing setup file gives you the `baseUrl` and the path convention outright.
 6. **Validate before handing over.**
    - **If the `validate_widget_response` and `validate_setup_file` tools are available** (the dashboardbase MCP server is installed), use them — they check against the live contract, so they cannot drift from what the platform accepts. Pass `validate_widget_response` the **full response envelope** (`title` / `icon` / `hint` / `color` / `actions` / `data` or `tabs` / `alert`), not just `data`. No account or API key is needed.
-   - **Otherwise**, validate each endpoint response's `data` against `assets/schemas/<widget>.json`, and the setup file against `assets/setup-file.schema.json` (or `POST /bff/v1/organizations/{orgId}/setup-files/validate`).
+   - **Otherwise call the public validators those tools use** — no account, no key, and they catch rules a JSON Schema cannot express. Each response, with `widgetType` as in "Widget index":
+
+     ```bash
+     curl -sS -X POST https://api.dashboardbase.com/tools/v1/validate/widget-response \
+     -H 'Content-Type: application/json' \
+     -d "{\"widgetType\":\"KPI\",\"response\":$(curl -sS -H "$AUTH" http://localhost:3000/widgets/mrr)}"
+     ```
+
+     The setup file, sent as it is: `curl -sS -X POST https://api.dashboardbase.com/tools/v1/validate/setup-file -H 'Content-Type: application/json' --data @.dashboardbase/<slug>.json`. Both answer `{ "valid": true, "errors": [] }`. The limit is 60 calls a minute; on a `429`, wait a minute.
+   - **Offline**, validate `data` against `assets/schemas/<widget>.json` and the setup file against `assets/setup-file.schema.json`, and say at handover that the live check was not run.
 
    Then run the validation loop below.
-7. **Hand it over — a dashboard is not delivered until the user knows how to open it.** There are two routes and the choice is the user's — **never upload their config without being asked to**:
+7. **Hand it over — a dashboard is not delivered until the user knows how to open it.** There are two routes and the choice is the user's — **never upload their config without being asked to**. If they already said which they want ("give me a link", "I'll upload it myself"), do that. Otherwise ask:
 
    > The dashboard config is saved at `.dashboardbase/<slug>.json`. I can upload it and give you a link — you click it, see a preview and import it — or you can upload the file in dashboardbase yourself. Shall I create the link?
 
    **Route 1 — a setup link they click.** If the `create_setup_link` tool is available (the dashboardbase MCP server), call it with the file — it posts it and hands back the link with what to tell the user. Otherwise `POST` the file as the raw body to `https://api.dashboardbase.com/tools/v1/setup-links` — no account, no API key, no org ID, and no `{"content": …}` wrapper. You get back `id`, `url` (e.g. `https://app.dashboardbase.com/i/V1v3rZ8Qk2mN4pR6tY8uWx`) and `expiresAt`.
 
-   **Route 2 — they upload the file.** Nothing to post. Tell them where the file is and what to do with it: sign in at app.dashboardbase.com, press **Import config** on the home page, then drop `.dashboardbase/<slug>.json` onto the box, press **Upload file**, or paste its contents.
+   **Route 2 — they upload the file.** Nothing to post. Tell them where the file is and what to do with it: sign in at app.dashboardbase.com, press **Import config** on the home page, then drop `.dashboardbase/<slug>.json` onto the box, press **Upload file**, or paste its contents. The file never leaves their machine through you.
+
+   **Endpoints not deployed yet?** Say so before the link or the file — see "Endpoints that are not deployed yet" below.
 
    **Either way, say what happens next** — a bare link or a bare path is not a handover. In your own words:
 
@@ -151,13 +137,24 @@ Nothing in this skill needs an account until the moment of import, so never stop
 
 Endpoints cannot be built yet either? Hand over a plan-only setup file (State C, see `references/dashboard-recipes.md` → "A recipe as a setup file"): it imports as the finished layout with each widget described, ready to be wired later.
 
+## Endpoints that are not deployed yet
+
+The usual state when you have just written them: `baseUrl` is the production host, and the code is only in the working tree. The setup file is still right and still imports, but every widget shows an error until the endpoints answer. Give the user the steps in this order, and name the ones that apply:
+
+1. **Deploy** the code to the `baseUrl` host. With request signing, the origin in the verifier must be that same host, or every widget returns `401`.
+2. **Import** the link or the file, then **Publish**.
+
+With **no account yet**, the secret only exists after the import, so the order is: import (the endpoint check fails, and that does not block it) → copy the Endpoint Secret from **Workspace → Secrets** → set it as `DASHBOARDBASE_ENDPOINT_SECRET` and deploy → check the widgets fill in → **Publish**.
+
+To show something **before** deploying: run the endpoints through a tunnel (`references/local-development.md`) for the whole live board, or paste one response at a time into app.dashboardbase.com/validate.
+
 ## Changing an endpoint that is already live
 
 Not every task is a new dashboard. Adding a header or badge, an action link, a different colour, another bar or line, another table column, an alert, or another way of authenticating to an endpoint that is already being polled is the same contract, approached from the other end: find the smallest change, keep the rest of the payload intact, and know whether anything outside the code has to change too.
 
 Load `references/modifying-endpoints.md` — it maps each kind of ask to the part of the payload it touches, lists what is safe to change on a live endpoint, and says when the setup file has to be updated and re-imported. For an auth change specifically, load `references/authentication.md` → "Changing or adding an authentication method on a live endpoint".
 
-Two things are worth knowing without loading anything:
+Worth knowing without loading anything:
 
 - **Adding alerting is half code, half configuration.** Returning `alert` in the envelope does nothing until the user enables alerts on that widget in the dashboard editor, and the dashboard is published. Always say so when you hand the change over. See `references/alerting.md`.
 - **Changing how an endpoint authenticates is code *and* configuration, in that order.** Deploy the endpoint accepting both the old and the new credential, update the credential on every datasource pointing at it, and only then drop the old one. Reverse that order and every widget on the endpoint 401s. Request signing and the Endpoint Secret are the exceptions with nothing to configure — both are already sent on every request. See `references/authentication.md`.
@@ -173,9 +170,6 @@ Every widget endpoint returns this shape:
 ```json
 {
   "title": "Optional widget title",
-  "icon": "Cart",
-  "hint": "Orders paid in the selected period, refunds excluded.",
-  "color": "Blue",
   "actions": [
     { "title": "View Details", "type": "link", "url": "https://example.com/details" }
   ],
@@ -185,10 +179,7 @@ Every widget endpoint returns this shape:
 ```
 
 - `title` (optional string) overrides the widget title configured in dashboardbase.
-- `icon` (optional) draws a small monochrome icon tile before the title, on every widget type. One of `Analytics`, `Bag`, `BarChart`, `Briefcase`, `Bug`, `Calendar`, `Card`, `Cart`, `Cash`, `Chat`, `CheckCircle`, `Cloud`, `Code`, `Cube`, `Desktop`, `Download`, `Eye`, `Flash`, `Gift`, `Globe`, `Heart`, `Home`, `Location`, `Mail`, `Megaphone`, `Notifications`, `People`, `Person`, `PersonAdd`, `Phone`, `PieChart`, `Pulse`, `Receipt`, `Rocket`, `Server`, `Shield`, `Speedometer`, `Star`, `Ticket`, `Time`, `TrendingDown`, `TrendingUp`, `Trophy`, `Wallet`, or `Warning`. An unknown name is ignored rather than failing the widget. Use it only where it adds meaning, and give a whole row of tiles icons or none.
-- `hint` (optional string) puts an (i) after the title; tapping it shows the text. Say what the number means and how it is calculated ("Paid orders in the period, refunds excluded"), in one or two sentences. Truncated beyond 280 characters.
-- `color` (optional) fills the whole card in one of `Success`, `Warning`, `Danger`, `Blue`, `Green`, `Red`, `Yellow`, `Orange`, `Light`, `Dark`, `Gray`, `Gray1`, `Gray3`, `Gray4`, or `Contrast` — the same names as every other `color`, so a workspace's brand colours apply here too, plus `Contrast`: the card that always stands out from the board it is on (white on a dark board, near-black on a light one, milk or smoked glass on Glass). Prefer `Contrast` for a card that must stay in focus whichever Scene the dashboard wears. `Contrast` is a card colour only; inside a widget, `Light` already means the card's text colour. The content is re-inked to sit on it: a deep tone with light text on a dark board (yellow and orange stay bright, with dark text), a pale tone with dark text on a light one, `Light` a white card, `Dark` a near-black one, and on a Glass Scene the card stays frosted glass, tinted. Omit it for the board's own card. An unknown name is ignored rather than failing the widget. See "Make it look good" for when to use it.
-- `color` may also be an object when the card needs styling: `{ "name": "Blue", "style": "Gradient" }`. `name` is any of the names above; `style` is one of `Solid` or `Gradient`. `Solid` (the default) is the flat card described above; `Gradient` runs the same colour from a brighter top-left corner to a deeper bottom-right one, so the card glows instead of sitting flat — the look for the one hero number a board leads with. The text colour is unchanged, so the content needs nothing else. Send the plain name when there is no style; an unknown `style` falls back to the flat card rather than losing the colour.
+- `icon`, `hint` and `color` (optional) add an icon before the title, an (i) after it, and a fill for the whole card. **Leave all three out unless the user asks for them** — they are not part of the default look. Their values and rules are in `references/custom-styling.md`.
 - `actions` (optional array) renders link actions in the widget header. `type` is currently always `"link"`. `url` must be an absolute `https://` URL.
 - `data` (required unless `tabs` is sent) is the widget-type-specific payload — see `references/<widget>.md` for each widget's exact shape.
 - `tabs` (optional array, at most 3) gives one widget several views of its data, switched from a small control in the card's top-right corner. Each tab is `{ "id": "pages", "label": "Pages", "data": { … } }`: `data` is exactly the widget type's normal `data`, `label` is at most 16 characters, and `id` is optional (it defaults to the tab's position) but keeps a viewer's pick across refreshes, so send a stable one. When `tabs` is present, `data` is ignored. Only `data` varies per tab: `title`, `icon`, `hint`, `color`, `actions` and `alert` stay on the widget. Every tab is computed on every poll, so keep them cheap. A TV rotates through the tabs; the weekly email lists each tab's headline. Use tabs for one breakdown seen several ways (Pages / Referrers / Countries), a metric switch (Revenue / Orders / AOV) or a window of the chart's own (7d / 30d / 90d) — not for unrelated numbers, which belong in their own widgets. View data and point details calls carry `tab=<id>` so the rows match the open tab.
@@ -212,23 +203,15 @@ These keys (with `tabs`, `filters` and `filtered`) are the only ones allowed at 
 
 dashboardbase appends a `?dateRange=<value>` query parameter to your endpoint URL whenever the dashboard has a date range selector active. If you ignore it, your endpoint returns the same data regardless of what the user picks — silent footgun.
 
-Supported values:
+Supported values: `Today`, `SevenDays`, `ThirtyDays`, `SixtyDays`, or `NinetyDays`.
 
-| `DateRange` value |
-| --- |
-| `Today` |
-| `SevenDays` |
-| `ThirtyDays` |
-| `SixtyDays` |
-| `NinetyDays` |
-
-Not every widget has a period: **Clock**, **Countdown** and **Image** have no time window and no `header`, so their endpoints take no `dateRange`, and their payload carries no headline, badge or date semantics — ignore the parameter if it arrives. Everywhere else, your endpoint should map these values to a time window (e.g. `SevenDays` → "last 7 days, ending now") and filter the underlying data accordingly. `Today` means the current calendar day. If the parameter is absent, return your sensible default (typically `ThirtyDays` for trend widgets, "all-time" for KPI counts). Echo the selected window in the widget's `header.subtitle` (e.g. `"Last 7 days"`) so viewers can see which range is applied.
+Not every widget has a period: **Clock**, **Countdown** and **Image** have no time window and no `header`, so their endpoints take no `dateRange`, and their payload carries no headline, badge or date semantics — ignore the parameter if it arrives. Everywhere else, your endpoint should map these values to a time window (e.g. `SevenDays` → "last 7 days, ending now") and filter the underlying data accordingly. `Today` means the current calendar day. If the parameter is absent, return your sensible default (typically `ThirtyDays`, the same on every widget of the board). Echo the selected window in the widget's `header.subtitle` (e.g. `"Last 7 days"`) so viewers can see which range is applied.
 
 ```bash
 curl "https://your-api.example.com/widgets/revenue?dateRange=SevenDays"
 ```
 
-See `references/hosting-and-http.md` for handling defaults, mapping the values to SQL window functions, and caching considerations.
+See `references/hosting-and-http.md` for the exact window each value means, the comparison period, and caching.
 
 ## Request: the `filter[key]` query parameters
 
@@ -240,61 +223,33 @@ curl "https://your-api.example.com/widgets/mrr?dateRange=SevenDays&filter[plan]=
 
 A filter is a view preference, not access control — anyone with a share link can edit the URL. See `references/filters.md` for the declaration, each control type, `scope`, and how to read the brackets in your framework.
 
-## Quickstart — your first KPI in 5 minutes (Node.js)
-
-```js
-import express from "express";
-const app = express();
-
-app.get("/widgets/mrr", (req, res) => {
-  // dashboardbase signs every request; verify it. See references/quickstart.md for verifyDashboardbase.
-  if (!verifyDashboardbase(req)) return res.sendStatus(401);
-  res.json({
-    title: "MRR",
-    actions: [{ title: "Open Stripe", type: "link", url: "https://dashboard.stripe.com" }],
-    data: {
-      header: {
-        title: "$42,300",
-        subtitle: "vs last month",
-        badge: { text: "+8%", icon: "ArrowUp", color: "Success" }
-      }
-    }
-  });
-});
-
-app.listen(3000);
-```
-
-Verify it:
-
-```bash
-curl https://your-api.example.com/widgets/mrr
-```
-
-Connect it in dashboardbase: create a KPI widget, point it at this URL and save — no headers to configure, the signature is sent automatically. The `KEY` constant needs your workspace's public key: ask the user to paste it from **Workspace → Secrets → Signing Key** (app.dashboardbase.com/workspace) before you write the verifier, and check what they paste per `references/authentication.md` → "Accepting a pasted key". See `references/quickstart.md` for the full walkthrough including a Table widget.
-
 ## Make it look good
 
-Dashboards read dramatically better when every widget uses the styling surface the contract provides:
+**Every board starts in dashboardbase's own look** — the one its SaaS and E-commerce example boards have: near-black cards, plain titles, white numbers, white and grey charts. Build that without asking and without offering alternatives; the user can restyle any widget afterwards.
+
+- **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
+- **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
+- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
+- **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
+
+Only when the user asks for colour, icons, explanations or another look, load `references/custom-styling.md`. Within the default look:
 
 - **Always include `header` on KPI, LineChart and BarChart** (`title` + `subtitle` + `badge`), even though the schema marks it optional on the charts: `title` = the headline aggregate for the period, `subtitle` = the context line (`"Last 7 days"`), `badge` = the colored trend (`{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`). A plotted series without a headline and a period is the single biggest cause of a dashboard looking unfinished. On every other widget a `header` is genuinely optional — a pie, gauge, table or status tile reads fine without one, so add it only when there is a headline worth showing. Clock, Countdown and Image have no `header` at all in their contract; adding one there fails `additionalProperties: false`.
 - **Reach for `headers` before you reach for another widget.** Every widget that takes a `header` also takes `headers` — an array of the same block, rendered as an equal-width strip above the content. `header` merges in front of it, so `header` plus `headers` may total at most **6**. Four numbers above one line chart is one endpoint and one widget, not four KPI tiles and four endpoints; it is usually the right shape when the numbers describe the same thing the chart plots. On a phone the strip wraps to two per row and the widget grows taller to fit.
-- **Color lives on badges and datasets, not in text.** `subtitle` renders as plain text; use `badge.color` with `ArrowUp` / `ArrowDown` for the colored accent (or `Star` on a rating such as `4.86`), and per-dataset `color` to distinguish chart series.
-- **Highlight the one value that matters.** To make the latest period stand out in a BarChart, colour the dataset `Gray` and the last point `Light` (it takes the card's ink, so it reads black on a light board and white on a dark one). `Gray` is a neutral grey that is never re-branded. In a Table, a cell's `progress` (`{ "value": 86 }`, or `value` with `max`) draws an inline bar with its percentage — several per row are fine — and `progress.color: "Danger"` marks the rows that need attention; `bar` is the different, quiet ranking bar behind a whole row. A BarChart dataset's `style` hatches its bars (`Striped`) or draws only a dashed outline (`Outline`), and one value's `style` overrides it: striped past months, the current month `Solid` in `Light`, and the forecast months `Outline` make a year-to-date chart in a single dataset.
-- **Colour a card to lead the eye, not to decorate.** The envelope's `color` fills one card — the headline revenue tile, the one metric the room should read first — and lifts it off the board. One or two coloured cards per board, usually KPIs in the top row; colouring every card cancels it out. Prefer `Contrast` (white on a dark board, near-black on a light one, so it survives a change of Scene), `Light` or `Dark`, or the brand's `Blue`; keep `Success` / `Warning` / `Danger` for a card whose *state* is the message, and change it with the data rather than leaving a card permanently red. Inside a coloured card the default greys and a series in the card's own colour are re-inked to sit on it, so the payload needs no other change. For the single hero card — the number the board exists for — send `"color": { "name": "Blue", "style": "Gradient" }` to make it glow; one gradient card per board, never a row of them.
+- **Money carries its currency** (`"$9,097"`, `"kr 9.097"`). Look for it in the project — the payment provider, price formatting, existing pages — and if it is nowhere, ask.
+- **`subtitle` is plain text.** The change goes in `badge` with `ArrowUp` / `ArrowDown` (or `Star` on a rating such as `4.86`).
 - **Echo the active date range in `header.subtitle`** when handling `?dateRange=` — it shows users their filter is applied.
 - **Keep axis labels on, and short.** LineChart and BarChart show the category labels by default; they stay level and thin themselves to fit, so a 30- or 90-day daily series reads fine. Send short labels (`"Sep 9"`, `"Mon"`, `"Jan"`), not timestamps. `ticksX: false` is for a sparkline-style tile with no room for an axis; `ticksY: true` adds value labels to the left.
 - **Leave the chart's look to the defaults.** A LineChart is filled, drawn with straight segments, shows dots only on a short series and carries faint value gridlines without being asked; a BarChart carries the same gridlines. `fill`, `smooth`, `points` and `grid` exist to opt out (or into curves) — omit them unless the developer asks for a different look.
-- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"min"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"` — a softly tinted pill with a coloured dot, its label in the same colour.
-- **Open a page with an equal stat strip.** Four to six numbers of the same weight (orders, sales, commission, refund rate) are one KPI with `header` + `headers` and `"strip": "Equal"` — every block the same size across the card, a hairline between each — not a row of separate tiles. Give each block a `label` (`"Orders"` above `"315"`), keep `subtitle` for the comparison (`"vs previous 30 days"`), and leave the widget's `title` out: the labels name the numbers. The default strip (`Headline`) is for a headline and its supporting figures above a chart.
+- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"min"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"`.
+- **Lead with a row of KPI tiles**, three or four across the top as in the recipes, and one large chart under them.
 - **Say what a bar counts.** A `progress` (KPI goal, ProgressList row, table cell) shows its percentage unless `display` gives the endpoint's own figure — `"4,000"` reviews beside a ratings bar, `"57 projects"`. A `marker: { "value": 75, "label": "Benchmark 75%" }` draws a tick across the bar for the number it is measured against (a benchmark, last period, a target), on the bar's own scale.
-- **Keep a breakdown monochrome with the grey ramp.** Six neutrals run from the card's ink to the card: `Light`, `Gray1`, `Gray`, `Gray3`, `Gray4`, `Dark`. Colour a stacked or grouped chart's series (or a donut's slices) down that ramp and up to five parts stay distinct without a single hue — the calm look most product dashboards use. They follow the card like `Light` and `Dark` do, so the order holds on a light Scene. Save hues for the one series that should stand out.
 - **Give a row its own actions.** A Table row ends in a ⋮ menu when one of its cells carries `actions` — the same `{ "title", "type": "link", "url" }` list the widget's own menu takes (at most 6, one cell per row): open the order, refund it, view the customer.
-- **Give a KPI its recent shape with `trend`** when the endpoint has the readings anyway: `"trend": [...]`, a plain array of numbers oldest first, ending with the headline value — or `{ "values": [...], "color", "smooth", "fill" }` when the line needs styling. A Table cell takes the same `trend`. It draws a sparkline beside the number where the tile has room and is left out where it doesn't — never move a number into a chart to get one. Add `"type": "Bars"` to the object form for small bars instead of a line (three bars for this month against the last two, a dozen for a run of days). A KPI that is also a share of something (units sold of stock, seats filled) can draw its `progress` as a ring beside the number with `"shape": "Ring"` — in the trend's place, so send one or the other. Across a row of KPIs, mixing a line, bars and a ring reads as designed rather than repetitive.
+- **Give a KPI its recent shape with `trend`** when the endpoint has the readings anyway: the recent values, oldest first, ending with the headline value. A Table cell takes the same `trend`. It is drawn where the tile has room and left out where it doesn't — never move a number into a chart to get one.
 - **Show a goal or a baseline as data, not decoration.** A goal, quota, budget or SLA goes in `target: { "value": 50000, "label": "Q3 goal" }` on a LineChart or BarChart — one labelled line the axis always stretches to include. A previous period on a LineChart is an extra dataset with `"style": "Comparison"` (a dashed grey line behind the current one, compared in the tooltip). Send either only when the goal asks for it; never fake one with a flat or duplicate series.
 - **Stack parts of a total; put a rate on its own axis.** When BarChart or LineChart series are parts of one whole in the same unit (MRR by plan, visitors by channel), send `"stacked": true` and the total in `header.title`; on a LineChart, `"stackedPercent": true` shows each part's share of 100% instead — still send the real values. When the goal pairs a volume with a rate (signups and conversion, orders and AOV), keep the volume as bars and send the rate as a dataset with `"type": "Line"` and `"axis": "Right"`, its unit in each value's `postfix`. Never stack rates or mixed units, and never plot a percentage on the same axis as counts.
 - **Add link `actions`** so a widget clicks through to the underlying tool (Stripe, your admin, a runbook).
-- **Design for the big screen too.** A dashboard can be shown on a wall-mounted TV (paired as a display device) and viewed from across a room. Nothing extra to build — a TV renders the same widget endpoints — but the styling above is exactly what makes it read at a distance: large headline numbers, high-contrast badges, and an echoed date range beat dense tables and tiny labels on a 55" screen.
+- **Design for the big screen too.** A dashboard can be shown on a wall-mounted TV (paired as a display device) and viewed from across a room. Nothing extra to build — a TV renders the same widget endpoints — but the styling above is exactly what makes it read at a distance: large headline numbers, clear badges, and an echoed date range beat dense tables and tiny labels on a 55" screen.
 
 Each widget reference's "Header" section shows the exact shape.
 
@@ -304,14 +259,16 @@ Load only what the current task needs — these files are progressive disclosure
 
 | Trigger | File |
 |---|---|
-| Creating a **complete dashboard** from scratch | Follow "Creating a dashboard end-to-end" above, with `references/dashboard-recipes.md` for what goes on it and `references/setup-files.md` for layouts and the setup file |
+| Creating a **complete dashboard** from scratch | Follow "Creating a dashboard end-to-end" above, with `references/dashboard-recipes.md` for what goes on it and `references/setup-files.md` for the setup file |
 | **Deciding what goes on a dashboard** — the user named a domain, or only said "a dashboard" | `references/dashboard-recipes.md` |
 | The user has **no dashboardbase account** yet | "No dashboardbase account yet" above |
-| Building a **ActivityFeed / BarChart / Clock / Cohort / ContributionsGrid / Countdown / DonutChart / Funnel / GaugeChart / Image / KPI / LineChart / List / PieChart / ProgressList / Radar / Rings / Sankey / Scatter / Status / Table / Text / Treemap / Uptime / WorldMap** endpoint | `references/<widget>.md` (e.g. `references/kpi.md`, `references/bar-chart.md`) |
+| Building an endpoint for **a widget** | Its file in "Widget index" below |
+| **Placing widgets** — a layout, a widget's minimum size, how much fits in a tile | `references/layouts.md` |
 | Writing a **setup file** (declarative dashboard config) | `references/setup-files.md` (and `assets/setup-file.schema.json` for full schema) |
 | **Handing a finished dashboard to the user** — a setup link they click, or the file they upload | `references/setup-files.md` → "How to load your setup file into dashboardbase" |
 | Deciding between **one endpoint per widget** and **one shared endpoint** (`?widget=`) | `references/endpoint-layout.md` |
 | Choosing, changing or adding **authentication** — a new method, a second method alongside it, or a rotation | `references/authentication.md` |
+| **The user asks for colour, icons, an (i) explanation or a look other than the default** | `references/custom-styling.md` |
 | **Changing an endpoint that is already live** — adding a header or a header strip, badge, action link, colour, another series or column | `references/modifying-endpoints.md` |
 | Adding **alerting** to a widget, or an alert that isn't firing | `references/alerting.md` |
 | Adding **View data** (`?view=data`, the paginated table of rows behind a widget) | `references/data-view.md` |
@@ -324,7 +281,35 @@ Load only what the current task needs — these files are progressive disclosure
 | Shipping to **production** | `references/go-live-checklist.md` |
 | **First-time** users wanting an extended walkthrough | `references/quickstart.md` |
 
-The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.md`, `cohort.md`, `contributions-grid.md`, `countdown.md`, `donut-chart.md`, `funnel.md`, `gauge-chart.md`, `image.md`, `kpi.md`, `line-chart.md`, `list.md`, `pie-chart.md`, `progress-list.md`, `radar.md`, `rings.md`, `sankey.md`, `scatter.md`, `status.md`, `table.md`, `text.md`, `treemap.md`, `uptime.md`, `world-map.md`.
+### Widget index
+
+| Widget | Setup-file `type` | Reference |
+| --- | --- | --- |
+| ActivityFeed | `feed` | `references/activity-feed.md` |
+| BarChart | `bar` | `references/bar-chart.md` |
+| Clock | `clock` | `references/clock.md` |
+| Cohort | `cohort` | `references/cohort.md` |
+| ContributionsGrid | `contributions` | `references/contributions-grid.md` |
+| Countdown | `countdown` | `references/countdown.md` |
+| DonutChart | `donut` | `references/donut-chart.md` |
+| Funnel | `funnel` | `references/funnel.md` |
+| GaugeChart | `gauge` | `references/gauge-chart.md` |
+| Image | `image` | `references/image.md` |
+| KPI | `kpi` | `references/kpi.md` |
+| LineChart | `line` | `references/line-chart.md` |
+| List | `list` | `references/list.md` |
+| PieChart | `pie` | `references/pie-chart.md` |
+| ProgressList | `progress` | `references/progress-list.md` |
+| Radar | `radar` | `references/radar.md` |
+| Rings | `rings` | `references/rings.md` |
+| Sankey | `sankey` | `references/sankey.md` |
+| Scatter | `scatter` | `references/scatter.md` |
+| Status | `status` | `references/status.md` |
+| Table | `table` | `references/table.md` |
+| Text | `text` | `references/text.md` |
+| Treemap | `treemap` | `references/treemap.md` |
+| Uptime | `uptime` | `references/uptime.md` |
+| WorldMap | `map` | `references/world-map.md` |
 
 ## Always-true rules (no need to read anything to apply these)
 
@@ -332,7 +317,7 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 - **Respond within 10 seconds.** A slower attempt is a failure. Transient failures are retried 3 times with backoff, so one poll of a struggling endpoint is 4 requests over ~50 seconds — budget rate limits accordingly (`references/hosting-and-http.md`).
 - **`200 OK` with a JSON body is the only success.** There is no "empty" or "unchanged" outcome: `204 No Content` and `304 Not Modified` both render the widget in an error state, redirects are never followed, and any `4xx` / `5xx` errors too. When you have nothing to show, say so inside a `200` — see gotcha 8 in `references/gotchas.md`.
 - **Refresh intervals** are limited to `1m`, `5m`, `10m`, `30m`.
-- **Enums are case-sensitive.** Use `"Success"`, not `"success"`. See the styling tables below. (The one lowercase enum is the envelope's `alert.level`: `"critical"`, not `"Critical"`.)
+- **Enums are case-sensitive.** Use `"Success"`, not `"success"`. See the styling table below. (The one lowercase enum is the envelope's `alert.level`: `"critical"`, not `"Critical"`.)
 - **`additionalProperties: false`.** Extra fields not in the schema cause render failures. Strip them before responding.
 - **Idempotent `GET`.** The same request should yield the same data (modulo time). Do not mutate state.
 - **Query strings in a widget URL are preserved.** `dateRange` and any `filter[...]` picks are appended to whatever URL you configure, so a widget wired to `?widget=mrr` is polled as `?widget=mrr&dateRange=SevenDays&filter[plan]=pro`. Read all of them.
@@ -344,7 +329,8 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 ## Validation loop — before declaring done
 
 1. `curl` the endpoint and confirm it returns `200` with a JSON body, in under 10 seconds.
-2. Validate the response. If `validate_widget_response` is available, call it with the **full response body** — it checks the envelope and the `data` payload against the live contract. Otherwise JSON-validate the response's `data` field against the bundled schema at `assets/schemas/<widget>.json` (the same schema is shown in `references/<widget>.md`).
+2. Validate the **full response body** with `validate_widget_response` or the public validator in step 6 above.
+   Do it for the default, for every `dateRange` value, and for a period with **no data** — an empty list, map or table is the response most likely to be invalid, and "Today" is empty every morning (gotcha 8 says what to send).
 3. Confirm it renders: open the widget in dashboardbase, or — before the dashboard is imported, or with no account — paste the response into app.dashboardbase.com/validate and look at its Preview tab. If it doesn't, load `references/gotchas.md`.
 4. Confirm the configured `refreshInterval` is realistic given upstream rate limits.
 
@@ -358,108 +344,16 @@ The widget reference filenames are: `activity-feed.md`, `bar-chart.md`, `clock.m
 
 ## Styling enums (authoritative — these are the only valid values)
 
-These tables are reflected from the source — every value listed here is accepted, every value not listed is rejected.
-
-### `WidgetDataColor` (used by badges, datasets, indicators)
-
-| `WidgetDataColor` value |
-| --- |
-| `Success` |
-| `Warning` |
-| `Danger` |
-| `Blue` |
-| `Green` |
-| `Red` |
-| `Yellow` |
-| `Orange` |
-| `Light` |
-| `Dark` |
-| `Gray` |
-| `Gray1` |
-| `Gray3` |
-| `Gray4` |
-
-### `WidgetDataAlign` (text alignment)
-
-| `WidgetDataAlign` value |
-| --- |
-| `Left` |
-| `Center` |
-| `Right` |
-
-### `WidgetDataSize` (text/icon size)
-
-| `WidgetDataSize` value |
-| --- |
-| `S` |
-| `M` |
-| `L` |
-| `XL` |
-
-### `WidgetDataIcon` (badge / value icon)
-
-| `WidgetDataIcon` value |
-| --- |
-| `ArrowUp` |
-| `ArrowDown` |
-| `Star` |
-
-### `WidgetDataFill` (badge fill style)
-
-| `WidgetDataFill` value |
-| --- |
-| `Solid` |
-| `Clear` |
-| `Outline` |
-| `Dot` |
-
-### `WidgetActionType` (action types)
-
-| `WidgetActionType` value |
-| --- |
-| `link` |
-
-### `WidgetAlertLevel` (envelope `alert.level`)
-
-Unlike the styling enums above, alert levels are **lowercase**:
-
-| `WidgetAlertLevel` value |
-| --- |
-| `info` |
-| `success` |
-| `warning` |
-| `critical` |
-
-## Supported widgets
-
-- ActivityFeed
-- BarChart
-- Clock
-- Cohort
-- ContributionsGrid
-- Countdown
-- DonutChart
-- Funnel
-- GaugeChart
-- Image
-- KPI
-- LineChart
-- List
-- PieChart
-- ProgressList
-- Radar
-- Rings
-- Sankey
-- Scatter
-- Status
-- Table
-- Text
-- Treemap
-- Uptime
-- WorldMap
-
-Each has its own reference file under `references/` — see the filename list above.
+| Used for | Values |
+| --- | --- |
+| `color` — badges, datasets, indicators | `Success`, `Warning`, `Danger`, `Blue`, `Green`, `Red`, `Yellow`, `Orange`, `Light`, `Dark`, `Gray`, `Gray1`, `Gray3`, or `Gray4` |
+| `align` — text alignment | `Left`, `Center`, or `Right` |
+| `size` — text and icon size | `S`, `M`, `L`, or `XL` |
+| `icon` — on a badge or value | `ArrowUp`, `ArrowDown`, or `Star` |
+| `fill` — badge fill style | `Solid`, `Clear`, `Outline`, or `Dot` |
+| `actions[].type` | `link` |
+| `alert.level` — **lowercase**, unlike the rest | `info`, `success`, `warning`, or `critical` |
 
 ---
 
-*Skill generated at `2026-12-21T04:22:36Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-22T10:38:24Z` from the dashboardbase API contract.*

@@ -35,35 +35,7 @@ A mapping's `path` may carry a query string: `"/api/v1/dashboard/widget?widget=r
 
 ## Widget `type` values
 
-Mappings that create widgets (States B, C, and D) declare the widget with a `type` slug. These are the canonical values:
-
-| Widget | Setup-file `type` | Reference |
-| --- | --- | --- |
-| ActivityFeed | `feed` | `references/activity-feed.md` |
-| BarChart | `bar` | `references/bar-chart.md` |
-| Clock | `clock` | `references/clock.md` |
-| Cohort | `cohort` | `references/cohort.md` |
-| ContributionsGrid | `contributions` | `references/contributions-grid.md` |
-| Countdown | `countdown` | `references/countdown.md` |
-| DonutChart | `donut` | `references/donut-chart.md` |
-| Funnel | `funnel` | `references/funnel.md` |
-| GaugeChart | `gauge` | `references/gauge-chart.md` |
-| Image | `image` | `references/image.md` |
-| KPI | `kpi` | `references/kpi.md` |
-| LineChart | `line` | `references/line-chart.md` |
-| List | `list` | `references/list.md` |
-| PieChart | `pie` | `references/pie-chart.md` |
-| ProgressList | `progress` | `references/progress-list.md` |
-| Radar | `radar` | `references/radar.md` |
-| Rings | `rings` | `references/rings.md` |
-| Sankey | `sankey` | `references/sankey.md` |
-| Scatter | `scatter` | `references/scatter.md` |
-| Status | `status` | `references/status.md` |
-| Table | `table` | `references/table.md` |
-| Text | `text` | `references/text.md` |
-| Treemap | `treemap` | `references/treemap.md` |
-| Uptime | `uptime` | `references/uptime.md` |
-| WorldMap | `map` | `references/world-map.md` |
+Mappings that create widgets (States B, C, and D) declare the widget with a `type` slug. The slug of every widget is in `SKILL.md` → "Widget index" (`kpi`, `line`, `bar`, `table`, `donut`, …), and in `assets/setup-file.schema.json`.
 
 Write `type` with these slugs. The importer also reads `widgetType` as an alias, and either key accepts the widget's PascalCase name (`Status`, `LineChart`), so a file written from a plan's `Type:` line still imports. Give only one of the two; if both are present, `type` wins and the validator warns.
 
@@ -82,25 +54,16 @@ Connect a widget that already exists in the dashboard to an endpoint. Requires `
   "id": "8f2e3a60-5975-4c63-9a84-2b638a5e3d3e",
   "baseUrl": "https://api.example.com",
   "mappings": [
-    {
-      "widgetId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
-      "path": "/metrics/mrr"
-    },
-    {
-      "widgetId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
-      "path": "/metrics/active-users"
-    },
-    {
-      "widgetId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
-      "path": "/metrics/churn-rate"
-    }
+    { "widgetId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "path": "/metrics/mrr" },
+    { "widgetId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb", "path": "/metrics/active-users" },
+    { "widgetId": "cccccccc-cccc-cccc-cccc-cccccccccccc", "path": "/metrics/churn-rate" }
   ]
 }
 ```
 
 ### State B — Create new wired widget
 
-Create a new widget and point it at an endpoint. Requires `type` and `path`. Typically also includes `size` and `position` — copy those from a layout slot (see "Recommended layouts" below). This example uses the *Starter Kit* layout: two `Kpi` slots, the `Primary` slot for the line chart, and the `Secondary` slot for the table. It wires only two of the four `Kpi` slots to stay short; a real dashboard fills the row — see "Composition rules".
+Create a new widget and point it at an endpoint. Requires `type` and `path`. Typically also includes `size` and `position` — copy those from a layout slot (`references/layouts.md`). This example uses the *Starter Kit* layout: two `Kpi` slots, the `Primary` slot for the line chart, and the `Secondary` slot for the table. It wires only two of the four `Kpi` slots to stay short; a real dashboard fills the row — see `references/layouts.md` → "Composition rules".
 
 ```json
 {
@@ -109,30 +72,15 @@ Create a new widget and point it at an endpoint. Requires `type` and `path`. Typ
   "baseUrl": "https://api.example.com",
   "refreshInterval": "5m",
   "mappings": [
-    {
-      "type": "kpi",
-      "path": "/metrics/mrr",
-      "size": { "w": 3, "h": 1 },
-      "position": { "x": 0, "y": 0 }
-    },
-    {
-      "type": "kpi",
-      "path": "/metrics/active-users",
-      "size": { "w": 3, "h": 1 },
-      "position": { "x": 3, "y": 0 }
-    },
+    { "type": "kpi", "path": "/metrics/mrr", "size": { "w": 3, "h": 1 }, "position": { "x": 0, "y": 0 } },
+    { "type": "kpi", "path": "/metrics/active-users", "size": { "w": 3, "h": 1 }, "position": { "x": 3, "y": 0 } },
     {
       "type": "line",
       "path": "/metrics/revenue-over-time",
       "size": { "w": 8, "h": 5 },
       "position": { "x": 0, "y": 1 }
     },
-    {
-      "type": "table",
-      "path": "/metrics/top-customers",
-      "size": { "w": 4, "h": 5 },
-      "position": { "x": 8, "y": 1 }
-    }
+    { "type": "table", "path": "/metrics/top-customers", "size": { "w": 4, "h": 5 }, "position": { "x": 8, "y": 1 } }
   ]
 }
 ```
@@ -162,23 +110,13 @@ Describe a widget you intend to build but for which no endpoint exists yet. Requ
       "type": "kpi",
       "size": { "w": 3, "h": 1 },
       "position": { "x": 3, "y": 0 },
-      "plan": {
-        "goal": "Active users today",
-        "dateRange": "today",
-        "groupBy": null,
-        "dataSource": "database"
-      }
+      "plan": { "goal": "Active users today", "dateRange": "today", "groupBy": null, "dataSource": "database" }
     },
     {
       "type": "line",
       "size": { "w": 8, "h": 5 },
       "position": { "x": 0, "y": 1 },
-      "plan": {
-        "goal": "Revenue over time",
-        "dateRange": "last 30 days",
-        "groupBy": "day",
-        "dataSource": "stripe"
-      }
+      "plan": { "goal": "Revenue over time", "dateRange": "last 30 days", "groupBy": "day", "dataSource": "stripe" }
     },
     {
       "type": "pie",
@@ -220,404 +158,15 @@ An existing widget exported with its full spec, so the dashboard can be recreate
       "type": "line",
       "size": { "w": 8, "h": 6 },
       "position": { "x": 0, "y": 0 },
-      "plan": {
-        "goal": "Revenue over time",
-        "dateRange": "last 30 days",
-        "groupBy": "day",
-        "dataSource": "stripe"
-      }
+      "plan": { "goal": "Revenue over time", "dateRange": "last 30 days", "groupBy": "day", "dataSource": "stripe" }
     }
   ]
 }
 ```
 
-## Recommended layouts
+## Position and size
 
-When you are **creating new widgets** (mapping State B or State C), don't invent `position` / `size` values — start from one of the known-good layouts below so the imported dashboard looks right immediately.
-
-Grid constraints (every layout slot below satisfies them):
-
-- The grid is **12 columns wide**. A widget's `size.w` must be **2–12** columns and `size.h` must be **1–8** rows.
-- **2 columns is only for the compact single-value types** — KPI, Status, Clock and Countdown. Six of those fit across one row, which is how a payments-status or web-analytics strip is built. Every other type declares a higher minimum in the table below and looks squeezed under it.
-- If a mapping omits `size`, the widget gets its type's default: **3×1** for compact single-value widgets (KPI-style), **6×4** for everything else (charts, tables).
-- That fallback is deliberately coarse. Set `size` explicitly from the per-widget "Recommended widget sizes" table below, which is generated from the same values `GET /bff/v1/widget-types` publishes.
-- A size outside 2–12 × 1–8, or one that puts `position.x + size.w` past column 12, is **rejected** by the validator and by the save itself. A size inside that range but below the widget type's own minimum is accepted with a **warning** — the dashboard imports, it just reads poorly.
-
-How to use them:
-
-1. List the widgets you're adding and note each one's slot role from the affinity table below (a single-number widget like KPI / Status is a `Kpi` slot; a hero chart like Line / Bar is `Primary`; supporting charts and tables like Table / Pie / Donut are `Secondary`).
-2. Pick a layout from "Choosing a layout" below. Designing a whole dashboard for a known domain? `references/dashboard-recipes.md` has the widgets *and* the layout already worked out.
-3. Assign each widget to a slot whose **fits** column names it, and copy that slot's `position` and `size` straight into the mapping. A role alone is not enough — a GaugeChart is a `Kpi`-role widget but needs two rows, so it does not go in a one-row tile.
-4. Apply the "Composition rules" below so no slot is left empty. The user can drag things around afterward, but the dashboard should look finished before they touch it.
-
-Worked examples:
-
-- **LineChart + Table** → *Two Columns*: the line chart takes the `Primary` slot (`position {x:0,y:0}`, `size {w:8,h:6}`), the table the `Secondary` slot (`position {x:8,y:0}`, `size {w:4,h:6}`).
-- **LineChart + Table + KPI** → *Spotlight*: the KPI drops into the small `Kpi` slot, the line chart into `Primary`, the table into `Secondary`.
-- **3 KPIs + LineChart + DonutChart** → *Starter Kit* with the KPI row widened: three `w:4 h:1` tiles at `x:0 / 4 / 8` instead of four `w:3` slots with a hole at the end.
-- **One widget on its own** → *Single Panel*: whatever its role, give it the whole board (`position {x:0,y:0}`, `size {w:12,h:6}`) rather than a default-sized tile — a lone `w:6 h:4` chart leaves three quarters of the screen empty.
-
-### Choosing a layout
-
-| The widgets you have | Layout |
-| --- | --- |
-| One widget | *Single Panel* |
-| A main chart or table + one supporting widget | *Two Columns* |
-| A main chart + one headline number + one supporting widget | *Spotlight* (*Reversed Spotlight* puts the chart on the right) |
-| 2–4 headline numbers + a main chart + one supporting widget | *Starter Kit* — the default for a general dashboard (*Reversed Starter Kit* puts the chart on the right) |
-| 2–4 headline numbers + a main chart, nothing else | *Starter Kit Single Column* |
-| 2–4 headline numbers + three widgets of equal weight (a bar chart, a donut, a table) | *Starter Kit - Three Columns* |
-| 5–6 compact tiles + a main chart — a wallboard | *Six Across* |
-| 2–4 headline numbers + a short full-width strip above a wide panel | *Starter Kit - Two Rows* — its `Primary` slot is only 2 rows high, so it takes a ProgressList, Text or Image, never a chart |
-
-### Composition rules
-
-A layout is a starting point; these rules are what make the result look finished. Check every one before writing the file.
-
-1. **Every row spans all 12 columns.** Never leave a slot empty — an unused slot is a hole in the dashboard. With fewer headline tiles than the layout has, widen the ones you have: three are `w:4` at `x:0 / 4 / 8`, two are `w:6` at `x:0 / 6`. A single headline number goes in *Spotlight* when there is also a supporting widget; otherwise fold it into the main chart's `header`, or give it a full-width `w:12 h:1` tile above the main panel.
-2. **The board is 6 rows tall.** Six rows are exactly one screen on a desktop and on a TV, so a dashboard whose rows add up to 6 shows everything without scrolling. Every layout below adds up to 6; when you extend one, add whole rows rather than stretching one widget.
-3. **Widgets side by side share a `y` and an `h`.** A row whose tiles end at different heights leaves a ragged edge.
-4. **Rows stack with no gaps and no overlaps.** Each row's `y` is the previous row's `y` + `h`.
-5. **Respect each widget's minimum.** "Recommended widget sizes" below lists them; a slot's **fits** column already applies them. A chart needs at least 3 rows, a LineChart at least 6 columns, a GaugeChart 2 rows.
-6. **Most important first.** The number the user cares about most goes top-left; the main chart sits left of its supporting widget. Phones stack the widgets in a single column, so this is also the order they are read in there.
-7. **Headline numbers go in one strip, not scattered.** Up to four at `w:3`, five or six at `w:2` (KPI, Status, Clock and Countdown only). More than six is a second row — or numbers that belong in a chart's `headers`.
-
-
-### Which widget fits which slot
-
-| Slot role | Recommended widgets |
-| --- | --- |
-| `Kpi` | Clock, Countdown, GaugeChart, KPI, Rings, Status |
-| `Primary` | ActivityFeed, BarChart, Cohort, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Radar, Sankey, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-### Recommended widget sizes
-
-Below the minimum a widget stops reading properly — a line chart squeezed into a KPI
-tile has no room for its axis. Prefer the default when nothing else dictates the size.
-
-| Widget | Minimum | Default | Slot roles |
-| --- | --- | --- | --- |
-| ActivityFeed | `w:3 h:3` | `w:4 h:5` | Secondary, Primary |
-| BarChart | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
-| Clock | `w:2 h:1` | `w:3 h:1` | Kpi, Secondary |
-| Cohort | `w:6 h:4` | `w:8 h:5` | Primary |
-| ContributionsGrid | `w:6 h:3` | `w:12 h:3` | Primary, Secondary |
-| Countdown | `w:2 h:1` | `w:3 h:1` | Kpi |
-| DonutChart | `w:4 h:3` | `w:4 h:5` | Secondary |
-| Funnel | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
-| GaugeChart | `w:3 h:2` | `w:4 h:3` | Kpi, Secondary |
-| Image | `w:3 h:2` | `w:6 h:4` | Primary, Secondary |
-| KPI | `w:2 h:1` | `w:3 h:1` | Kpi |
-| LineChart | `w:6 h:3` | `w:8 h:5` | Primary |
-| List | `w:3 h:2` | `w:4 h:4` | Secondary, Primary |
-| PieChart | `w:4 h:3` | `w:4 h:5` | Secondary |
-| ProgressList | `w:3 h:2` | `w:4 h:4` | Primary, Secondary |
-| Radar | `w:4 h:4` | `w:5 h:5` | Primary, Secondary |
-| Rings | `w:3 h:3` | `w:4 h:4` | Kpi, Secondary |
-| Sankey | `w:6 h:4` | `w:8 h:5` | Primary |
-| Scatter | `w:4 h:3` | `w:6 h:5` | Primary |
-| Status | `w:2 h:1` | `w:3 h:1` | Kpi |
-| Table | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
-| Text | `w:3 h:2` | `w:4 h:3` | Primary, Secondary |
-| Treemap | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
-| Uptime | `w:4 h:3` | `w:8 h:4` | Primary, Secondary |
-| WorldMap | `w:4 h:3` | `w:6 h:4` | Primary, Secondary |
-
-### Layouts
-
-#### Single Panel
-
-One widget filling the entire board — nothing else on screen.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:12 h:6` | `Primary` | any `Primary` widget |
-
-#### Starter Kit
-
-A balanced dashboard with KPIs and charts to get you started.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
-| 6 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Reversed Starter Kit
-
-A starter kit with the second row's column order reversed.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 6 | `x:4 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
-
-#### Starter Kit Single Column
-
-A starter kit with a single large column in the second row.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:12 h:5` | `Primary` | any `Primary` widget |
-
-#### Six Across
-
-Six compact tiles across the top with a single large panel below.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:2 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:4 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:6 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:8 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 6 | `x:10 y:0` | `w:2 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 7 | `x:0 y:1` | `w:12 h:5` | `Primary` | any `Primary` widget |
-
-#### Starter Kit - Two Rows
-
-A starter kit with the second row split into two.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:12 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Starter Kit - Three Columns
-
-A starter kit with three columns in the second row.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:4 h:5` | `Primary` | ActivityFeed, BarChart, Funnel, Image, List, ProgressList, Radar, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| 6 | `x:4 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 7 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Two Columns
-
-Two full-height columns side by side, one wide and one narrow.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
-| 2 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Spotlight
-
-A wide full-height panel beside a stacked pair in a narrow column.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
-| 2 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:8 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Reversed Spotlight
-
-A stacked pair in a narrow column beside a wide full-height panel.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:0 y:1` | `w:4 h:5` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 3 | `x:4 y:0` | `w:8 h:6` | `Primary` | any `Primary` widget |
-
-#### Overview
-
-Four KPIs, a wide chart beside a breakdown, then three cards — the classic analytics board.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:8 y:1` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Pair and Trio
-
-Four KPIs, two charts side by side, then three cards below.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:6 y:1` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 7 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 8 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 9 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Wide Chart and Trio
-
-Four KPIs, one full-width chart, then three cards below.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 7 | `x:4 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 8 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Storage
-
-Four KPIs over a full-width strip, two charts, then a wide list beside a breakdown.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:3 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:1` | `w:12 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 6 | `x:0 y:2` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 7 | `x:6 y:2` | `w:6 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 8 | `x:0 y:4` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 9 | `x:8 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-
-#### Hero and KPI Grid
-
-A headline chart beside a 2×2 grid of KPIs, then a breakdown beside a wide chart.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:6 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 2 | `x:6 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:9 y:0` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:6 y:1` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:9 y:1` | `w:3 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 6 | `x:0 y:2` | `w:4 h:4` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 7 | `x:4 y:2` | `w:8 h:4` | `Primary` | any `Primary` widget |
-
-#### Mosaic
-
-Three rows of cards whose wide and narrow columns alternate — no KPI row.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 2 | `x:4 y:0` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 3 | `x:8 y:0` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 4 | `x:0 y:2` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 5 | `x:4 y:2` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 6 | `x:0 y:4` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 7 | `x:8 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-
-#### Sidebar
-
-Two KPIs over a wide list, with a tall card running down the right.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:4 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:0 y:1` | `w:8 h:5` | `Primary` | any `Primary` widget |
-| 4 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Strip, Chart and Table
-
-A full-width stat strip, a chart under it, then a full-width list — a page about one thing.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:12 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:0 y:1` | `w:12 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 3 | `x:0 y:3` | `w:12 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Trio, Chart and Table
-
-Three KPIs across the top, a wide chart beside a narrow one, then a table beside a feed.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:4 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:0 y:1` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 5 | `x:8 y:1` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 6 | `x:0 y:3` | `w:8 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 7 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### KPI Rail
-
-A wide chart with three KPIs stacked beside it, then a table beside a feed.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| 2 | `x:8 y:0` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:8 y:1` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 4 | `x:8 y:2` | `w:4 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 5 | `x:0 y:3` | `w:8 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, ContributionsGrid, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 6 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Trio and Rail
-
-A stat strip, a wide chart and two cards under it, with a tall list running down the right.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 2 | `x:0 y:1` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| 3 | `x:0 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 4 | `x:4 y:4` | `w:4 h:2` | `Secondary` | Clock, GaugeChart, Image, List, ProgressList, Text |
-| 5 | `x:8 y:0` | `w:4 h:6` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Radar, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-#### Hero and Rail
-
-A hero chart, a stat strip and a second chart down the left, with two cards stacked on the right.
-
-| Slot | position | size | role | fits |
-| --- | --- | --- | --- | --- |
-| 1 | `x:0 y:0` | `w:8 h:2` | `Primary` | Image, List, ProgressList, Text |
-| 2 | `x:0 y:2` | `w:8 h:1` | `Kpi` | Clock, Countdown, KPI, Status |
-| 3 | `x:0 y:3` | `w:8 h:3` | `Primary` | ActivityFeed, BarChart, ContributionsGrid, Funnel, Image, LineChart, List, ProgressList, Scatter, Table, Text, Treemap, Uptime, WorldMap |
-| 4 | `x:8 y:0` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-| 5 | `x:8 y:3` | `w:4 h:3` | `Secondary` | ActivityFeed, BarChart, Clock, DonutChart, Funnel, GaugeChart, Image, List, PieChart, ProgressList, Rings, Table, Text, Treemap, Uptime, WorldMap |
-
-### When no layout fits
-
-The layouts above top out at six `Kpi` slots, one `Primary`, and two `Secondary` slots. When the widget mix is bigger, extend the closest layout instead of inventing a grid from scratch — keep the existing slots as-is and add rows below them:
-
-Before extending the grid, check that the extra widgets really are extra *widgets*. Several numbers that come from one endpoint and describe one dataset belong in that widget's `headers` strip (up to 6 blocks including `header`), which costs no slots at all — see `SKILL.md` → "Make it look good". Extend the layout only for widgets that genuinely have their own data.
-
-- **More than four KPI-role widgets that each have their own endpoint** → repeat the KPI row: four more `w:3 h:1` slots at `x:0 / 3 / 6 / 9` on the next row, shifting every later row's `y` down by 1.
-- **Five or six such KPI-role widgets that belong on one row** → use six `w:2 h:1` slots at `x:0 / 2 / 4 / 6 / 8 / 10` (the *Six Across* layout). Compact types only — a Gauge or Table at `w:2` is below its minimum.
-- **A GaugeChart among the headline numbers** → it needs 2 rows, so it cannot sit in a one-row strip. Give it a `Secondary` slot, or make the whole top row `h:2` or `h:3` and fill it with gauges (`w:3` or `w:4` each).
-- **More than one Primary-role widget** → give each extra one its own full-width row (`w:12 h:5`), or pair two side by side as `w:6 h:5`.
-- **More Secondary-role widgets than slots** → tile the extras in rows of three `w:4 h:5` or two `w:6 h:5` below the layout.
-
-Rules that keep an extended layout valid: each added row starts at `y` = the previous row's `y` + its `h` (so nothing overlaps), each row's widths sum to 12 columns, and every slot stays inside the size constraints listed above. Tell the user which layout you extended and how, so they can rearrange in dashboardbase if they prefer.
+Copy `position` and `size` from a layout slot or a recipe — never invent them. The layouts, each widget's minimum size and the rules for filling the board are in `references/layouts.md`; `references/dashboard-recipes.md` has whole boards already placed. If a mapping omits `size`, the widget gets **3×1** (KPI-style) or **6×4** (everything else). A size outside 2–12 × 1–8, or a widget past column 12, is rejected.
 
 ## Example with multiple datasources
 
@@ -628,14 +177,8 @@ Grid values from the *Starter Kit* layout (two `Kpi` slots plus `Primary`):
   "$schema": "https://api.dashboardbase.com/setup-file/schema/v1.json",
   "version": 1,
   "datasources": [
-    {
-      "id": "stripe",
-      "baseUrl": "https://api.stripe.com"
-    },
-    {
-      "id": "posthog",
-      "baseUrl": "https://app.posthog.com"
-    }
+    { "id": "stripe", "baseUrl": "https://api.stripe.com" },
+    { "id": "posthog", "baseUrl": "https://app.posthog.com" }
   ],
   "refreshInterval": "10m",
   "mappings": [
@@ -716,16 +259,8 @@ Grid values from the *Starter Kit* layout — the new KPI takes the second `Kpi`
   "baseUrl": "https://api.example.com",
   "refreshInterval": "5m",
   "mappings": [
-    {
-      "widgetId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
-      "path": "/metrics/mrr"
-    },
-    {
-      "type": "kpi",
-      "path": "/metrics/active-users",
-      "size": { "w": 3, "h": 1 },
-      "position": { "x": 3, "y": 0 }
-    },
+    { "widgetId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "path": "/metrics/mrr" },
+    { "type": "kpi", "path": "/metrics/active-users", "size": { "w": 3, "h": 1 }, "position": { "x": 3, "y": 0 } },
     {
       "type": "bar",
       "size": { "w": 8, "h": 5 },
@@ -759,7 +294,7 @@ This keeps every dashboard in the repo pointed at the same API and saves the use
 
 After generating the JSON, there are four ways to get it in. None of them needs the user to have a dashboardbase account *before* you start: a setup link is created anonymously, and whoever opens it signs in — or signs up — at the moment they import.
 
-**If you are an agent handing work back to a person, ask them which they want before doing anything** — Option 1 uploads their config to get a link, and that is their call to make, not yours:
+**If you are an agent handing work back to a person and they have not said which they want, ask before doing anything** — Option 1 uploads their config to get a link, and that is their call to make, not yours:
 
 > The dashboard config is saved at `.dashboardbase/<slug>.json`. I can upload it and give you a link — you click it, see a preview and import it — or you can upload the file in dashboardbase yourself. Shall I create the link?
 
@@ -822,10 +357,10 @@ If they declined the link in the first place, none of this applies — give them
 
 ### Option 2 — Upload the file
 
-For a user who would rather not have their config uploaded by you. Tell them the exact steps:
+For a user who would rather not have their config uploaded by you. If the endpoints are not deployed yet, say that first — see `SKILL.md` → "Endpoints that are not deployed yet". Then the exact steps:
 
 1. Sign in at app.dashboardbase.com (or sign up — the home page of a new workspace has the same button).
-2. Press **Import config** on the home page. To add to a dashboard that already exists, open it in the editor and drop the file anywhere on it instead.
+2. Press **Import config** on the home page (or drop the file anywhere on that page). To add to a dashboard that already exists, open it in the editor and drop the file anywhere on it instead.
 3. Drop `.dashboardbase/<slug>.json` onto the box, or press **Upload file** and pick it.
 4. Enter credentials if the endpoints need any, wait for the endpoint check, press **Import**, then **Publish**.
 
@@ -838,15 +373,17 @@ The same box takes pasted text: the contents of the setup file, or a setup link 
 
 ### Option 4 — validate the file before importing (for tools)
 
-**If the `validate_setup_file` tool is available** (the dashboardbase MCP server is installed), call it — it validates against the live contract, needs no org ID and no credentials, and cannot drift from what the platform accepts. It is backed by the public endpoint below, which you can also call directly:
+**If the `validate_setup_file` tool is available** (the dashboardbase MCP server is installed), call it. Otherwise call the public endpoint behind it — no account, no org ID:
 
-```http
-POST /tools/v1/validate/setup-file
+```bash
+curl -sS -X POST https://api.dashboardbase.com/tools/v1/validate/setup-file \
+  -H 'Content-Type: application/json' \
+  --data @.dashboardbase/mrr-overview.json
 ```
 
-The request body is the setup file itself — no `{ "content": … }` wrapper — and the response carries `success`, `errors[]` and `warnings[]`. Being anonymous, it has no org context and so returns no `summary`.
+The request body is the setup file itself — no `{ "content": … }` wrapper — and the response is `{ "valid": true, "errors": [], "warnings": [] }`. Fix every error, and read the warnings: an ignored field or a widget below its minimum size is reported there.
 
-**Otherwise**, use the org-scoped endpoint, which additionally returns the import `summary` described below:
+An integration that holds an org ID and a token can use the org-scoped endpoint, which additionally returns the import `summary` described below:
 
 ```http
 POST /bff/v1/organizations/{orgId}/setup-files/validate

@@ -21,12 +21,12 @@ Do not guess the widget type from the endpoint's name. A route called `/widgets/
 | Headline number, subtitle, or a coloured trend badge | `data.header` — `title`, `subtitle`, `badge` | `references/<widget>.md` → "Header" |
 | A second, third or fourth headline number above the widget | `data.headers` — an array of the same block; `header` merges in front, 6 in total | `references/<widget>.md` → "More than one header" |
 | A badge icon (`ArrowUp` / `ArrowDown` / `Star`) | `data.header.badge.icon` | `SKILL.md` → `WidgetDataIcon` |
-| An icon before the title, or an (i) explaining the metric | envelope `icon` / `hint` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
+| An icon before the title, or an (i) explaining the metric | envelope `icon` / `hint` (**not** inside `data`) | `references/custom-styling.md` |
 | Several views of one widget (Pages / Referrers, 7d / 30d, Revenue / Orders) | envelope `tabs` (up to 3), each holding the normal `data` | `SKILL.md` → "Response envelope" |
 | Let viewers filter the board (customer, plan, region, status, search) | envelope `filters` on one widget, `filter[key]` read and echoed in `filtered` by every endpoint it changes | `references/filters.md` |
 | A click-through link on the widget | envelope `actions` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
 | Change a colour | `badge.color`, dataset `color`, indicator `color` | `SKILL.md` → `WidgetDataColor` |
-| Make one card stand out in a colour | envelope `color` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
+| Make one card stand out in a colour | envelope `color` (**not** inside `data`) | `references/custom-styling.md` |
 | Another bar, another line, a second series | a new entry in `data.datasets` | `references/<widget>.md` → "Multiple series" |
 | Another column, row, slice, or list item | the widget's own arrays in `data` | `references/<widget>.md` → schema + "Variations" |
 | Raise an alert from the endpoint | envelope `alert` **and a toggle in the editor** | `references/alerting.md` |
@@ -48,7 +48,7 @@ The widget is being polled right now, so a bad deploy shows up as a broken tile 
 - **Adding `headers` is purely additive.** The strip appears above the widget on the next poll and nothing else moves — no setup-file change, no re-import. It is the cheapest answer to "can we also show X"; check the 6-block total first.
 - **Keep parallel arrays in step.** On a chart, `labels` and every dataset's `data` array must stay the same length. Adding a series means adding a whole `datasets` entry — not lengthening one array and leaving the others behind.
 - **Changing the widget *type* is not an edit.** A KPI that should become a LineChart is a different `data` contract, a different setup-file `type`, and a different widget in dashboardbase. Treat it as a new widget and retire the old one.
-- **Ship the change and the styling together.** A new series with no `color` picks a default that may collide with an existing one; give every series its own `color` when you add the second.
+- **Match the board.** A new series needs no `color`: it takes the next grey by itself. If the existing series on the widget are coloured, give the new one its own colour too.
 - **An auth change breaks every widget at once, or none.** Like alerting it is half code and half configuration — the check is in your handler, the credential is on each datasource — but here a wrong order is not an inert feature, it is a `401` on every poll. Widen first (accept both the old and the new), switch the datasources, then narrow (drop the old). Removing the old credential in the deploy that adds the new one 401s every dashboard polling the endpoint. See `references/authentication.md`.
 - **Do not change what the endpoint *means* without saying so.** Switching a KPI from all-time to last-30-days is invisible in the JSON and silently changes what the number on the wall means. Tell the user.
 
@@ -68,7 +68,7 @@ When the setup file does change, update `.dashboardbase/<slug>.json` in the repo
 ## 5. Verify the change
 
 1. `curl` the live endpoint and look at the **whole** response, not just the part you changed — it is easy to add a `header` and drop a key from `data` in the same edit.
-2. Validate it. If `validate_widget_response` is available, pass it the full envelope; otherwise validate `data` against `assets/schemas/<widget>.json`.
+2. Validate it. If `validate_widget_response` is available, pass it the full envelope; otherwise `POST` it to the public validator (`SKILL.md` → step 6).
 3. Reload the widget in dashboardbase and confirm the new element renders. If the tile went blank, the change added a key the schema does not allow — `references/gotchas.md` § 2.
 4. If you touched `dateRange` handling, check the endpoint under two different ranges, not one.
 

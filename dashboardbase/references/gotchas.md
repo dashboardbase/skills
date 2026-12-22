@@ -10,7 +10,7 @@ These are the environment-specific facts that defy reasonable assumptions — th
 
 ## 2. `additionalProperties: false` — extra fields cause silent render failures
 
-Each widget schema has `additionalProperties: false` — it applies to the `data` payload. If `data` contains a key not in the schema (a typo, an extra debug field, a wrapper from your serialiser), dashboardbase rejects the response. Strip unknown fields before responding. At the envelope level the allowed fields are exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, and `alert`, and inside a tab only `id`, `label` and `data` (see the response-envelope section in `SKILL.md`).
+Each widget schema has `additionalProperties: false` — it applies to the `data` payload. If `data` contains a key not in the schema (a typo, an extra debug field, a wrapper from your serialiser), dashboardbase rejects the response. Strip unknown fields before responding. At the envelope level the allowed fields are exactly `title`, `icon`, `hint`, `color`, `actions`, `data`, `tabs`, `filters`, `filtered`, and `alert`, and inside a tab only `id`, `label` and `data` (see the response-envelope section in `SKILL.md`).
 
 Common offenders:
 - `_id`, `__v` from MongoDB
@@ -21,11 +21,11 @@ Common offenders:
 
 Most optional fields should be **omitted**, not set to `null`. Returning `"color": null` may render differently from omitting `color`. When in doubt, omit.
 
-The exception is fields that the schema explicitly marks as `nullable: true` — those tolerate `null`.
+The exception is fields whose schema `type` includes `"null"` — those tolerate it.
 
-## 4. ISO-8601 datetimes only
+## 4. Chart labels are dates or short words, not timestamps
 
-If you put dates in `labels` for a LineChart, use ISO-8601 strings (`"2026-05-19T12:00:00Z"`) or pre-formatted strings (`"Mon"`, `"2026-05-19"`). Avoid JavaScript `Date.toString()` output (`"Mon May 19 2026 12:00:00 GMT+0000"`) — dashboardbase treats labels as opaque strings.
+In a chart's `labels`, send the day (`"2026-05-19"`) or a short pre-formatted string (`"Mon"`, `"May 19"`, `"14:00"`). Never a full timestamp (`"2026-05-19T12:00:00Z"`) or JavaScript's `Date.toString()` output — neither fits under an axis. Fields that are a moment in time, such as an ActivityFeed item's `time`, do take a full ISO-8601 timestamp.
 
 ## 5. Action URLs must be absolute HTTPS
 
@@ -55,6 +55,8 @@ with `200` and a valid payload that *says* there is nothing:
 - **A chart bucketed over a date range** (LineChart / BarChart over days, weeks or months, ContributionsGrid) — emit **every** bucket in the requested window with `{ "value": 0 }`, including when every bucket is zero. A Cohort is the same per row: one value for every period the cohort has finished, `0` where nobody was active — a missing period shifts every later column. A flat zero line is the honest answer and reads as intentional; a blank widget reads as broken. Set `header.title` to `"0"` so the tile still says something.
 - **A gauge** — send `value: 0` against the real `maxValue`. Do not signal emptiness with `maxValue: 0`; that is rejected.
 - **A Table with no rows** — send one placeholder row whose first cell carries the message (e.g. `"No customers yet"`), padded with `{ "text": "" }` cells so the row matches the header count.
+- **A WorldMap with nothing to place** — an empty `areas` or `pins` is rejected. Send one muted area for the home market with `value: "0"` (`{ "label": "No orders yet", "countries": ["DK"], "value": "0", "color": "Gray" }`).
+- **A List or ProgressList with nothing in it** — `items` needs at least one entry (an ActivityFeed may send `[]`). Send one that says so (`"No orders yet today"`, `"Nothing is low on stock"`).
 - **A Pie/Donut with no categories** — send a single slice labelled `"No data"` with value `0`. There is no honest way to draw a share-of-total of nothing, so draw the absence instead.
 
 ## 9. Non-finite numbers fail JSON
@@ -87,7 +89,7 @@ Even when your endpoint filters by `dateRange` correctly, nothing on the widget 
 
 ## 15. A shared endpoint returning the wrong widget's shape
 
-When one endpoint serves several widgets via `?widget=<slug>`, a widget that renders as an error (or as another widget's data) usually means the handler branched on the wrong thing. Check that it reads `widget` — not `dateRange` — to pick the payload, that every slug in the setup file has a matching case, and that an unknown slug returns `400` rather than `200` with an empty body, which renders as a blank widget and hides the typo. `additionalProperties: false` still applies per branch: validate each one separately — one `validate_widget_response` call per branch if that tool is available, otherwise against `assets/schemas/<widget>.json`. See `references/endpoint-layout.md`.
+When one endpoint serves several widgets via `?widget=<slug>`, a widget that renders as an error (or as another widget's data) usually means the handler branched on the wrong thing. Check that it reads `widget` — not `dateRange` — to pick the payload, that every slug in the setup file has a matching case, and that an unknown slug returns `400` rather than `200` with an empty body, which renders as a blank widget and hides the typo. `additionalProperties: false` still applies per branch: validate each one separately — one `validate_widget_response` call per branch if that tool is available, otherwise one call to the public validator. See `references/endpoint-layout.md`.
 
 ## 16. The chart is correct but the widget looks broken
 

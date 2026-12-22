@@ -61,7 +61,7 @@ e.g.  GET|https://your-api.example.com/widgets/mrr|1754812800
   a signature is only valid against the endpoint it was issued for. **Build it from your own configured
   origin, never from the inbound `Host` header** — the caller controls that header, so trusting it would
   undo the binding.
-- **No query string.** Anything appended, such as `?dateRange=Last30Days`, is *not* covered.
+- **No query string.** Anything appended, such as `?dateRange=ThirtyDays`, is *not* covered.
   **Never scope authorization on a query parameter** — the signature proves the request came from us, it
   does not authorise a particular query.
 - **No trailing slash** — `/widgets/mrr/` is signed as `/widgets/mrr`.
@@ -124,6 +124,64 @@ function verifyDashboardbase(req, res, next) {
 }
 ```
 
+The same verifier in Python, as a FastAPI dependency (`dependencies=[Depends(verify_dashboardbase)]`):
+
+```python
+import base64, os, re, time
+from urllib.parse import unquote
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.serialization import load_pem_public_key
+from fastapi import HTTPException, Request
+
+# This is a public key. It is safe to commit.
+KEY = load_pem_public_key(b"""-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA<your workspace's key>
+-----END PUBLIC KEY-----""")
+TOLERANCE_SECONDS = 300
+# Your own public origin — never derive it from the request's Host header.
+ORIGIN = os.environ.get("DASHBOARDBASE_ORIGIN", "https://your-api.example.com")
+
+
+def _matches(message: str, signature: str | None) -> bool:
+    try:
+        KEY.verify(base64.b64decode(signature or "", validate=True), message.encode())
+        return True
+    except (InvalidSignature, ValueError):
+        return False
+
+
+async def verify_dashboardbase(request: Request) -> None:
+    ts = request.headers.get("x-dashboardbase-timestamp", "")
+    # The second is sent for 24 hours after a rotation.
+    signatures = [request.headers.get(f"x-dashboardbase-signature{suffix}") for suffix in ("", "-previous")]
+    if not re.fullmatch(r"[0-9]{1,12}", ts) or abs(time.time() - int(ts)) > TOLERANCE_SECONDS:
+        raise HTTPException(401)
+
+    raw = request.scope["raw_path"].decode("ascii").rstrip("/") or "/"
+    paths = {raw} if re.search(r"%2f|%5c", raw, re.I) else {raw, unquote(raw)}
+    messages = [f"{request.method.upper()}|{ORIGIN}{path}|{ts}" for path in paths]
+    if not any(_matches(message, signature) for message in messages for signature in signatures):
+        raise HTTPException(401)
+```
+
+**Test it locally** with a throwaway key — you never have dashboardbase's private key, so a `401` on `localhost` says nothing by itself. Run `node sign.mjs /widgets/mrr https://your-api.example.com`: it prints a public key to use in the verifier *for this test only*, and the headers to send. Then restore the workspace's key.
+
+```js
+// sign.mjs — keep it out of the repo
+import { createPrivateKey, createPublicKey, generateKeyPairSync, sign } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+const [path, origin] = process.argv.slice(2);
+if (!existsSync("test-key.pem"))
+  writeFileSync("test-key.pem", generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" }));
+const key = createPrivateKey(readFileSync("test-key.pem"));
+const ts = Math.floor(Date.now() / 1000);
+console.log(createPublicKey(key).export({ type: "spki", format: "pem" }));
+console.log(`-H "x-dashboardbase-timestamp: ${ts}"`);
+console.log(`-H "x-dashboardbase-signature: ${sign(null, Buffer.from(`GET|${origin}${path}|${ts}`), key).toString("base64")}"`);
+```
+
 - **Use the raw, undecoded path.** Express's `req.path` is raw, but ASP.NET Core's `Request.Path`,
   Django's `request.path`, Flask's `request.path` and Go's `r.URL.Path` are percent-**decoded**. The
   raw accessors are `req.originalUrl.split("?")[0]`,
@@ -142,8 +200,8 @@ function verifyDashboardbase(req, res, next) {
 - The signature is standard base64 (not base64url) of exactly 64 bytes.
 - Return `401 Unauthorized` on mismatch; **do not redirect**.
 - In C#, verification needs a library — .NET has no Ed25519. `BouncyCastle.Cryptography`'s
-  `Ed25519Signer` is the usual choice. Node, Python (`cryptography`) and Go (`crypto/ed25519`) all
-  verify from their standard libraries.
+  `Ed25519Signer` is the usual choice. Python needs the `cryptography` package (add it to the project's
+  requirements). Node and Go (`crypto/ed25519`) verify from their standard libraries.
 
 **Configure on the datasource.** Nothing at all — the headers are already arriving, exactly like the
 Endpoint Secret.
@@ -206,17 +264,37 @@ curl -H "x-dashboardbase-secret: $DASHBOARDBASE_ENDPOINT_SECRET" https://your-ap
 ```
 
 ```js
+import { createHash, timingSafeEqual } from "node:crypto";
+
 const EXPECTED = process.env.DASHBOARDBASE_ENDPOINT_SECRET;
+const hash = value => createHash("sha256").update(value).digest();
+const matches = sent => Boolean(sent) && timingSafeEqual(hash(sent), hash(EXPECTED));
 
 function verifyDashboardbase(req, res, next) {
-  const sent = req.get("x-dashboardbase-secret");
-  const previous = req.get("x-dashboardbase-secret-previous");
-  if (sent !== EXPECTED && previous !== EXPECTED) return res.sendStatus(401);
+  // Unset means closed. Without this check a missing variable equals a missing header, and everyone gets in.
+  if (!EXPECTED) return res.sendStatus(401);
+  if (!matches(req.get("x-dashboardbase-secret")) && !matches(req.get("x-dashboardbase-secret-previous")))
+    return res.sendStatus(401);
   next();
 }
 ```
 
-- Compare with a constant-time comparison where your language offers one (`crypto.timingSafeEqual`, `hmac.compare_digest`, `CryptographicOperations.FixedTimeEquals`).
+```python
+import hmac, os
+from fastapi import HTTPException, Request
+
+EXPECTED = os.environ.get("DASHBOARDBASE_ENDPOINT_SECRET", "")
+
+
+async def verify_dashboardbase(request: Request) -> None:
+    sent = [request.headers.get(f"x-dashboardbase-secret{suffix}", "") for suffix in ("", "-previous")]
+    # Unset means closed: an empty secret would otherwise equal a missing header.
+    if not EXPECTED or not any(hmac.compare_digest(value.encode(), EXPECTED.encode()) for value in sent):
+        raise HTTPException(401)
+```
+
+- **Fail closed.** With the variable unset or empty, return `401` to everyone, and test exactly that: unset it and call the endpoint with no headers.
+- Compare in constant time (`crypto.timingSafeEqual`, `hmac.compare_digest`, `CryptographicOperations.FixedTimeEquals`).
 - **Accept either header.** During a rotation dashboardbase sends the new value in `x-dashboardbase-secret` and the old one in `x-dashboardbase-secret-previous`. Checking both is what lets you redeploy at your own pace.
 - Return `401 Unauthorized` on mismatch; **do not redirect** (HTTP redirects on auth failure break the poll).
 - Read it from the environment. Never commit it, and never log it.
@@ -251,7 +329,8 @@ curl -H "x-api-key: $DASHBOARDBASE_KEY" https://your-api.example.com/widgets/mrr
 - You are fronting the endpoint with a gateway that already expects an API key header.
 
 **Verify it.**
-- Compare the header value with `Ordinal` (case-sensitive) string comparison.
+- **Fail closed:** return `401` when the expected key is unset or empty, before comparing. A missing variable otherwise equals a missing header.
+- Compare the header value case-sensitively, in constant time where your language offers it.
 - Return `401 Unauthorized` on mismatch; do not redirect.
 - Store keys in a secret manager / environment variable; never commit them.
 - Reject `x-api-key` passed as a query string — keys belong in headers only.

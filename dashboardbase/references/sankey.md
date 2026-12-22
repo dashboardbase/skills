@@ -14,327 +14,105 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 
 ```json
 {
-  "required": [
-    "flows"
-  ],
+  "required": ["flows"],
   "type": "object",
   "properties": {
     "header": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
-        "title": {
-          "type": "string",
-          "nullable": true
-        },
-        "subtitle": {
-          "type": "string",
-          "nullable": true
-        },
-        "align": {
-          "enum": [
-            "Left",
-            "Center",
-            "Right"
-          ],
-          "type": "string",
-          "nullable": true
-        },
+        "title": { "type": ["string", "null"] },
+        "subtitle": { "type": ["string", "null"] },
+        "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
         "badge": {
-          "required": [
-            "text"
-          ],
-          "type": "object",
+          "required": ["text"],
+          "type": ["object", "null"],
           "properties": {
-            "text": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "icon": {
-              "enum": [
-                "ArrowUp",
-                "ArrowDown",
-                "Star"
-              ],
-              "type": "string",
-              "nullable": true
-            },
+            "text": { "minLength": 1, "type": "string" },
+            "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
             "color": {
-              "enum": [
-                "Success",
-                "Warning",
-                "Danger",
-                "Blue",
-                "Green",
-                "Red",
-                "Yellow",
-                "Orange",
-                "Light",
-                "Dark",
-                "Gray",
-                "Gray1",
-                "Gray3",
-                "Gray4"
-              ],
-              "type": "string",
-              "nullable": true
+              "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+              "type": ["string", "null"]
             },
-            "fill": {
-              "enum": [
-                "Solid",
-                "Clear",
-                "Outline",
-                "Dot"
-              ],
-              "type": "string",
-              "nullable": true
-            }
+            "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
           },
-          "additionalProperties": false,
-          "nullable": true
+          "additionalProperties": false
         },
         "color": {
-          "enum": [
-            "Success",
-            "Warning",
-            "Danger",
-            "Blue",
-            "Green",
-            "Red",
-            "Yellow",
-            "Orange",
-            "Light",
-            "Dark",
-            "Gray",
-            "Gray1",
-            "Gray3",
-            "Gray4"
-          ],
-          "type": "string",
-          "nullable": true
+          "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+          "type": ["string", "null"]
         },
-        "size": {
-          "enum": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "type": "string",
-          "nullable": true
-        },
-        "unit": {
-          "maxLength": 24,
-          "type": "string",
-          "nullable": true
-        },
-        "label": {
-          "maxLength": 40,
-          "type": "string",
-          "nullable": true
-        }
+        "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+        "unit": { "maxLength": 24, "type": ["string", "null"] },
+        "label": { "maxLength": 40, "type": ["string", "null"] }
       },
-      "additionalProperties": false,
-      "nullable": true
+      "additionalProperties": false
     },
     "flows": {
       "maxItems": 60,
       "minItems": 1,
       "type": "array",
       "items": {
-        "required": [
-          "from",
-          "to",
-          "value"
-        ],
+        "required": ["from", "to", "value"],
         "type": "object",
         "properties": {
-          "from": {
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
-          },
-          "to": {
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
-          },
-          "value": {
-            "type": "number",
-            "format": "double"
-          }
+          "from": { "maxLength": 40, "minLength": 1, "type": "string" },
+          "to": { "maxLength": 40, "minLength": 1, "type": "string" },
+          "value": { "type": "number", "format": "double" }
         },
         "additionalProperties": false
       },
       "x-placeholder": true
     },
     "nodes": {
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
-        "required": [
-          "label"
-        ],
+        "required": ["label"],
         "type": "object",
         "properties": {
-          "label": {
-            "maxLength": 40,
-            "minLength": 1,
-            "type": "string"
-          },
+          "label": { "maxLength": 40, "minLength": 1, "type": "string" },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     },
-    "prefix": {
-      "maxLength": 8,
-      "type": "string",
-      "nullable": true
-    },
-    "postfix": {
-      "maxLength": 12,
-      "type": "string",
-      "nullable": true
-    },
+    "prefix": { "maxLength": 8, "type": ["string", "null"] },
+    "postfix": { "maxLength": 12, "type": ["string", "null"] },
     "headers": {
       "maxItems": 6,
-      "type": "array",
+      "type": ["array", "null"],
       "items": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "subtitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "align": {
-            "enum": [
-              "Left",
-              "Center",
-              "Right"
-            ],
-            "type": "string",
-            "nullable": true
-          },
+          "title": { "type": ["string", "null"] },
+          "subtitle": { "type": ["string", "null"] },
+          "align": { "enum": ["Left", "Center", "Right", null], "type": ["string", "null"] },
           "badge": {
-            "required": [
-              "text"
-            ],
-            "type": "object",
+            "required": ["text"],
+            "type": ["object", "null"],
             "properties": {
-              "text": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "icon": {
-                "enum": [
-                  "ArrowUp",
-                  "ArrowDown",
-                  "Star"
-                ],
-                "type": "string",
-                "nullable": true
-              },
+              "text": { "minLength": 1, "type": "string" },
+              "icon": { "enum": ["ArrowUp", "ArrowDown", "Star", null], "type": ["string", "null"] },
               "color": {
-                "enum": [
-                  "Success",
-                  "Warning",
-                  "Danger",
-                  "Blue",
-                  "Green",
-                  "Red",
-                  "Yellow",
-                  "Orange",
-                  "Light",
-                  "Dark",
-                  "Gray",
-                  "Gray1",
-                  "Gray3",
-                  "Gray4"
-                ],
-                "type": "string",
-                "nullable": true
+                "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+                "type": ["string", "null"]
               },
-              "fill": {
-                "enum": [
-                  "Solid",
-                  "Clear",
-                  "Outline",
-                  "Dot"
-                ],
-                "type": "string",
-                "nullable": true
-              }
+              "fill": { "enum": ["Solid", "Clear", "Outline", "Dot", null], "type": ["string", "null"] }
             },
-            "additionalProperties": false,
-            "nullable": true
+            "additionalProperties": false
           },
           "color": {
-            "enum": [
-              "Success",
-              "Warning",
-              "Danger",
-              "Blue",
-              "Green",
-              "Red",
-              "Yellow",
-              "Orange",
-              "Light",
-              "Dark",
-              "Gray",
-              "Gray1",
-              "Gray3",
-              "Gray4"
-            ],
-            "type": "string",
-            "nullable": true
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
           },
-          "size": {
-            "enum": [
-              "S",
-              "M",
-              "L",
-              "XL"
-            ],
-            "type": "string",
-            "nullable": true
-          },
-          "unit": {
-            "maxLength": 24,
-            "type": "string",
-            "nullable": true
-          },
-          "label": {
-            "maxLength": 40,
-            "type": "string",
-            "nullable": true
-          }
+          "size": { "enum": ["S", "M", "L", "XL", null], "type": ["string", "null"] },
+          "unit": { "maxLength": 24, "type": ["string", "null"] },
+          "label": { "maxLength": 40, "type": ["string", "null"] }
         },
         "additionalProperties": false
-      },
-      "nullable": true
+      }
     }
   },
   "additionalProperties": false
@@ -346,99 +124,29 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
 ```json
 {
   "title": "Visitor journeys",
-  "actions": [
-    {
-      "title": "Open analytics",
-      "type": "link",
-      "url": "https://example.com/journeys"
-    }
-  ],
+  "actions": [{ "title": "Open analytics", "type": "link", "url": "https://example.com/journeys" }],
   "data": {
     "header": {
       "title": "12,400",
       "subtitle": "Visitors, last 30 days",
-      "badge": {
-        "text": "+8%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+8%", "icon": "ArrowUp", "color": "Success" }
     },
     "flows": [
-      {
-        "from": "Organic",
-        "to": "Home",
-        "value": 3100
-      },
-      {
-        "from": "Organic",
-        "to": "Pricing",
-        "value": 1800
-      },
-      {
-        "from": "Organic",
-        "to": "Docs",
-        "value": 1300
-      },
-      {
-        "from": "Paid",
-        "to": "Home",
-        "value": 1400
-      },
-      {
-        "from": "Paid",
-        "to": "Pricing",
-        "value": 1700
-      },
-      {
-        "from": "Referral",
-        "to": "Home",
-        "value": 900
-      },
-      {
-        "from": "Referral",
-        "to": "Docs",
-        "value": 600
-      },
-      {
-        "from": "Social",
-        "to": "Home",
-        "value": 1100
-      },
-      {
-        "from": "Social",
-        "to": "Pricing",
-        "value": 500
-      },
-      {
-        "from": "Home",
-        "to": "Signed up",
-        "value": 1300
-      },
-      {
-        "from": "Home",
-        "to": "Left",
-        "value": 5200
-      },
-      {
-        "from": "Pricing",
-        "to": "Signed up",
-        "value": 1600
-      },
-      {
-        "from": "Pricing",
-        "to": "Left",
-        "value": 2400
-      },
-      {
-        "from": "Docs",
-        "to": "Signed up",
-        "value": 500
-      },
-      {
-        "from": "Docs",
-        "to": "Left",
-        "value": 1400
-      }
+      { "from": "Organic", "to": "Home", "value": 3100 },
+      { "from": "Organic", "to": "Pricing", "value": 1800 },
+      { "from": "Organic", "to": "Docs", "value": 1300 },
+      { "from": "Paid", "to": "Home", "value": 1400 },
+      { "from": "Paid", "to": "Pricing", "value": 1700 },
+      { "from": "Referral", "to": "Home", "value": 900 },
+      { "from": "Referral", "to": "Docs", "value": 600 },
+      { "from": "Social", "to": "Home", "value": 1100 },
+      { "from": "Social", "to": "Pricing", "value": 500 },
+      { "from": "Home", "to": "Signed up", "value": 1300 },
+      { "from": "Home", "to": "Left", "value": 5200 },
+      { "from": "Pricing", "to": "Signed up", "value": 1600 },
+      { "from": "Pricing", "to": "Left", "value": 2400 },
+      { "from": "Docs", "to": "Signed up", "value": 500 },
+      { "from": "Docs", "to": "Left", "value": 1400 }
     ],
     "postfix": " visitors"
   }
@@ -527,71 +235,24 @@ An income statement as flows — revenue splitting into costs and profit — so 
 ```json
 {
   "title": "Where revenue goes",
-  "actions": [
-    {
-      "title": "Open P&L",
-      "type": "link",
-      "url": "https://example.com/pnl"
-    }
-  ],
+  "actions": [{ "title": "Open P&L", "type": "link", "url": "https://example.com/pnl" }],
   "data": {
     "header": {
       "title": "$128k",
       "subtitle": "Revenue, November",
-      "badge": {
-        "text": "+11%",
-        "icon": "ArrowUp",
-        "color": "Success"
-      }
+      "badge": { "text": "+11%", "icon": "ArrowUp", "color": "Success" }
     },
     "flows": [
-      {
-        "from": "Subscriptions",
-        "to": "Revenue",
-        "value": 98000
-      },
-      {
-        "from": "Services",
-        "to": "Revenue",
-        "value": 30000
-      },
-      {
-        "from": "Revenue",
-        "to": "Cost of sales",
-        "value": 42000
-      },
-      {
-        "from": "Revenue",
-        "to": "Gross profit",
-        "value": 86000
-      },
-      {
-        "from": "Gross profit",
-        "to": "Payroll",
-        "value": 32000
-      },
-      {
-        "from": "Gross profit",
-        "to": "Marketing",
-        "value": 12000
-      },
-      {
-        "from": "Gross profit",
-        "to": "Tools",
-        "value": 7000
-      },
-      {
-        "from": "Gross profit",
-        "to": "Net profit",
-        "value": 35000
-      }
+      { "from": "Subscriptions", "to": "Revenue", "value": 98000 },
+      { "from": "Services", "to": "Revenue", "value": 30000 },
+      { "from": "Revenue", "to": "Cost of sales", "value": 42000 },
+      { "from": "Revenue", "to": "Gross profit", "value": 86000 },
+      { "from": "Gross profit", "to": "Payroll", "value": 32000 },
+      { "from": "Gross profit", "to": "Marketing", "value": 12000 },
+      { "from": "Gross profit", "to": "Tools", "value": 7000 },
+      { "from": "Gross profit", "to": "Net profit", "value": 35000 }
     ],
-    "nodes": [
-      {
-        "label": "Net profit",
-        "color": "Success"
-      }
-    ],
+    "nodes": [{ "label": "Net profit", "color": "Success" }],
     "prefix": "$"
   }
 }
@@ -604,76 +265,22 @@ Customers moving between plans over a quarter, with the ones who left coloured s
 ```json
 {
   "title": "Plan movement, Q3",
-  "actions": [
-    {
-      "title": "Open billing",
-      "type": "link",
-      "url": "https://example.com/billing"
-    }
-  ],
+  "actions": [{ "title": "Open billing", "type": "link", "url": "https://example.com/billing" }],
   "data": {
-    "header": {
-      "title": "164 churned",
-      "subtitle": "Of 2,140 at the start of Q3"
-    },
+    "header": { "title": "164 churned", "subtitle": "Of 2,140 at the start of Q3" },
     "flows": [
-      {
-        "from": "Starter (Jul)",
-        "to": "Starter (Sep)",
-        "value": 610
-      },
-      {
-        "from": "Starter (Jul)",
-        "to": "Team (Sep)",
-        "value": 120
-      },
-      {
-        "from": "Starter (Jul)",
-        "to": "Churned",
-        "value": 92
-      },
-      {
-        "from": "Team (Jul)",
-        "to": "Team (Sep)",
-        "value": 840
-      },
-      {
-        "from": "Team (Jul)",
-        "to": "Business (Sep)",
-        "value": 76
-      },
-      {
-        "from": "Team (Jul)",
-        "to": "Starter (Sep)",
-        "value": 31
-      },
-      {
-        "from": "Team (Jul)",
-        "to": "Churned",
-        "value": 55
-      },
-      {
-        "from": "Business (Jul)",
-        "to": "Business (Sep)",
-        "value": 290
-      },
-      {
-        "from": "Business (Jul)",
-        "to": "Team (Sep)",
-        "value": 9
-      },
-      {
-        "from": "Business (Jul)",
-        "to": "Churned",
-        "value": 17
-      }
+      { "from": "Starter (Jul)", "to": "Starter (Sep)", "value": 610 },
+      { "from": "Starter (Jul)", "to": "Team (Sep)", "value": 120 },
+      { "from": "Starter (Jul)", "to": "Churned", "value": 92 },
+      { "from": "Team (Jul)", "to": "Team (Sep)", "value": 840 },
+      { "from": "Team (Jul)", "to": "Business (Sep)", "value": 76 },
+      { "from": "Team (Jul)", "to": "Starter (Sep)", "value": 31 },
+      { "from": "Team (Jul)", "to": "Churned", "value": 55 },
+      { "from": "Business (Jul)", "to": "Business (Sep)", "value": 290 },
+      { "from": "Business (Jul)", "to": "Team (Sep)", "value": 9 },
+      { "from": "Business (Jul)", "to": "Churned", "value": 17 }
     ],
-    "nodes": [
-      {
-        "label": "Churned",
-        "color": "Danger"
-      }
-    ],
+    "nodes": [{ "label": "Churned", "color": "Danger" }],
     "postfix": " customers"
   }
 }
@@ -686,166 +293,39 @@ A budget followed through the teams that hold it to what it is spent on.
 ```json
 {
   "title": "Engineering budget",
-  "actions": [
-    {
-      "title": "Open finance",
-      "type": "link",
-      "url": "https://example.com/finance"
-    }
-  ],
+  "actions": [{ "title": "Open finance", "type": "link", "url": "https://example.com/finance" }],
   "data": {
-    "header": {
-      "title": "$1.2M",
-      "subtitle": "This year"
-    },
+    "header": { "title": "$1.2M", "subtitle": "This year" },
     "flows": [
-      {
-        "from": "Budget",
-        "to": "Platform",
-        "value": 480000
-      },
-      {
-        "from": "Budget",
-        "to": "Product",
-        "value": 420000
-      },
-      {
-        "from": "Budget",
-        "to": "Data",
-        "value": 300000
-      },
-      {
-        "from": "Platform",
-        "to": "People",
-        "value": 330000
-      },
-      {
-        "from": "Platform",
-        "to": "Cloud",
-        "value": 120000
-      },
-      {
-        "from": "Platform",
-        "to": "Tools",
-        "value": 30000
-      },
-      {
-        "from": "Product",
-        "to": "People",
-        "value": 360000
-      },
-      {
-        "from": "Product",
-        "to": "Tools",
-        "value": 60000
-      },
-      {
-        "from": "Data",
-        "to": "People",
-        "value": 190000
-      },
-      {
-        "from": "Data",
-        "to": "Cloud",
-        "value": 95000
-      },
-      {
-        "from": "Data",
-        "to": "Tools",
-        "value": 15000
-      }
+      { "from": "Budget", "to": "Platform", "value": 480000 },
+      { "from": "Budget", "to": "Product", "value": 420000 },
+      { "from": "Budget", "to": "Data", "value": 300000 },
+      { "from": "Platform", "to": "People", "value": 330000 },
+      { "from": "Platform", "to": "Cloud", "value": 120000 },
+      { "from": "Platform", "to": "Tools", "value": 30000 },
+      { "from": "Product", "to": "People", "value": 360000 },
+      { "from": "Product", "to": "Tools", "value": 60000 },
+      { "from": "Data", "to": "People", "value": 190000 },
+      { "from": "Data", "to": "Cloud", "value": 95000 },
+      { "from": "Data", "to": "Tools", "value": 15000 }
     ],
     "prefix": "$"
   }
 }
 ```
 
-### Sankey on a coloured card
+### More examples
 
-The flow a board is built around, on the brand colour so it reads as the headline card.
+To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-```json
-{
-  "title": "Orders by channel and status",
-  "actions": [
-    {
-      "title": "Open orders",
-      "type": "link",
-      "url": "https://example.com/orders"
-    }
-  ],
-  "data": {
-    "header": {
-      "title": "3,940",
-      "subtitle": "Orders this week"
-    },
-    "flows": [
-      {
-        "from": "Web",
-        "to": "Delivered",
-        "value": 1880
-      },
-      {
-        "from": "Web",
-        "to": "In transit",
-        "value": 420
-      },
-      {
-        "from": "Web",
-        "to": "Returned",
-        "value": 110
-      },
-      {
-        "from": "App",
-        "to": "Delivered",
-        "value": 960
-      },
-      {
-        "from": "App",
-        "to": "In transit",
-        "value": 230
-      },
-      {
-        "from": "App",
-        "to": "Returned",
-        "value": 40
-      },
-      {
-        "from": "Marketplace",
-        "to": "Delivered",
-        "value": 220
-      },
-      {
-        "from": "Marketplace",
-        "to": "In transit",
-        "value": 60
-      },
-      {
-        "from": "Marketplace",
-        "to": "Returned",
-        "value": 20
-      }
-    ]
-  },
-  "color": "Blue"
-}
-```
+
+With icons or colour — only when the user asks for that look (`references/custom-styling.md`):
+
+- `sankey-color` — **Sankey on a coloured card.** The flow a board is built around, on the brand colour so it reads as the headline card.
 
 ## Validation
 
-The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Before declaring done, validate the response. If the `validate_widget_response` tool is available, call it with the full response body — that checks against the live contract. Otherwise validate the response's `data` field against `assets/schemas/sankey.json` with any JSON Schema validator (e.g. `ajv`, python `jsonschema`).
-
-## Styling
-
-Styling fields use the enums documented in `SKILL.md`:
-
-- `WidgetDataColor` — color of badges, datasets, values
-- `WidgetDataAlign` — text alignment
-- `WidgetDataSize` — text/icon size
-- `WidgetDataIcon` — `ArrowUp` / `ArrowDown` for a change, `Star` for a rating
-- `WidgetDataFill` — badge fill style
-
-All values are case-sensitive (`"Success"`, not `"success"`).
+The contract enforces the constraints declared in the schema above (required fields, value ranges, enum values). If the response does not satisfy them, dashboardbase renders the widget in an error state. Validate the full response body with the `validate_widget_response` tool, or the public validator in `SKILL.md` → step 6. Enum values are case-sensitive (`"Success"`, not `"success"`).
 
 ## Common mistakes
 
