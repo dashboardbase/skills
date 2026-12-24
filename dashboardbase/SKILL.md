@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-22T11:16:21Z"
+  generated-at: "2026-12-24T13:19:12Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -229,6 +229,7 @@ A filter is a view preference, not access control — anyone with a share link c
 **Every board starts in dashboardbase's own look** — the one its SaaS and E-commerce example boards have: near-black cards, plain titles, white numbers, white and grey charts. Build that without asking and without offering alternatives; the user can restyle any widget afterwards.
 
 - **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
+- **Short titles.** 1 to 3 words, about 20 characters, look best. Name the metric and leave the period to the subtitle: `"Net revenue"`, not `"Net revenue this month"`. Longer is fine when a short one would be unclear or the same as another widget's, and a title the user chose stays as it is.
 - **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
 - **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
 - **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
@@ -358,4 +359,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-22T11:16:21Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-24T13:19:12Z` from the dashboardbase API contract.*
