@@ -34,7 +34,7 @@ If your endpoint ignores this parameter, the widget always shows the same data a
 
 ### Mapping values to time windows
 
-Use **whole calendar days**, including today, so a daily chart has exactly as many points as its label says and its sum matches the KPI beside it:
+If the project defines its own periods (a `metrics.md`, a glossary), those win. Otherwise use **whole calendar days**, including today, so a daily chart has exactly as many points as its label says and its sum matches the KPI beside it:
 
 | Value | Window | Chart buckets |
 |---|---|---|

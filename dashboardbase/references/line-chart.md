@@ -631,7 +631,7 @@ Comparing two trends on one chart with a filled area beneath each line.
 
 To see one in full, add `?variant=<id>` to the example request above — it returns that example's complete response. Leave its `$type` keys and `null` members out of your own.
 
-- `line-week-vs-average` — **This week against the average.** This period's line against a quieter typical one, each total in the header with its unit.
+- `line-week-vs-average` — **This week against the average.** This period's line against a quieter typical one, each total in the header.
 - `line-campaign-two` — **Visits and bookings over a week.** Two related series over a short window — visited and booked — with each total in the header and the change on the right.
 - `line-ops-latency` — **Latency trend (unit postfix).** An average/percentile metric over time where each point carries a unit (ms, %, $).
 - `line-traffic-alert` — **Trend with an info alert.** A trend where a spike has a known cause — add an info alert so viewers don't misread it.

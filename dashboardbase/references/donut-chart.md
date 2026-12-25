@@ -134,7 +134,17 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
   "data": {
     "header": { "title": "$52,500", "subtitle": "Sales, last 30 days" },
     "labels": ["Electronics", "Clothing", "Home Goods", "Books"],
-    "datasets": [{ "data": [{ "value": 300 }, { "value": 50 }, { "value": 100 }, { "value": 75 }], "label": "Sales" }]
+    "datasets": [
+      {
+        "data": [
+          { "value": 30000, "prefix": "$" },
+          { "value": 5000, "prefix": "$" },
+          { "value": 10000, "prefix": "$" },
+          { "value": 7500, "prefix": "$" }
+        ],
+        "label": "Sales"
+      }
+    ]
   }
 }
 ```

@@ -16,6 +16,7 @@ Walk through this list before declaring the integration ready.
 
 - [ ] Response JSON validates against the widget's schema — via the `validate_widget_response` tool if it is available (pass the full response body), otherwise via `POST https://api.dashboardbase.com/tools/v1/validate/widget-response`.
 - [ ] That holds for every `dateRange` value, and for a period or a database with no data in it.
+- [ ] Every number follows the project's own definitions, where it has them: the period, the time zone and the accounts that never count.
 - [ ] No extra fields outside the schema (`additionalProperties: false` will reject them).
 - [ ] All enum values use exact case (`Success`, not `success`).
 - [ ] Action URLs are absolute `https://`.

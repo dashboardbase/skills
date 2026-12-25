@@ -25,7 +25,7 @@ The full JSON Schema is bundled at `assets/setup-file.schema.json`. Load it when
 
 - `version` is currently always `1`. Omit to default.
 - `id` is the target dashboard UUID. If absent, a new dashboard is created on import. The value above is a placeholder — replace with a real UUID or omit the field.
-- `name` (optional) is the human-readable dashboard name, so the file on disk carries which dashboard it configures.
+- `name` is the human-readable dashboard name (`"SaaS metrics"`). Optional in the schema, but always send it when the file creates a dashboard: it becomes the dashboard's title, and without it the board is called "Imported dashboard".
 - `baseUrl` is the default base URL for mappings without an explicit `datasourceId` or absolute `path`.
 - `datasources[]` declares named datasources. Each `mapping` may reference one by `datasourceId`. Credentials live in dashboardbase, never in the setup file.
 - `refreshInterval` is one of `1m`, `5m`, `10m`, `30m`.
@@ -65,10 +65,13 @@ Connect a widget that already exists in the dashboard to an endpoint. Requires `
 
 Create a new widget and point it at an endpoint. Requires `type` and `path`. Typically also includes `size` and `position` — copy those from a layout slot (`references/layouts.md`). This example uses the *Starter Kit* layout: two `Kpi` slots, the `Primary` slot for the line chart, and the `Secondary` slot for the table. It wires only two of the four `Kpi` slots to stay short; a real dashboard fills the row — see `references/layouts.md` → "Composition rules".
 
+A wired mapping has no title of its own: the widget is named after the last part of its `path` until the endpoint answers. Send `title` in every response (`{ "title": "MRR by plan", "data": { … } }`) so the card reads the way you meant it.
+
 ```json
 {
   "$schema": "https://api.dashboardbase.com/setup-file/schema/v1.json",
   "version": 1,
+  "name": "MRR Overview",
   "baseUrl": "https://api.example.com",
   "refreshInterval": "5m",
   "mappings": [
@@ -93,6 +96,7 @@ Describe a widget you intend to build but for which no endpoint exists yet. Requ
 {
   "$schema": "https://api.dashboardbase.com/setup-file/schema/v1.json",
   "version": 1,
+  "name": "MRR Overview",
   "mappings": [
     {
       "type": "kpi",

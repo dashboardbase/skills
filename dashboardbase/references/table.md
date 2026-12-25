@@ -672,6 +672,7 @@ The contract enforces the constraints declared in the schema above (required fie
 
 - Rows is `List<List<Column>>` (a 2-D array), not a list of objects — each row is an array of column cells.
 - Putting column labels in `headers` — that is now the header strip. Column labels live in `columns`; a legacy `headers: [{text, width}]` is still accepted and read as `columns`, but new endpoints should send `columns`.
+- Sending five or more columns — a phone shows three or four and hides the rest behind a sideways scroll. Keep the ones people act on, and put secondary facts in the first cell's `subtitle` (the subject with the customer under it).
 - Column widths in `columns` must sum to ~100 (they're treated as percentages).
 - Putting a URL in `text` instead of `link` — set `link` for clickable cells; `text` is the visible label.
 - Using `imageUrl` for inline icons — it renders as an image; for badges use `badge`, and for an icon, a country flag or a person's initials in the picture's place use `icon` (`{ "name": "People" }`, `{ "country": "DK" }` or `{ "initials": "NA" }`).
