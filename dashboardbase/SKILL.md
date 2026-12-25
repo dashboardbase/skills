@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-25T11:26:51Z"
+  generated-at: "2026-12-25T18:21:35Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -29,6 +29,7 @@ Skip a stop only when the user has already answered it in words ("just build it,
 1. **Design the dashboard first — propose, don't interview.** A request like "make me a dashboard" gets a concrete proposal, not a list of questions. Work out what the product is and who will read the board, then:
    - **A domain is recognisable** (SaaS, a store, an API or backend, an app, a client report, an office TV) → load `references/dashboard-recipes.md` and start from the matching recipe: a finished widget list with a layout that already fills the board.
    - **No recipe fits** → design from the project itself. Read the models, the billing or analytics integration, the admin pages and existing reports, list what can actually be counted, and pick a widget for each (step 2).
+   - **Use the project's own definitions.** Look for where it says how it counts — a `metrics.md`, a glossary, the README or docs — and read that file from top to bottom, not only the part about your metric. The general rules decide what "last 30 days" means, which time zone a day is in and which accounts never count (internal, test, demo). They win over the defaults in this skill.
    - **Aim for one screen:** a row of 3–6 headline numbers, one main chart, one or two supporting widgets — 5 to 8 widgets in total. A board that needs scrolling, or a ninth widget, is usually two dashboards.
    - **Only show what the project can feed.** A widget whose number you would have to invent is left out or swapped, never faked.
 
@@ -184,7 +185,7 @@ Every widget endpoint returns this shape:
 }
 ```
 
-- `title` (optional string) overrides the widget title configured in dashboardbase.
+- `title` (optional string) overrides the widget title configured in dashboardbase. **Always send it for a widget your setup file creates:** the file has no field for a title, so without it the card is named after the endpoint's path.
 - `icon`, `hint` and `color` (optional) add an icon before the title, an (i) after it, and a fill for the whole card. **Leave all three out unless the user asks for them** — they are not part of the default look. Their values and rules are in `references/custom-styling.md`.
 - `actions` (optional array) renders link actions in the widget header. `type` is currently always `"link"`. `url` must be an absolute `https://` URL.
 - `data` (required unless `tabs` is sent) is the widget-type-specific payload — see `references/<widget>.md` for each widget's exact shape.
@@ -248,7 +249,8 @@ Only when the user asks for colour, icons, explanations or another look, load `r
 - **Echo the active date range in `header.subtitle`** when handling `?dateRange=` — it shows users their filter is applied.
 - **Keep axis labels on, and short.** LineChart and BarChart show the category labels by default; they stay level and thin themselves to fit, so a 30- or 90-day daily series reads fine. Send short labels (`"Sep 9"`, `"Mon"`, `"Jan"`), not timestamps. `ticksX: false` is for a sparkline-style tile with no room for an axis; `ticksY: true` adds value labels to the left.
 - **Leave the chart's look to the defaults.** A LineChart is filled, drawn with straight segments, shows dots only on a short series and carries faint value gridlines without being asked; a BarChart carries the same gridlines. `fill`, `smooth`, `points` and `grid` exist to opt out (or into curves) — omit them unless the developer asks for a different look.
-- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"min"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"`.
+- **Durations read the way people say them:** the two largest units, `"3h 40m"`, `"2d 4h"`, `"12m"`, `"45s"`, and `"+1h 22m"` in a badge. Never `"13,200 s"`, `"208.0 min"` or `"2.50 h"`; under a second is `"182ms"`, and a total of hours worked stays in hours (`"164 h"`). They go whole in `title`, not split into `header.unit`. Numeric fields (`value`, `trend`) stay plain numbers in one unit that suits their size, with that unit in `postfix` where the field has one.
+- **Keep the number clean and the details quiet.** Put a unit in `header.unit` (`"files"`, `"GB"`, `"USD"`, `"/10"`, `"of 5,000,000"`) rather than in the title — it is drawn smaller and muted beside the value. A KPI whose total splits into parts (Online / Offline, storage by file type) sends `segments` — 2–6 `{ "label", "value", "color" }` parts drawn as one split bar with a legend of shares; give that tile a height of 2, since a one-row tile has to squeeze the bar in beside the number — and a KPI tracking a goal can draw its `progress` as a row of segmented ticks with `"shape": "Meter"`. In a Table, a cell's `subtitle` adds a muted second line (an email under a name, a price under a product), and a status column reads calmest as `badge.fill: "Dot"`.
 - **Lead with a row of KPI tiles**, three or four across the top as in the recipes, and one large chart under them.
 - **Say what a bar counts.** A `progress` (KPI goal, ProgressList row, table cell) shows its percentage unless `display` gives the endpoint's own figure — `"4,000"` reviews beside a ratings bar, `"57 projects"`. A `marker: { "value": 75, "label": "Benchmark 75%" }` draws a tick across the bar for the number it is measured against (a benchmark, last period, a target), on the bar's own scale.
 - **Give a row its own actions.** A Table row ends in a ⋮ menu when one of its cells carries `actions` — the same `{ "title", "type": "link", "url" }` list the widget's own menu takes (at most 6, one cell per row): open the order, refund it, view the customer.
@@ -364,4 +366,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-25T11:26:51Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-25T18:21:35Z` from the dashboardbase API contract.*
