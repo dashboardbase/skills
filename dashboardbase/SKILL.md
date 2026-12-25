@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-25T18:21:35Z"
+  generated-at: "2026-12-25T21:51:01Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -237,7 +237,7 @@ A filter is a view preference, not access control — anyone with a share link c
 - **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
 - **Short titles.** 1 to 3 words, about 20 characters, look best. Name the metric and leave the period to the subtitle: `"Net revenue"`, not `"Net revenue this month"`. Longer is fine when a short one would be unclear or the same as another widget's, and a title the user chose stays as it is.
 - **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
-- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
+- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and the status a Status widget shows. A good or bad value colours nothing else: not its number, bar, slice, dial or row. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
 - **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
 
 Only when the user asks for colour, icons, explanations or another look, load `references/custom-styling.md`. Within the default look:
@@ -366,4 +366,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-25T18:21:35Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-25T21:51:01Z` from the dashboardbase API contract.*
