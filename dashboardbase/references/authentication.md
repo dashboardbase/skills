@@ -165,6 +165,58 @@ async def verify_dashboardbase(request: Request) -> None:
         raise HTTPException(401)
 ```
 
+And in PHP, as Laravel middleware (`isSigned` works in any framework). It uses the `sodium` extension that ships with PHP:
+
+```php
+class VerifyDashboardbase
+{
+    // This is a public key. It is safe to commit. Keep its lines unindented, or PHP refuses the file.
+    private const KEY = <<<'PEM'
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA<your workspace's key>
+-----END PUBLIC KEY-----
+PEM;
+    private const TOLERANCE_SECONDS = 300;
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        abort_unless($this->isSigned($request), 401);
+
+        return $next($request);
+    }
+
+    private function isSigned(Request $request): bool
+    {
+        $timestamp = (string) $request->header('x-dashboardbase-timestamp');
+        if (! preg_match('/^\d{1,12}$/D', $timestamp) || abs(time() - (int) $timestamp) > self::TOLERANCE_SECONDS) {
+            return false;
+        }
+
+        // The key itself is the last 32 bytes of what the PEM block holds.
+        $key = substr(base64_decode(preg_replace('/-----[^-]+-----|\s/', '', self::KEY)), -SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES);
+        $raw = rtrim(explode('?', $request->server('REQUEST_URI'), 2)[0], '/') ?: '/';
+        $paths = preg_match('/%2f|%5c/i', $raw) ? [$raw] : [$raw, rawurldecode($raw)];
+
+        // The second is sent for 24 hours after a rotation.
+        foreach (['x-dashboardbase-signature', 'x-dashboardbase-signature-previous'] as $header) {
+            $signature = base64_decode((string) $request->header($header), true);
+            if ($signature === false || strlen($signature) !== SODIUM_CRYPTO_SIGN_BYTES) {
+                continue;
+            }
+            foreach ($paths as $path) {
+                // Your own public origin, from config: never derive it from the request's Host header.
+                $message = $request->method().'|'.config('services.dashboardbase.origin').$path.'|'.$timestamp;
+                if (sodium_crypto_sign_verify_detached($signature, $message, $key)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+}
+```
+
 **Test it locally** with a throwaway key — you never have dashboardbase's private key, so a `401` on `localhost` says nothing by itself. Run `node sign.mjs /widgets/mrr https://your-api.example.com`: it prints a public key to use in the verifier *for this test only*, and the headers to send. Then restore the workspace's key.
 
 ```js
@@ -201,7 +253,7 @@ console.log(`-H "x-dashboardbase-signature: ${sign(null, Buffer.from(`GET|${orig
 - Return `401 Unauthorized` on mismatch; **do not redirect**.
 - In C#, verification needs a library — .NET has no Ed25519. `BouncyCastle.Cryptography`'s
   `Ed25519Signer` is the usual choice. Python needs the `cryptography` package (add it to the project's
-  requirements). Node and Go (`crypto/ed25519`) verify from their standard libraries.
+  requirements). Node, Go (`crypto/ed25519`) and PHP (`sodium`) verify without one.
 
 **Configure on the datasource.** Nothing at all — the headers are already arriving, exactly like the
 Endpoint Secret.
