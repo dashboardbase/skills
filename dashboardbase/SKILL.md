@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-22T11:16:21Z"
+  generated-at: "2026-12-25T11:26:51Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -19,7 +19,12 @@ dashboardbase periodically polls each widget's configured HTTPS endpoint at the 
 
 ## Creating a dashboard end-to-end
 
-When the task is a whole dashboard (not a single widget), follow this workflow:
+When the task is a whole dashboard (not a single widget), follow this workflow. **It has two stops where you end your turn and wait for the user's answer:**
+
+- **Stop 1, before any code:** your first reply is the proposal and a question. Reading the project is fine; creating or changing a file, by any tool or shell command, is not. This holds when the request already names every widget: the user still hasn't seen the types, the layout, the definitions you picked or what the project has no data for.
+- **Stop 2, before uploading:** never `POST` a setup file to `/tools/v1/setup-links`, on any host, or call `create_setup_link`, until the user has asked for a link. Finishing the build is not a yes, and neither is the yes to the proposal.
+
+Skip a stop only when the user has already answered it in words ("just build it, don't ask", "give me a link").
 
 1. **Design the dashboard first — propose, don't interview.** A request like "make me a dashboard" gets a concrete proposal, not a list of questions. Work out what the product is and who will read the board, then:
    - **A domain is recognisable** (SaaS, a store, an API or backend, an app, a client report, an office TV) → load `references/dashboard-recipes.md` and start from the matching recipe: a finished widget list with a layout that already fills the board.
@@ -27,7 +32,7 @@ When the task is a whole dashboard (not a single widget), follow this workflow:
    - **Aim for one screen:** a row of 3–6 headline numbers, one main chart, one or two supporting widgets — 5 to 8 widgets in total. A board that needs scrolling, or a ninth widget, is usually two dashboards.
    - **Only show what the project can feed.** A widget whose number you would have to invent is left out or swapped, never faked.
 
-   Show the user the proposal as a short list — title · widget type · what it shows — name the recipe or layout, and build on a yes.
+   Show the user the proposal as a short list — title · widget type · what it shows — name the recipe or layout, ask whether to build it, and **end your turn there** (stop 1). Build when they say yes.
 2. **Choose widgets.** Pick one widget type per *thing being shown* — not one per number. Several numbers describing the same data belong in one widget's `headers` strip above it (up to 6 blocks including `header`), so "pageviews per day, plus totals for pages, users and organizations" is **one** LineChart, not a LineChart and three KPI tiles. Reach for a second widget when the second thing has its own shape — a list, a breakdown, a status — not when it is another number about the first.
 
    Match the widget to the question the data answers:
@@ -106,7 +111,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
    - **Offline**, validate `data` against `assets/schemas/<widget>.json` and the setup file against `assets/setup-file.schema.json`, and say at handover that the live check was not run.
 
    Then run the validation loop below.
-7. **Hand it over — a dashboard is not delivered until the user knows how to open it.** There are two routes and the choice is the user's — **never upload their config without being asked to**. If they already said which they want ("give me a link", "I'll upload it myself"), do that. Otherwise ask:
+7. **Hand it over — a dashboard is not delivered until the user knows how to open it.** There are two routes and the choice is the user's — **never upload their config without being asked to**. If they already said which they want ("give me a link", "I'll upload it myself"), do that. Otherwise finish the build, ask this and **end your turn** (stop 2):
 
    > The dashboard config is saved at `.dashboardbase/<slug>.json`. I can upload it and give you a link — you click it, see a preview and import it — or you can upload the file in dashboardbase yourself. Shall I create the link?
 
@@ -229,6 +234,7 @@ A filter is a view preference, not access control — anyone with a share link c
 **Every board starts in dashboardbase's own look** — the one its SaaS and E-commerce example boards have: near-black cards, plain titles, white numbers, white and grey charts. Build that without asking and without offering alternatives; the user can restyle any widget afterwards.
 
 - **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
+- **Short titles.** 1 to 3 words, about 20 characters, look best. Name the metric and leave the period to the subtitle: `"Net revenue"`, not `"Net revenue this month"`. Longer is fine when a short one would be unclear or the same as another widget's, and a title the user chose stays as it is.
 - **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
 - **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
 - **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
@@ -358,4 +364,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-22T11:16:21Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-25T11:26:51Z` from the dashboardbase API contract.*
