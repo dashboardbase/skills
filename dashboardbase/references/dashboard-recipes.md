@@ -54,7 +54,7 @@ Only when the user asks for more than the headline numbers — stock, where orde
 | Revenue per day | `line` | `x:2 y:0` | `w:6 h:3` | Daily revenue, a `Comparison` dataset; the average per day in `header`, since the total is beside it | `bar`: orders per day |
 | Where orders come from | `map` | `x:8 y:0` | `w:4 h:3` | One `areas` entry per country with its count and share | `donut`: revenue by category |
 | Best sellers | `table` | `x:0 y:3` | `w:4 h:3` | Product, units, revenue with a `bar` | `treemap`: revenue by product |
-| Low stock | `progress` | `x:4 y:3` | `w:4 h:3` | Units left per product, `Danger` when nearly out; right now, not the range | `list`: orders to ship |
+| Low stock | `progress` | `x:4 y:3` | `w:4 h:3` | Units left per product, fewest first; right now, not the range | `list`: orders to ship |
 | Latest orders | `feed` | `x:8 y:3` | `w:4 h:3` | The newest orders: number, country, amount — no customer emails | `table`: open refunds |
 
 ## Service health / ops

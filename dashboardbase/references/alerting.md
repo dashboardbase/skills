@@ -2,6 +2,8 @@
 
 > **Load this file when:** adding an alert to a widget endpoint, changing a threshold, or working out why an alert is not firing.
 
+The user asked for "notifications" without saying on what? Start with `references/adding-features.md`: suggest numbers and thresholds from their data, and wait for the answer.
+
 Alerting has **two sides, and only one of them is code**:
 
 1. **Your endpoint** returns an `alert` object in the response envelope when the metric crosses a threshold.
@@ -57,7 +59,7 @@ Do not keep alert state in your own database. dashboardbase stores whether the a
 
 ## Side 2 — enabling alerts on the widget
 
-Alerts are enabled **per widget**, by the user, in the dashboard editor: open the dashboard, edit the widget, and turn alerts on for it. There is no way to enable alerting from the endpoint, from the setup file, or from a request — it is a deliberate opt-in, because an alert-enabled widget is polled on its own schedule and can send email, push and Slack notifications.
+Alerts are enabled **per widget**, by the user, in the dashboard editor: open the dashboard, edit the widget, and turn alerts on for it. Once the endpoint returns an `alert`, the dashboard also offers to turn them on. With the dashboardbase MCP server connected, `set_widget_notifications` does it: ask first, since it can send email, push and Slack notifications to the whole workspace. There is no way to enable alerting from the endpoint or from a field in the setup file.
 
 So the handover for a new alert reads:
 
