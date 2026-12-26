@@ -252,11 +252,7 @@ Progress toward a goal where the value can sit anywhere from 0 to the target.
 {
   "title": "Quarterly target",
   "actions": [{ "title": "View Goals", "type": "link", "url": "https://example.com/goals" }],
-  "data": {
-    "header": { "title": "62 / 100", "subtitle": "Q2 new customers" },
-    "value": { "value": 62 },
-    "maxValue": 100
-  }
+  "data": { "header": { "subtitle": "Q2 new customers" }, "value": { "value": 62 }, "maxValue": 100 }
 }
 ```
 

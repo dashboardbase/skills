@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-25T18:21:35Z"
+  generated-at: "2026-12-25T22:53:38Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -237,16 +237,18 @@ A filter is a view preference, not access control — anyone with a share link c
 - **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
 - **Short titles.** 1 to 3 words, about 20 characters, look best. Name the metric and leave the period to the subtitle: `"Net revenue"`, not `"Net revenue this month"`. Longer is fine when a short one would be unclear or the same as another widget's, and a title the user chose stays as it is.
 - **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
-- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
+- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and the status a Status widget shows. A good or bad value colours nothing else: not its number, bar, slice, dial or row. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
 - **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
 
 Only when the user asks for colour, icons, explanations or another look, load `references/custom-styling.md`. Within the default look:
 
-- **Always include `header` on KPI, LineChart and BarChart** (`title` + `subtitle` + `badge`), even though the schema marks it optional on the charts: `title` = the headline aggregate for the period, `subtitle` = the context line (`"Last 7 days"`), `badge` = the colored trend (`{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`). A plotted series without a headline and a period is the single biggest cause of a dashboard looking unfinished. On every other widget a `header` is genuinely optional — a pie, gauge, table or status tile reads fine without one, so add it only when there is a headline worth showing. Clock, Countdown and Image have no `header` at all in their contract; adding one there fails `additionalProperties: false`.
+- **Always include `header` on KPI, LineChart and BarChart** (`title` + `subtitle` + `badge`), even though the schema marks it optional on the charts: `title` = the headline aggregate for the period, `subtitle` = what the badge compares with (`"vs previous 7 days"`), `badge` = the colored trend (`{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`). A plotted series without a headline and a period is the single biggest cause of a dashboard looking unfinished. On every other widget a `header` is genuinely optional — a pie, gauge, table or status tile reads fine without one, so add it only when there is a headline worth showing. Clock, Countdown and Image have no `header` at all in their contract; adding one there fails `additionalProperties: false`.
 - **Reach for `headers` before you reach for another widget.** Every widget that takes a `header` also takes `headers` — an array of the same block, rendered as an equal-width strip above the content. `header` merges in front of it, so `header` plus `headers` may total at most **6**. Four numbers above one line chart is one endpoint and one widget, not four KPI tiles and four endpoints; it is usually the right shape when the numbers describe the same thing the chart plots. On a phone the strip wraps to two per row and the widget grows taller to fit.
+- **A gauge says its number once.** The dial shows the value, so never repeat it in `header.title`. One line of context is enough, in `header.subtitle` or in `label` under the value: the target (`"Goal 99.5%"`), the period or the maximum (`"of 200 GB"`).
 - **Money carries its currency** (`"$9,097"`, `"kr 9.097"`). Look for it in the project — the payment provider, price formatting, existing pages — and if it is nowhere, ask.
+- **Short subtitles.** `header.subtitle` is 2 to 4 words, about 20 characters, and says one thing: beside a badge the comparison (`"vs previous 30 days"`), otherwise the period (`"Last 30 days"`) or what the number counts (`"Total users"`). Never two of them (`"Last 30 days, vs the 30 before"`), and never how the number is calculated (`"vs the 30 install days before"`): tell the user that when you hand the work over.
 - **`subtitle` is plain text.** The change goes in `badge` with `ArrowUp` / `ArrowDown` (or `Star` on a rating such as `4.86`).
-- **Echo the active date range in `header.subtitle`** when handling `?dateRange=` — it shows users their filter is applied.
+- **Echo the active date range in `header.subtitle`** when handling `?dateRange=` (`"vs previous 7 days"` beside a badge, otherwise `"Last 7 days"`) — it shows users their filter is applied.
 - **Keep axis labels on, and short.** LineChart and BarChart show the category labels by default; they stay level and thin themselves to fit, so a 30- or 90-day daily series reads fine. Send short labels (`"Sep 9"`, `"Mon"`, `"Jan"`), not timestamps. `ticksX: false` is for a sparkline-style tile with no room for an axis; `ticksY: true` adds value labels to the left.
 - **Leave the chart's look to the defaults.** A LineChart is filled, drawn with straight segments, shows dots only on a short series and carries faint value gridlines without being asked; a BarChart carries the same gridlines. `fill`, `smooth`, `points` and `grid` exist to opt out (or into curves) — omit them unless the developer asks for a different look.
 - **Durations read the way people say them:** the two largest units, `"3h 40m"`, `"2d 4h"`, `"12m"`, `"45s"`, and `"+1h 22m"` in a badge. Never `"13,200 s"`, `"208.0 min"` or `"2.50 h"`; under a second is `"182ms"`, and a total of hours worked stays in hours (`"164 h"`). They go whole in `title`, not split into `header.unit`. Numeric fields (`value`, `trend`) stay plain numbers in one unit that suits their size, with that unit in `postfix` where the field has one.
@@ -366,4 +368,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-25T18:21:35Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-25T22:53:38Z` from the dashboardbase API contract.*
