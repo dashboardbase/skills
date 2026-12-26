@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-26T09:20:26Z"
+  generated-at: "2026-12-26T17:48:34Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -138,7 +138,7 @@ One endpoint, one widget, one slot on the grid — instead of four endpoints and
 
 Nothing in this skill needs an account until the moment of import, so never stop to ask for one. Without it you can still design the board, build and validate every endpoint, write the setup file and create the setup link; the user signs up when they press Import (a free trial, no card needed). Three things change:
 
-- **Authenticate with the Endpoint Secret, not request signing.** The signing key only exists once there is a workspace, so there is nothing to verify against yet. Write the verifier to read `DASHBOARDBASE_ENDPOINT_SECRET` from the environment and fail closed while it is unset (`references/authentication.md` → "Endpoint Secret"). An endpoint that must already be protected by something the user controls can use an API key header instead — they choose the value and enter it in the import flow.
+- **Authenticate with the Endpoint Secret, not request signing.** The signing key only exists once there is a workspace, so there is nothing to verify against yet. Write the verifier to read `DASHBOARDBASE_ENDPOINT_SECRET` from the environment and fail closed while it is unset (`references/authentication.md` → "Endpoint Secret"). Use an API key header instead only when the user asks for one, or the project's other widget endpoints already check one: it is one more value they have to make up and enter during the import. An app whose own endpoints need a sign-in is not such a case.
 - **Tell the user the one step that remains after signing up:** copy the Endpoint Secret from **Workspace → Secrets** (app.dashboardbase.com/workspace) into the endpoint's environment and redeploy. Until then the import still goes through, but the widgets show an authentication error — say so, so it does not look broken.
 - **Let them see the result before signing up.** Paste any endpoint response into app.dashboardbase.com/validate — it needs no account, and its Preview tab renders the JSON as the real widget.
 
@@ -371,4 +371,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-26T09:20:26Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-26T17:48:34Z` from the dashboardbase API contract.*
