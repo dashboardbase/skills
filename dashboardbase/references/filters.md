@@ -5,6 +5,9 @@ configured in dashboardbase. One endpoint declares the filters in its normal res
 controls, and the viewer's pick comes back to your endpoints as `filter[key]=value` query parameters. dashboardbase
 never filters, stores or sees the underlying rows: **your endpoint decides what a filtered response contains.**
 
+The user asked for "filters" without saying which? Start with `references/adding-features.md`: suggest two to four from
+their data, and wait for the answer.
+
 A filter is a view preference, not a permission. Anyone holding a share link can edit its URL, so never rely on a
 filter to hide one customer's data from another.
 

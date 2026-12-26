@@ -1,10 +1,10 @@
 ---
 name: dashboardbase
-description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Breakdown, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint (alerting, action links, a header or badge, another series, a webhook). Covers the full workflow (design from a recipe or the project's data, pick widgets and a layout, build endpoints, write the setup file, validate, hand over as a link or file), the response envelope, JSON schemas per widget, the recommended authentication (verifying dashboardbase's Ed25519 signature), refresh intervals, hosting and a go-live checklist.
+description: Use when designing or creating a dashboardbase dashboard end-to-end (widgets and layout, with or without an account), or building, wiring or debugging an endpoint dashboardbase polls for a widget (ActivityFeed, BarChart, Breakdown, Clock, Cohort, ContributionsGrid, Countdown, DonutChart, Funnel, GaugeChart, Image, KPI, LineChart, List, PieChart, ProgressList, Radar, Rings, Sankey, Scatter, Status, Table, Text, Treemap, Uptime, WorldMap), writing a setup file or setup link, configuring or changing authentication, or sending events/notifications. Use it too when changing a live endpoint or board (add filters, notifications/alerts, View data, a date range, action links, a badge, another series). Covers the full workflow (design from a recipe or the project's data, build endpoints, write the setup file, validate, hand over), the response envelope, JSON schemas per widget, authentication (Ed25519 signature), hosting and a go-live checklist.
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-25T18:21:35Z"
+  generated-at: "2026-12-26T09:20:26Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -161,6 +161,8 @@ Not every task is a new dashboard. Adding a header or badge, an action link, a d
 
 Load `references/modifying-endpoints.md` — it maps each kind of ask to the part of the payload it touches, lists what is safe to change on a live endpoint, and says when the setup file has to be updated and re-imported. For an auth change specifically, load `references/authentication.md` → "Changing or adding an authentication method on a live endpoint".
 
+**A broad ask gets suggestions, not a guess.** "Add notifications" or "add filters" names a feature but not what to add. Load `references/adding-features.md`, read the endpoints and their data, propose two to four concrete choices with your recommendation first, and **end your turn** before changing a file.
+
 Worth knowing without loading anything:
 
 - **Adding alerting is half code, half configuration.** Returning `alert` in the envelope does nothing until the user enables alerts on that widget in the dashboard editor, and the dashboard is published. Always say so when you hand the change over. See `references/alerting.md`.
@@ -237,16 +239,18 @@ A filter is a view preference, not access control — anyone with a share link c
 - **Plain titles.** No envelope `icon`, no `hint`, no card `color`, and no `emoji` on feed rows. What a number counts belongs in a precise title or the subtitle (`"Paid orders"`, `"Last 30 days"`).
 - **Short titles.** 1 to 3 words, about 20 characters, look best. Name the metric and leave the period to the subtitle: `"Net revenue"`, not `"Net revenue this month"`. Longer is fine when a short one would be unclear or the same as another widget's, and a title the user chose stays as it is.
 - **No colour on data.** Leave `color` out of datasets, slices, bars, rings, gauges, pins and areas: they then render white, and further series step down through greys by themselves.
-- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and `Success` / `Warning` / `Danger` on a status or a row that needs attention. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
+- **Colour only says good or bad.** `Success` / `Danger` on a change badge — by whether the change is *good*, so rising churn is `Danger` with `ArrowUp` — and the status a Status widget shows. A good or bad value colours nothing else: not its number, bar, slice, dial or row. Never a hue (`Blue`, `Green`, `Orange`…) for decoration or to tell series apart.
 - **One shape per KPI row.** Title, number, badge, subtitle, and a white sparkline on each: `"trend": { "values": [...], "color": "Light" }`. Send that `"Light"`: it is the one place where leaving `color` out does not give white, because the line then takes the badge's colour.
 
 Only when the user asks for colour, icons, explanations or another look, load `references/custom-styling.md`. Within the default look:
 
-- **Always include `header` on KPI, LineChart and BarChart** (`title` + `subtitle` + `badge`), even though the schema marks it optional on the charts: `title` = the headline aggregate for the period, `subtitle` = the context line (`"Last 7 days"`), `badge` = the colored trend (`{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`). A plotted series without a headline and a period is the single biggest cause of a dashboard looking unfinished. On every other widget a `header` is genuinely optional — a pie, gauge, table or status tile reads fine without one, so add it only when there is a headline worth showing. Clock, Countdown and Image have no `header` at all in their contract; adding one there fails `additionalProperties: false`.
+- **Always include `header` on KPI, LineChart and BarChart** (`title` + `subtitle` + `badge`), even though the schema marks it optional on the charts: `title` = the headline aggregate for the period, `subtitle` = what the badge compares with (`"vs previous 7 days"`), `badge` = the colored trend (`{ "text": "+8%", "icon": "ArrowUp", "color": "Success" }`). A plotted series without a headline and a period is the single biggest cause of a dashboard looking unfinished. On every other widget a `header` is genuinely optional — a pie, gauge, table or status tile reads fine without one, so add it only when there is a headline worth showing. Clock, Countdown and Image have no `header` at all in their contract; adding one there fails `additionalProperties: false`.
 - **Reach for `headers` before you reach for another widget.** Every widget that takes a `header` also takes `headers` — an array of the same block, rendered as an equal-width strip above the content. `header` merges in front of it, so `header` plus `headers` may total at most **6**. Four numbers above one line chart is one endpoint and one widget, not four KPI tiles and four endpoints; it is usually the right shape when the numbers describe the same thing the chart plots. On a phone the strip wraps to two per row and the widget grows taller to fit.
+- **A gauge says its number once.** The dial shows the value, so never repeat it in `header.title`. One line of context is enough, in `header.subtitle` or in `label` under the value: the target (`"Goal 99.5%"`), the period or the maximum (`"of 200 GB"`).
 - **Money carries its currency** (`"$9,097"`, `"kr 9.097"`). Look for it in the project — the payment provider, price formatting, existing pages — and if it is nowhere, ask.
+- **Short subtitles.** `header.subtitle` is 2 to 4 words, about 20 characters, and says one thing: beside a badge the comparison (`"vs previous 30 days"`), otherwise the period (`"Last 30 days"`) or what the number counts (`"Total users"`). Never two of them (`"Last 30 days, vs the 30 before"`), and never how the number is calculated (`"vs the 30 install days before"`): tell the user that when you hand the work over.
 - **`subtitle` is plain text.** The change goes in `badge` with `ArrowUp` / `ArrowDown` (or `Star` on a rating such as `4.86`).
-- **Echo the active date range in `header.subtitle`** when handling `?dateRange=` — it shows users their filter is applied.
+- **Echo the active date range in `header.subtitle`** when handling `?dateRange=` (`"vs previous 7 days"` beside a badge, otherwise `"Last 7 days"`) — it shows users their filter is applied.
 - **Keep axis labels on, and short.** LineChart and BarChart show the category labels by default; they stay level and thin themselves to fit, so a 30- or 90-day daily series reads fine. Send short labels (`"Sep 9"`, `"Mon"`, `"Jan"`), not timestamps. `ticksX: false` is for a sparkline-style tile with no room for an axis; `ticksY: true` adds value labels to the left.
 - **Leave the chart's look to the defaults.** A LineChart is filled, drawn with straight segments, shows dots only on a short series and carries faint value gridlines without being asked; a BarChart carries the same gridlines. `fill`, `smooth`, `points` and `grid` exist to opt out (or into curves) — omit them unless the developer asks for a different look.
 - **Durations read the way people say them:** the two largest units, `"3h 40m"`, `"2d 4h"`, `"12m"`, `"45s"`, and `"+1h 22m"` in a badge. Never `"13,200 s"`, `"208.0 min"` or `"2.50 h"`; under a second is `"182ms"`, and a total of hours worked stays in hours (`"164 h"`). They go whole in `title`, not split into `header.unit`. Numeric fields (`value`, `trend`) stay plain numbers in one unit that suits their size, with that unit in `postfix` where the field has one.
@@ -279,6 +283,7 @@ Load only what the current task needs — these files are progressive disclosure
 | Choosing, changing or adding **authentication** — a new method, a second method alongside it, or a rotation | `references/authentication.md` |
 | **The user asks for colour, icons, an (i) explanation or a look other than the default** | `references/custom-styling.md` |
 | **Changing an endpoint that is already live** — adding a header or a header strip, badge, action link, colour, another series or column | `references/modifying-endpoints.md` |
+| A **broad ask** to add filters, notifications, View data or a date range, or "what else can it do?" | `references/adding-features.md` |
 | Adding **alerting** to a widget, or an alert that isn't firing | `references/alerting.md` |
 | Adding **View data** (`?view=data`, the paginated table of rows behind a widget) | `references/data-view.md` |
 | Adding **filters** — a customer, plan, region or status picker, a toggle or a search the viewer filters the board (or one widget) by | `references/filters.md` |
@@ -366,4 +371,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-25T18:21:35Z` from the dashboardbase API contract.*
+*Skill generated at `2026-12-26T09:20:26Z` from the dashboardbase API contract.*
