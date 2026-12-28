@@ -68,8 +68,8 @@ with `200` and a valid payload that *says* there is nothing:
 A response body over **10 MB** is dropped and the widget errors — that is a hard cap on the client that
 fetches your endpoint. Nothing near that is normal for a widget: keep responses to a few KB. A Table
 with hundreds of rows or a chart with thousands of buckets is a design problem long before it is a size
-problem — the tile cannot show them, and the widget does not paginate. Aggregate upstream and return
-the top N.
+problem — the tile cannot show them, and it never asks for a second page. Aggregate upstream and return
+the top N; a Table's full list is paged in View data instead (`references/data-view.md`).
 
 ## 11. Auth middleware that redirects (`302`)
 

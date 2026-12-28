@@ -11,6 +11,9 @@ their data, and wait for the answer.
 A filter is a view preference, not a permission. Anyone holding a share link can edit its URL, so never rely on a
 filter to hide one customer's data from another.
 
+The option list is public too: everyone who can open the board, share links and TVs included, receives every option's
+`value` and `label`. Ask the user before listing customers, people or anything internal; a `search` filter lists nothing.
+
 ## 1. Declare the filters — `filters`
 
 Add `filters` to the envelope of **one** widget's response, beside `data` (never inside it or inside a tab):
