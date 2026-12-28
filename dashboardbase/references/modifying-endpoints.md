@@ -24,7 +24,11 @@ Do not guess the widget type from the endpoint's name. A route called `/widgets/
 | An icon before the title, or an (i) explaining the metric | envelope `icon` / `hint` (**not** inside `data`) | `references/custom-styling.md` |
 | Several views of one widget (Pages / Referrers, 7d / 30d, Revenue / Orders) | envelope `tabs` (up to 3), each holding the normal `data` | `SKILL.md` → "Response envelope" |
 | Let viewers filter the board (customer, plan, region, status, search) | envelope `filters` on one widget, `filter[key]` read and echoed in `filtered` by every endpoint it changes | `references/filters.md` |
-| A click-through link on the widget | envelope `actions` (**not** inside `data`) | `SKILL.md` → "Response envelope" |
+| A click-through link on the widget | envelope `actions` (**not** inside `data`) | "Adding a link" below |
+| Other data: group by week, leave out test accounts, top 5, clearer names | the query behind `data`, never its shape | "Changing or fixing the data" below |
+| Wrong data: a total that is too high, missing or duplicate rows | the bug behind `data` | "Changing or fixing the data" below |
+| The rows behind the widget, or what that table looks like | the `view=data` answer, a Table | `references/data-view.md`, `references/table.md` |
+| The rows behind one point of a chart | the `view=point` answer | `references/point-details.md` |
 | Change a colour | `badge.color`, dataset `color`, indicator `color` | `SKILL.md` → `WidgetDataColor` |
 | Make one card stand out in a colour | envelope `color` (**not** inside `data`) | `references/custom-styling.md` |
 | Another bar, another line, a second series | a new entry in `data.datasets` | `references/<widget>.md` → "Multiple series" |
@@ -38,6 +42,39 @@ Two placements catch people out every time:
 
 - **`actions` is an envelope key, not a `data` key.** Putting it inside `data` fails `additionalProperties: false` and the widget stops rendering.
 - **`alert` is an envelope key too**, and lowercase, unlike every styling enum.
+
+### Adding a link
+
+`actions` puts links in the widget's ⋮ menu, on every widget type:
+
+```json
+{
+  "actions": [
+    { "title": "Open in Stripe", "type": "link", "url": "https://dashboard.stripe.com/subscriptions" }
+  ]
+}
+```
+
+- **Link to the page someone opens next** after reading the number: the filtered list behind it, or the one record it is about. If the user didn't say where, work out which system the data comes from and propose one or two links before writing code.
+- One to three links, each a short verb phrase naming the destination. `url` is an absolute `https://` URL.
+- Build the URL in the handler. Read the store handle, portal id or live/test mode from the project's configuration, and URL-encode every dynamic part. Missing an id? Ask, never guess a URL.
+- **Everyone who sees the board sees the link**, share links and TVs included. Link only to pages that ask the viewer to sign in, and never put a key, a token, a signed URL or personal data in it.
+- A link per table row is not this: give one of the row's cells `actions`, or a `link`.
+
+### Changing or fixing the data
+
+Both leave the look alone: same keys, title, colours, `actions` and `alert`.
+
+**Changing it** (another grouping, filter, limit or name): find the query first, and say in a line what it counts today and what it will count. Read the project's own definitions (`metrics.md`, a glossary). Ask when the words can mean two things: which day a week starts, whether "top 5" keeps an "Other". Update a `subtitle` that describes the old figure, keep `labels` in step with every dataset, and keep reading `dateRange` and `filter[...]` if the handler does today.
+
+**Fixing it** (the numbers are wrong): the widget keeps meaning what it means.
+
+1. Reproduce it with the same `dateRange` the dashboard sends. Can't? Say what you get instead, and stop.
+2. Find the cause before editing. The usual ones: a join that duplicates rows, a missing filter, a time zone or date boundary, cents shown as whole units, nulls counted as zero, a stale cache, an error caught and returned as an empty result.
+3. Fix the cause. Never hard-code or clamp a value to make it look right. If the definition itself is wrong, ask before changing it.
+4. Tell the user what was wrong, with a value before and after.
+
+The same rules hold for the rows behind View data (`view=data`): keep its search, sorting, paging and `audience` handling working.
 
 ## 3. What is safe to change on a live endpoint
 

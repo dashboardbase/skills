@@ -670,6 +670,7 @@ The contract enforces the constraints declared in the schema above (required fie
 
 ## Common mistakes
 
+- Expecting the card to page — it scrolls the rows it is given, never asks for another page and ignores `pagination`. A longer list is paged in View data, which calls the same endpoint with `view=data&page=1&pageSize=50` and reads `pagination` (`page` and `pageSize` required, `total` or `hasMore` optional) from the answer.
 - Rows is `List<List<Column>>` (a 2-D array), not a list of objects — each row is an array of column cells.
 - Putting column labels in `headers` — that is now the header strip. Column labels live in `columns`; a legacy `headers: [{text, width}]` is still accepted and read as `columns`, but new endpoints should send `columns`.
 - Sending five or more columns — a phone shows three or four and hides the rest behind a sideways scroll. Keep the ones people act on, and put secondary facts in the first cell's `subtitle` (the subject with the customer under it).
