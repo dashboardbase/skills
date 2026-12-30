@@ -148,7 +148,24 @@ The `data` field of the response envelope must match this schema (all `$ref`s ar
       "title": "Bar ends",
       "default": "Rounded"
     },
-    "lastIncomplete": { "type": ["boolean", "null"], "x-placeholder": true }
+    "lastIncomplete": { "type": ["boolean", "null"], "x-placeholder": true },
+    "markers": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": { "type": ["string", "null"] },
+          "label": { "type": ["string", "null"] },
+          "note": { "type": ["string", "null"] },
+          "color": {
+            "enum": ["Success", "Warning", "Danger", "Blue", "Green", "Red", "Yellow", "Orange", "Light", "Dark", "Gray", "Gray1", "Gray3", "Gray4", null],
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "x-placeholder": true
+    }
   },
   "additionalProperties": false
 }
@@ -294,6 +311,16 @@ The canonical example shows two datasets ("Online" and "In store") with no expli
     { "label": "Signups", "data": [{"value": 250}, {"value": 290}, {"value": 320}] },
     { "label": "Conversion", "type": "Line", "axis": "Right", "data": [{"value": 3.9, "postfix": "%"}, {"value": 4.4, "postfix": "%"}, {"value": 4.7, "postfix": "%"}] }
   ]
+}
+```
+
+**Mark what happened** with `markers`: each names the bar it belongs to by its label (`at`) and is drawn as its `label` in a chip above the plot, with a dashed guide down to the bar, so a tall week lines up with the campaign behind it. A `note` is shown in that bar's tooltip. Up to 8, on vertical bars only.
+
+```json
+{
+  "labels": ["W35", "W36", "W37"],
+  "datasets": [{ "label": "Orders", "data": [{"value": 812}, {"value": 1264}, {"value": 905}] }],
+  "markers": [{ "at": "W36", "label": "Summer sale", "note": "20% off everything" }]
 }
 ```
 
@@ -706,6 +733,7 @@ To see one in full, add `?variant=<id>` to the example request above — it retu
 - `bar-combo-rate` — **Volume with a rate line (combo).** A count and a rate that explain each other — signups and conversion, orders and average order value, requests and error rate. Give the rate `type: "Line"` and `axis: "Right"`.
 - `bar-highlight-latest` — **Bars with the latest one highlighted.** A run of periods where the current one is what the reader came for — this week against the last twelve — drawn in grey with the latest bar in the card's ink.
 - `bar-striped` — **Striped bars with this month solid.** A year by month where the current month is the point: the past months quiet and hatched, this month solid, and the forecast months still to come as dashed outlines, with the average as a line.
+- `bar-markers` — **Bars with the events that moved them.** Bars by day, week or month where a tall or short one has a known cause — a sale, a campaign, an outage — named above that bar (up to 8 `markers`).
 - `bar-so-far` — **Weekly bars with this week so far.** Bars by week, month or quarter whose last period has not ended yet, so the short bar reads as unfinished rather than as a slump — send `lastIncomplete: true`.
 - `bar-tabs` — **Tabs: week, month, quarter.** A chart with its own time windows the viewer switches between (week by day, month by week, quarter by month), independent of the dashboard's date range — up to 3 `tabs`.
 
@@ -733,6 +761,7 @@ The contract enforces the constraints declared in the schema above (required fie
 - Setting `grid` just to make the chart look finished — omit it. Faint value gridlines are the default; `grid: false` only exists to switch them off.
 - Drawing a goal as an extra dataset of identical bars — send `target: { "value": 12, "label": "Quota" }` instead. It draws one labelled line across every bar and keeps it in view even when no bar reaches it.
 - Shifting values up so they stay positive, or sending a loss as a positive bar in red — send the negative number. The chart draws a zero line and hangs the bar below it.
+- Explaining a tall or short bar in the header or with its own colour — send `markers: [{ "at": "W36", "label": "Summer sale" }]` and the event is drawn above that bar. `at` must be one of `labels`; vertical bars only.
 - Stacking series that do not add up — `stacked: true` says the columns are a total. A rate, an average or a series in another unit belongs on a line (`type: "Line"`, `axis: "Right"`) instead.
 - Putting a percentage on the same axis as counts in the hundreds — it flattens into a line along the bottom. Give the rate series `axis: "Right"` so it gets its own scale.
 - Making every dataset a line — a BarChart needs at least one bar series. For lines only, use a LineChart.
