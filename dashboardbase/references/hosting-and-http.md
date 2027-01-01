@@ -38,7 +38,7 @@ If the project defines its own periods (a `metrics.md`, a glossary), those win. 
 
 | Value | Window | Chart buckets |
 |---|---|---|
-| `Today` | Start of today → now | Hours |
+| `Today` | Start of today → now | Hours up to the current one, with `lastIncomplete: true`: only a last label that is today's date is marked as unfinished by itself |
 | `SevenDays` / `ThirtyDays` | Start of the day 6 / 29 days ago → now | Days |
 | `SixtyDays` / `NinetyDays` | Start of the day 59 / 89 days ago → now | Days, or weeks for bars |
 | _(absent)_ | The same default on **every** widget of the board, typically `ThirtyDays` | Days |

@@ -25,7 +25,7 @@ The exception is fields whose schema `type` includes `"null"` — those tolerate
 
 ## 4. Chart labels are dates or short words, not timestamps
 
-In a chart's `labels`, send the day (`"2026-05-19"`) or a short pre-formatted string (`"Mon"`, `"May 19"`, `"14:00"`). Never a full timestamp (`"2026-05-19T12:00:00Z"`) or JavaScript's `Date.toString()` output — neither fits under an axis. Fields that are a moment in time, such as an ActivityFeed item's `time`, do take a full ISO-8601 timestamp.
+In a chart's `labels`, send the day (`"2026-05-19"`) or a short pre-formatted string (`"Mon"`, `"May 19"`, `"14:00"`). Never a full timestamp (`"2026-05-19T12:00:00Z"`) or JavaScript's `Date.toString()` output — neither fits under an axis. Plain dates are drawn as `May 19`, but with the year on every label (`Dec 19, 2026`) when the series crosses New Year; send your own short text (`"Dec 19"`) if you don't want it. Fields that are a moment in time, such as an ActivityFeed item's `time`, do take a full ISO-8601 timestamp.
 
 ## 5. Action URLs must be absolute HTTPS
 
