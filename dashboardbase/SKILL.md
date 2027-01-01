@@ -4,7 +4,7 @@ description: Use when designing or creating a dashboardbase dashboard end-to-end
 license: Proprietary. Free to use; not open source. Terms at https://github.com/dashboardbase/skills/blob/main/LICENSE
 metadata:
   source-repo: dashboardbase-api
-  generated-at: "2026-12-30T08:36:27Z"
+  generated-at: "2027-01-01T09:09:43Z"
   api-version: "1.0.0"
   spec-version: "1.0"
 ---
@@ -374,4 +374,4 @@ Load only what the current task needs — these files are progressive disclosure
 
 ---
 
-*Skill generated at `2026-12-30T08:36:27Z` from the dashboardbase API contract.*
+*Skill generated at `2027-01-01T09:09:43Z` from the dashboardbase API contract.*

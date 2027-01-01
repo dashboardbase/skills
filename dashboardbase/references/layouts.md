@@ -61,7 +61,8 @@ Sizes are for a desktop screen; a taller window shows more. Content past the bot
 | KPI `w:3 h:1` | A subtitle of about 20 characters beside a badge and a sparkline or ring; about 35 without one. |
 | KPI `w:2 h:1` | A subtitle of about 14 characters beside a badge, and no sparkline or ring. |
 | Table `h:3` / `h:5` | About 3 / 7 rows with an icon tile or a second line; about 5 / 10 plain rows. |
-| ProgressList `h:3` | About 6 rows. |
+| ProgressList `h:3` | About 6 rows; about 4 when they carry a `marker` with a label. |
+| List `h:3` | About 5 rows with a subtitle. |
 | ActivityFeed `h:3` | About 6 rows in view; it scrolls, so the last 20–30 events are fine. |
 | Header strip on a `w:8` chart | 3–4 blocks, each subtitle about 22 characters. |
 
